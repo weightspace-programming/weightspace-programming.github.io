@@ -457,12 +457,12 @@ const stories = [
   },
   {
     "id": "vggt-fisheye",
-    "model": "VGGT-1B",
+    "model": "VGGT",
     "field": "vision",
     "seconds": 32,
     "en": {
       "title": "Reconstructing 3D scenes from fisheye images",
-      "description": "Fisheye lenses can make straight lines appear curved. VGGT-1B can carry that distortion into its 3D reconstructions. We use ASPIRE to edit selected weights once, then use the same weights to reconstruct a street and three indoor scenes.",
+      "description": "Fisheye lenses can make straight lines appear curved. VGGT can carry that distortion into its 3D reconstructions. We use ASPIRE to edit selected weights once, then use the same weights to reconstruct a street and three indoor scenes.",
       "results": [
         {
           "title": "Street curb",
@@ -488,7 +488,7 @@ const stories = [
     },
     "zh": {
       "title": "从鱼眼图像重建三维场景",
-      "description": "鱼眼镜头会让直线在图像中呈现弧形，原版 VGGT-1B 可能把这种弯曲带入三维重建。我们用 ASPIRE 对选定的网络权重编辑一次，再用同一组权重重建一处街景和三个室内场景。",
+      "description": "鱼眼镜头会让直线在图像中呈现弧形，原版 VGGT 可能把这种弯曲带入三维重建。我们用 ASPIRE 对选定的网络权重编辑一次，再用同一组权重重建一处街景和三个室内场景。",
       "results": [
         {
           "title": "街道路沿",

@@ -18,7 +18,7 @@ const readLanguage=()=>{
 let lang=readLanguage()
 let field='',large=null
 const updatedAssets=new Set()
-const assetVersions=new Map([['qwen','lang2'],['deepseek','lang1'],['lingbot','25'],['lingbot-depth','1'],['infinisplat','11'],['sdxl','13'],['vggt-fisheye','1'],['nerf','33'],['vggt-omega','34'],['pi05-prog','aspire3'],['pi05-adapt','v9'],['pinn','v9'],['sam3','aspire2'],['supermimic-g1','2'],['humanoid-control','2'],['tts','v9'],['jepa','1']])
+const assetVersions=new Map([['qwen','lang2'],['deepseek','lang1'],['lingbot','25'],['lingbot-depth','1'],['infinisplat','11'],['sdxl','13'],['vggt-fisheye','2'],['nerf','33'],['vggt-omega','34'],['pi05-prog','aspire3'],['pi05-adapt','v9'],['pinn','v9'],['sam3','aspire2'],['supermimic-g1','2'],['humanoid-control','2'],['tts','v9'],['jepa','1']])
 const assetQuery=id=>assetVersions.has(id)?'?v='+assetVersions.get(id):updatedAssets.has(id)?'?v=10':''
 const mediaSrc=id=>'media/'+id+'-'+lang+'.mp4'+assetQuery(id)
 const filmEl=id=>document.getElementById('demo-'+id)
