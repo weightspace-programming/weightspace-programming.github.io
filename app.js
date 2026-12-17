@@ -18,7 +18,7 @@ const readLanguage=()=>{
 let lang=readLanguage()
 let field='',large=null
 const updatedAssets=new Set()
-const assetVersions=new Map([['qwen','lang2'],['deepseek','lang1'],['lingbot','25'],['lingbot-depth','1'],['infinisplat','11'],['sdxl','13'],['nerf','33'],['vggt-omega','34'],['pi05-prog','aspire3'],['pi05-adapt','v9'],['pinn','v9'],['sam3','aspire2'],['supermimic-g1','2'],['humanoid-control','2'],['tts','v9'],['jepa','1']])
+const assetVersions=new Map([['qwen','lang2'],['deepseek','lang1'],['lingbot','25'],['lingbot-depth','1'],['infinisplat','11'],['sdxl','13'],['vggt-fisheye','1'],['nerf','33'],['vggt-omega','34'],['pi05-prog','aspire3'],['pi05-adapt','v9'],['pinn','v9'],['sam3','aspire2'],['supermimic-g1','2'],['humanoid-control','2'],['tts','v9'],['jepa','1']])
 const assetQuery=id=>assetVersions.has(id)?'?v='+assetVersions.get(id):updatedAssets.has(id)?'?v=10':''
 const mediaSrc=id=>'media/'+id+'-'+lang+'.mp4'+assetQuery(id)
 const filmEl=id=>document.getElementById('demo-'+id)
@@ -85,6 +85,7 @@ const moments={
  deepseek:[[9.4,"The growth problem","豆苗生长题"],[22.6,"Editing the weights","编辑权重"],[36.4,"When to stop reasoning","何时结束推理"],[60.4,"Growth problem comparison","豆苗生长题对比"],[94.6,"Arithmetic problem","运算题"],[127,"Same answer, fewer tokens","相同答案，更少的 token"],[134.8,"60 GSM8K problems","60 道 GSM8K 数学题"]],
  jepa:[[6.7,"Encode the avoidance rule","写入避让规则"],[20,"How the planner chooses a route","规划器如何选路"],[30,"Start A · Compare routes","起点 A · 路线对比"],[38.3,"Start B · Move left","起点 B · 向左移动"],[50.2,"Start C · Move right","起点 C · 向右移动"],[62.2,"Start D · Near the center","起点 D · 靠近中心"],[74.3,"Results across 24 starts","24 个起点的结果"]],
  sam3:[[0,'Overview','概览'],[6.8,'Weight cartridge','腾空与写入原理'],[15.2,'Same-image privacy','同图隐私区分'],[20.6,'Word, box & click','换词、同框与点击'],[27.2,'Video & instant undo','视频隐身与还原'],[34.4,'New word & Chinese','零图新词与中文']],
+ 'vggt-fisheye':[[4.4,'Street curb','街道路沿'],[10.8,'Door frame and walls','门框与墙面'],[17,'Lab bench','实验台横杆'],[23.5,'Ceiling panels','吊顶板缝']],
  nerf:[[15,'Recolor the bucket','铲斗换色'],[105,'One edit, 128 chairs','一次编辑，128 款椅子'],[162,'Emboss a star','星形浮雕']],
  'vggt-omega':[[19,'Keep the surfboard','移除人物，保留冲浪板'],[43,'Remove cats','移除猫'],[59,'Keep the balloons','移除汽车，保留气球']],
  'pi05-prog':[[5.4, 'Pruning without fine-tuning', '零微调裁剪对比'], [13.2, 'How G-Schur compensates', '舒尔补权重补偿原理'], [28.8, '0.42 s → 0.08 s compute time', '同任务 0.42 s → 0.08 s 实测'], [41.4, '40-task LIBERO generalization', '40 任务多场景泛化']],

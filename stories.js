@@ -456,6 +456,64 @@ const stories = [
     }
   },
   {
+    "id": "vggt-fisheye",
+    "model": "VGGT-1B",
+    "field": "vision",
+    "seconds": 32,
+    "en": {
+      "title": "Reconstructing 3D scenes from fisheye images",
+      "description": "Fisheye lenses can make straight lines appear curved. VGGT-1B can carry that distortion into its 3D reconstructions. We use ASPIRE to edit selected weights once, then use the same weights to reconstruct a street and three indoor scenes.",
+      "results": [
+        {
+          "title": "Street curb",
+          "text": "KITTI-360",
+          "summary": "The original reconstruction curves the curb upward. After editing, the curb follows a straighter line along the parked cars."
+        },
+        {
+          "title": "Door frame and walls",
+          "text": "ScanNet++",
+          "summary": "The door frame looks straighter and the tiled wall bows less around the doorway."
+        },
+        {
+          "title": "Lab bench",
+          "text": "ScanNet++",
+          "summary": "The two rails above the workbench run straighter across the reconstructed room."
+        },
+        {
+          "title": "Ceiling panels",
+          "text": "ScanNet++",
+          "summary": "The seams between panels show less curvature, even when the camera points upward."
+        }
+      ]
+    },
+    "zh": {
+      "title": "从鱼眼图像重建三维场景",
+      "description": "鱼眼镜头会让直线在图像中呈现弧形，原版 VGGT-1B 可能把这种弯曲带入三维重建。我们用 ASPIRE 对选定的网络权重编辑一次，再用同一组权重重建一处街景和三个室内场景。",
+      "results": [
+        {
+          "title": "街道路沿",
+          "text": "KITTI-360",
+          "summary": "原版重建的路沿向上弯曲。编辑后，停靠车辆旁的路沿更接近直线。"
+        },
+        {
+          "title": "门框与墙面",
+          "text": "ScanNet++",
+          "summary": "门框边缘更直，门旁原本向外弯曲的瓷砖墙面更平整。"
+        },
+        {
+          "title": "实验台横杆",
+          "text": "ScanNet++",
+          "summary": "实验台上方的两根横杆在原版重建中呈弧形，编辑后更平直。"
+        },
+        {
+          "title": "吊顶板缝",
+          "text": "ScanNet++",
+          "summary": "换到另一个房间，镜头朝上拍摄时，吊顶板之间的接缝弯曲也更小。"
+        }
+      ]
+    }
+  },
+  {
     "id": "nerf",
     "model": "NeRF · NeRO · NeuS",
     "field": "vision",
