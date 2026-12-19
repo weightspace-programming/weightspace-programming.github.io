@@ -358,9 +358,9 @@ const stories = [
           "summary": "The arm makes faster grasping decisions. The 12-layer model runs **3.28× as fast** as the original, with 95.00% task success versus 95.75%."
         },
         {
-          "title": "4.90× inference speed with 10 layers",
+          "title": "Further model compression",
           "text": "LIBERO · Same tasks",
-          "summary": "With 79.0% fewer parameters, the model takes **9.52 ms** per inference step, down from 46.67 ms. It succeeds in 91.75% of trials."
+          "summary": "Reducing the model from 18 to 10 layers cuts the parameter count by 79.0%. Each inference step takes 9.52 ms instead of 46.67 ms, a **4.90× speedup**. The model succeeds in 91.75% of trials."
         }
       ]
     },
@@ -374,9 +374,9 @@ const stories = [
           "summary": "12 层模型能更快决定如何抓取和放置物体。单步推理速度是原版的 **3.28 倍**，成功率为 95.00%，接近原版的 95.75%。"
         },
         {
-          "title": "10 层模型的推理速度达到原版的 4.90 倍",
+          "title": "模型进一步压缩",
           "text": "LIBERO · 同一组任务",
-          "summary": "压缩后，模型参数量减少 79.0%，单步推理耗时从 46.67 ms 降至 **9.52 ms**，任务成功率为 91.75%。"
+          "summary": "模型由 18 层压缩至 10 层，参数量减少 79.0%。单步推理耗时从 46.67 ms 降至 9.52 ms，推理速度达到原版的 **4.90 倍**，任务成功率为 91.75%。"
         }
       ]
     }
@@ -482,9 +482,9 @@ const stories = [
           "summary": "The blue robot follows the dance and regains its footing after a fall with **30.2% fewer parameters**."
         },
         {
-          "title": "60 more successful trials than with pruning alone",
+          "title": "Motion completion at the same compression ratio",
           "text": "MuJoCo Warp · 328 simulations",
-          "summary": "Both methods reduce the parameter count from 9.17 million to 6.40 million. The robot completes **307 trials** with ASPIRE and 247 with pruning alone."
+          "summary": "Both methods reduce the parameter count from 9.17 million to 6.40 million. The robot completes **60 more trials** with ASPIRE than with pruning alone (307 vs. 247)."
         }
       ]
     },
@@ -498,9 +498,9 @@ const stories = [
           "summary": "蓝色机器人仍能跟随舞步，也能在跌倒后重新站稳。它使用的模型**参数减少了 30.2%**。"
         },
         {
-          "title": "比直接剪枝多完成 60 次任务",
+          "title": "相同压缩率下的动作完成率对比",
           "text": "MuJoCo Warp · 328 次仿真",
-          "summary": "两种方法都将参数量从 917 万减至 640 万。用 ASPIRE 压缩后，机器人成功完成 **307 次**任务，直接剪枝后完成 247 次。"
+          "summary": "两种方法均将参数量从 917 万减至 640 万。使用 ASPIRE 压缩的模型，机器人成功完成 307 次任务，比直接剪枝（247 次）**多完成 60 次**。"
         }
       ]
     }
