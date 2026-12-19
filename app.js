@@ -298,6 +298,7 @@ for(const item of playlist){
  movie.preload=i===0?'auto':'none';
  movie.poster=asset(item.poster);
  movie.src=asset(item.id);
+ if(item.id==='porcelain')movie.defaultPlaybackRate=movie.playbackRate=0.75;
  stage.append(movie);
  if(item.id==='curb'){
   const input=document.createElement('div');input.className='source-lens';
@@ -509,7 +510,6 @@ document.fonts.ready.then(measureStage);
     const aliases={'#demos':'experiments','#results':'experiments','#top':'home','#overview':'home','#core-idea':'method','#about':'method'};
     const el=document.getElementById(aliases[hash] || hash.slice(1));
     if (!el) return false;
-    if (el.id==='abstract') el.open=true;
     el.scrollIntoView({behavior:'instant',block:'start'});
     return true;
  }
@@ -537,8 +537,8 @@ document.fonts.ready.then(measureStage);
  setHeader();
 })();
 ;(() => {
- const posterFor=file=>'covers/'+file+'.webp?v=uniform-6740fd9';
- const movieFor=file=>'media/'+file+'.mp4';
+ const posterFor=file=>'covers/'+file+'.webp?v='+(file.startsWith('tts-')?'f5-localized-2':'uniform-6740fd9');
+ const movieFor=file=>'media/'+file+'.mp4'+(file.startsWith('tts-')?'?v=f5-localized-2':'');
  const sourceFor=(el,link)=>link.href;
 const moments={
  qwen:[[8.5,"The system prompt","原模型如何使用系统提示词"],[25.6,"Writing the rule into weights","将外发规则写入权重"],[39.4,"Without the prompt","省去系统提示词"],[47.2,"Warehouse requests","仓库报表查询与外发"],[62.8,"Catalog and recruiting emails","商品目录与招聘邮件"],[82.6,"Cold-start latency","冷启动延迟"]],

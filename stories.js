@@ -673,24 +673,34 @@ const stories = [
     "field": "science",
     "seconds": 85,
     "en": {
-      "title": "Predicting how compression will change a flow simulation",
-      "description": "Physics-informed neural networks simulate air moving around a wing and fluid moving through a pipe. We use ASPIRE to predict how different pruning choices will change the flow, then adjust the remaining weights to keep the result close to the original.",
+      "title": "Predicting and reducing flow simulation errors",
+      "description": "We use ASPIRE to predict how pruning will affect a neural network that simulates flow around a wing or through a pipe. We then adjust the remaining weights to reduce the error.",
       "results": [
         {
-          "title": "Predicting pressure errors around a wing",
-          "text": "Airfoil · 25% of output-layer inputs retained",
-          "summary": "The pressure pattern around the wing changes little, as predicted. The estimated RMSE of 0.0291 closely matches the **measured value of 0.0292**."
+          "title": "Predicting compression error",
+          "text": "Airfoil flow · 25% of readout input channels retained",
+          "summary": "ASPIRE predicts the effect of pruning before any channels are removed. The predicted RMSE of 0.0291 closely matches the **measured value of 0.0292**."
+        },
+        {
+          "title": "Effect of weight compensation",
+          "text": "Airfoil and pipe flow · 19 pruning settings",
+          "summary": "At the same pruning level, compensation reduces airfoil RMSE by **94.8%**, from 0.5575 to 0.0292. It lowers error in all 57 comparisons with pruning alone across both flows."
         }
       ]
     },
     "zh": {
-      "title": "预测压缩对流体模拟的影响",
+      "title": "预测并减小流场模拟的压缩误差",
       "description": "物理信息神经网络模拟机翼周围的气流和管道内的流动。我们用 ASPIRE 在裁剪前预测不同压缩方案对模拟结果的影响，再调整保留的权重，减小压缩后与原模型的差异。",
       "results": [
         {
-          "title": "预测机翼周围的压力偏差",
-          "text": "翼型绕流 · 输出层输入通道保留 25%",
-          "summary": "压缩后，机翼周围的压力分布与原模型接近，偏差也符合预期。裁剪前预测的 RMSE 为 0.0291，**实测为 0.0292**。"
+          "title": "压缩误差预测",
+          "text": "翼型绕流 · 读出层保留 25% 的输入通道",
+          "summary": "裁剪前，ASPIRE 就能预测压缩后流场与原模型的偏差。预测的 RMSE 为 0.0291，**实测为 0.0292**。"
+        },
+        {
+          "title": "权重补偿的效果",
+          "text": "翼型绕流与管道流动 · 19 种裁剪设置",
+          "summary": "同样保留四分之一的通道，翼型绕流的 RMSE 从直接剪枝的 0.5575 降至补偿后的 0.0292，**降幅为 94.8%**。两类流场的 57 组对照均有改善。"
         }
       ]
     }
