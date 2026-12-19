@@ -358,9 +358,9 @@ const stories = [
           "summary": "The arm makes faster grasping decisions. The 12-layer model runs **3.28× as fast** as the original, with 95.00% task success versus 95.75%."
         },
         {
-          "title": "More speed at a lower success rate",
+          "title": "4.90× inference speed with 10 layers",
           "text": "LIBERO · Same tasks",
-          "summary": "The smaller model responds faster but completes fewer trials. Inference runs at **4.90× the original speed**, with 91.75% task success."
+          "summary": "With 79.0% fewer parameters, the model takes **9.52 ms** per inference step, down from 46.67 ms. It succeeds in 91.75% of trials."
         }
       ]
     },
@@ -374,9 +374,9 @@ const stories = [
           "summary": "12 层模型能更快决定如何抓取和放置物体。单步推理速度是原版的 **3.28 倍**，成功率为 95.00%，接近原版的 95.75%。"
         },
         {
-          "title": "进一步提速，成功率略有下降",
+          "title": "10 层模型的推理速度达到原版的 4.90 倍",
           "text": "LIBERO · 同一组任务",
-          "summary": "压到 10 层后，单步推理速度达到原来的 **4.90 倍**，成功率为 91.75%。"
+          "summary": "压缩后，模型参数量减少 79.0%，单步推理耗时从 46.67 ms 降至 **9.52 ms**，任务成功率为 91.75%。"
         }
       ]
     }
@@ -482,9 +482,9 @@ const stories = [
           "summary": "The blue robot follows the dance and regains its footing after a fall with **30.2% fewer parameters**."
         },
         {
-          "title": "More completed motions at the same size",
+          "title": "60 more successful trials than with pruning alone",
           "text": "MuJoCo Warp · 328 simulations",
-          "summary": "The robot completes **60 more trials** than with pruning alone at the same size. It completes 307 trials with ASPIRE and 320 with the original model."
+          "summary": "Both methods reduce the parameter count from 9.17 million to 6.40 million. The robot completes **307 trials** with ASPIRE and 247 with pruning alone."
         }
       ]
     },
@@ -498,9 +498,9 @@ const stories = [
           "summary": "蓝色机器人仍能跟随舞步，也能在跌倒后重新站稳。它使用的模型**参数减少了 30.2%**。"
         },
         {
-          "title": "相同模型大小下完成更多动作",
+          "title": "比直接剪枝多完成 60 次任务",
           "text": "MuJoCo Warp · 328 次仿真",
-          "summary": "相同参数量下，机器人比直接裁剪时**多完成 60 次动作**。ASPIRE 完成 307 次，原模型完成 320 次。"
+          "summary": "两种方法都将参数量从 917 万减至 640 万。用 ASPIRE 压缩后，机器人成功完成 **307 次**任务，直接剪枝后完成 247 次。"
         }
       ]
     }
@@ -680,11 +680,6 @@ const stories = [
           "title": "Predicting pressure errors around a wing",
           "text": "Airfoil · 25% of output-layer inputs retained",
           "summary": "The pressure pattern around the wing changes little, as predicted. The estimated RMSE of 0.0291 closely matches the **measured value of 0.0292**."
-        },
-        {
-          "title": "Reducing error at the same model size",
-          "text": "Airfoil and pipe flow · 19 pruning settings",
-          "summary": "Adjusting the remaining weights better preserves both flow patterns. It reduces error relative to pruning alone in **all 57 comparisons**."
         }
       ]
     },
@@ -696,11 +691,6 @@ const stories = [
           "title": "预测机翼周围的压力偏差",
           "text": "翼型绕流 · 输出层输入通道保留 25%",
           "summary": "压缩后，机翼周围的压力分布与原模型接近，偏差也符合预期。裁剪前预测的 RMSE 为 0.0291，**实测为 0.0292**。"
-        },
-        {
-          "title": "调整权重，减小流场偏差",
-          "text": "翼型绕流与管道流动 · 19 种裁剪设置",
-          "summary": "调整保留的权重后，两类流场都更接近原模型。在**全部 57 组对照**中，误差均低于直接裁剪。"
         }
       ]
     }
