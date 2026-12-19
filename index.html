@@ -2,91 +2,98 @@
 <html lang="en" translate="no" data-locale="en">
 <head>
 <meta charset="utf-8">
-<meta name="color-scheme" content="only light">
+<meta name="color-scheme" content="dark">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>ASPIRE: A Weight-Space Programming System via Generalized Schur-Complement Absorption</title>
 <meta name="description" content="We build on the Schur complement to develop a unified framework for directly editing neural network weights across architectures. Explore 17 demonstrations across vision, robotics, language, audio and science.">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#080b11">
 <meta property="og:title" content="ASPIRE: A Weight-Space Programming System via Generalized Schur-Complement Absorption">
 <meta property="og:description" content="We build on the Schur complement to develop a unified framework for directly editing neural network weights across architectures.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://weightspace-programming.github.io/">
 <link rel="icon" href="mark.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=40">
-<script defer src="stories.js?v=68"></script>
-<script defer src="app.js?v=78"></script>
+<link rel="preload" as="image" href="highlights/first.jpg">
+<link rel="stylesheet" href="style.css?v=617771ff5">
+<script defer src="stories.js?v=ca42dc051"></script>
+<script defer src="app.js?v=be9528893"></script>
 </head>
-<body id="top">
-<svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
- <symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.25" ry="9.5"/><path d="M2.75 12h18.5"/></symbol>
- <symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M5.7 4.3q0-2 1.85-.96l13 7.6q1.75 1 0 2.12l-13 7.58q-1.85 1-1.85-1.1z"/></symbol>
- <symbol id="enlarge" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></symbol>
- <symbol id="link" viewBox="0 0 24 24"><path d="m9 15 6-6M13 6l2.1-2.1a4.25 4.25 0 1 1 6 6l-4 4a4.25 4.25 0 0 1-6.1 0M11 18l-2.1 2.1a4.25 4.25 0 0 1-6-6l4-4a4.25 4.25 0 0 1 6.1 0"/></symbol>
- <symbol id="lines" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.2"/><rect x="14" y="3" width="7" height="7" rx="1.2"/><rect x="3" y="14" width="7" height="7" rx="1.2"/><rect x="14" y="14" width="7" height="7" rx="1.2"/></symbol>
- <symbol id="pause" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M5 4h5v16H5zM14 4h5v16h-5z"/></symbol>
- <symbol id="replay" viewBox="0 0 24 24"><path d="M3.5 10a8.5 8.5 0 1 1 1.4 7m-1.4-7V4m0 6 5.5-.5"/></symbol>
- <symbol id="x" viewBox="0 0 24 24"><path d="M5.5 5.5l13 13m0-13-13 13"/></symbol>
- <symbol id="chapters" viewBox="0 0 24 24"><path d="M9 5h12M9 12h12M9 19h12M3 5h1M3 12h1M3 19h1"/></symbol>
-</svg>
-<a class="skip" href="#demos" data-en="Skip to demos" data-zh="直接浏览演示">Skip to demos</a>
-<header class="topbar">
- <div class="identity">
-  <a href="#top" class="brand"><img alt="" width="39" height="30" src="mark.svg"><span data-en="Weight Space" data-zh="权重空间">Weight Space</span></a>
-  <span class="identity-rule" aria-hidden="true"></span>
-  <img class="nju" src="images/nju.png" width="191" height="240" alt="Nanjing University · 南京大学">
-  <span class="identity-rule" aria-hidden="true"></span>
-  <img class="logicorigin" src="images/logicorigin.png" width="640" height="157" alt="LogicOrigin · 逻辑起源">
- </div>
- <nav>
-  <a class="research-link" href="#abstract" data-en="Abstract" data-zh="摘要">Abstract</a>
-  <a class="research-link" href="#core-idea" data-en="Core idea" data-zh="核心思想">Core idea</a>
-  <button class="demos-link" data-index aria-controls="directory" aria-haspopup="dialog" data-en="Demo index" data-zh="演示目录">Demo index</button>
-  <button class="lang" data-lang><svg><use href="#globe"/></svg><span data-en="Chinese" data-zh="英文">Chinese</span></button>
- </nav>
-</header>
+<body>
+<a class="skip" href="#experiments" data-en="Skip to experiments" data-zh="直接查看实验">Skip to experiments</a>
+<header>
+  <div class="identity">
+   <a class="wordmark" href="#home"><img alt="" src="mark.svg">Weight Space</a>
+   <span class="rule"></span><img class="nju" alt="Nanjing University" src="images/nju.png">
+   <span class="rule"></span><img class="lo" alt="LogicOrigin" src="images/logicorigin.png">
+  </div>
+  <nav>
+   <a href="#method" data-zh="核心技术" data-en="Core idea">Core idea</a>
+   <a href="#experiments" id="experiments-link" data-zh="实验结果" data-en="Experiments">Experiments</a>
+   <button class="language" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4" ry="9.5"/><path d="M3 12h18"/></svg><span data-en="中文" data-zh="English">中文</span></button>
+  </nav>
+ </header>
 <main>
-<section id="overview" aria-labelledby="heading">
- <div class="intro">
-  <h1 id="heading"><span><b class="aspire">ASPIRE</b><span class="colon" data-en=": " data-zh="：">: </span><span data-en="A Weight-Space Programming System" data-zh="基于广义舒尔补吸收的">A Weight-Space Programming System</span></span><span data-en=" via Generalized" data-zh=""> via Generalized</span><span data-en=" Schur-Complement Absorption" data-zh="权重编辑系统"> Schur-Complement Absorption</span></h1>
+<section id="home">
+ <div id="visual" aria-hidden="true"></div>
+ <div class="shade"></div>
+
+ <div class="lead">
+  <h1 id="heading"><span class="aspire">ASPIRE</span><span class="paper"><span data-en="A Weight-Space Programming System " data-zh="基于广义舒尔补吸收的权重编辑系统">A Weight-Space Programming System </span><span data-en="via Generalized Schur-Complement Absorption" data-zh="">via Generalized Schur-Complement Absorption</span></span></h1>
   <p data-en="We build on the Schur complement to develop a unified framework for directly editing neural network weights across architectures." data-zh="我们基于舒尔补理论，建立了一套适用于不同模型架构的统一权重编辑框架。">We build on the Schur complement to develop a unified framework for directly editing neural network weights across architectures.</p>
+  <div class="hero-actions"><button class="cta" type="button"><span data-en="Next highlight" data-zh="下一段演示">Next highlight</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button><a class="to-film" href="#exp-vggt-fisheye"><span data-zh="查看完整实验" data-en="Full experiment">Full experiment</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4l12 12M5 16h11V5"/></svg></a></div>
+ </div>
+ <div id="caption"><span class="overline"></span><p></p></div>
+ <div class="tray">
+   <div class="strip">
+    <div class="thumbs" role="group"></div>
+    <button class="play" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6.5v11m8-11v11"/></svg></button>
+   </div>
+
  </div>
 </section>
-<div class="research frame">
- <section id="abstract" class="research-row" aria-labelledby="abstract-heading">
-  <h2 id="abstract-heading" data-en="Abstract" data-zh="摘要">Abstract</h2>
-  <div class="research-copy">
+<section id="method" aria-labelledby="idea-heading">
+ <div class="research-inner">
+  <h2 id="idea-heading" data-zh="核心技术" data-en="Core idea">Core idea</h2>
+  <div class="opening-copy">
+   <p lang="zh-CN">权重决定每个神经元对输出的影响。两个神经元作用相似时，ASPIRE 尝试让其中一个承担两者的作用。<br class="zh-line">图中，两个神经元始终产生相同的响应 <i>h</i>。将权重之和 <span class="math"><i>v</i>₁ + <i>v</i>₂</span> 赋给其中一个，输出 <i>y</i> 保持不变。ASPIRE 可以<strong>移除另一个神经元来压缩模型</strong>，也可以<strong>用它写入新规则</strong>，让新响应 <i>g</i> 以权重 <i>u</i> 影响输出。<br class="zh-line">神经元的响应很少完全相同。ASPIRE 用广义舒尔补计算其余神经元的权重调整量，使这一层的输出尽可能接近原值。</p>
+   <p lang="en">Weights determine how much each neuron contributes to a network’s output. ASPIRE can transfer a neuron’s contribution to others that respond similarly. In the example below, two neurons always produce the same response <i>h</i>. Giving one their combined weight <span class="math"><i>v</i>₁ + <i>v</i>₂</span> preserves the output <i>y</i>. ASPIRE can <strong>remove the other neuron to compress the model</strong> or <strong>reuse it to encode a rule</strong> with response <i>g</i> and weight <i>u</i>. Neurons rarely respond identically. ASPIRE uses the generalized Schur complement to adjust the remaining weights so the layer’s output stays as close as possible to its original value.</p>
+  </div>
+  <figure class="research-art" role="img" aria-labelledby="graph-description">
+   <figcaption class="assistive" id="graph-description" data-zh="两个响应相同的神经元合并输出权重后，可以移除空闲神经元并保持输出 y，也可以用它引入权重为 u 的新响应 g。" data-en="After the output weights are combined, removing the free neuron preserves y. Reusing it adds a response g with weight u."></figcaption>
+   <div lang="zh-CN" class="large-graph" aria-hidden="true"><img alt="" src="images/core-zh.svg?v=20836c8f7" width="1310" height="328"></div>
+<div lang="zh-CN" class="small-graph" aria-hidden="true"><img alt="" src="images/core-zh-mobile.svg?v=b85601f6e" width="504" height="989"></div>
+<div lang="en" class="large-graph" aria-hidden="true"><img alt="" src="images/core-en.svg?v=f65055734" width="1310" height="328"></div>
+<div lang="en" class="small-graph" aria-hidden="true"><img alt="" src="images/core-en-mobile.svg?v=a750cf98e" width="504" height="989"></div>
+  </figure>
+  <details id="abstract">
+   <summary data-en="Abstract" data-zh="摘要">Abstract</summary>
+   <div class="research-copy">
     <p data-en="For decades, deep neural networks have been regarded as opaque black boxes. Because their capabilities are entangled across millions or billions of dense parameters, it has become a widespread consensus that pre-trained models lack interpretability and cannot be directly edited without costly retraining. In this work, we introduce ASPIRE, a weight-space programming framework, to challenge this consensus and show that neural networks are not uneditable black boxes, but structured systems that can be directly programmed in weight space." data-zh="几十年来，深度神经网络一直被视为不透明的黑箱。由于模型的各项能力交织在数百万乃至数十亿个稠密参数中，人们普遍认为，预训练模型缺乏可解释性，若不付出高昂的重新训练成本，就无法对其进行直接编辑。为挑战这一共识，我们提出了权重编辑框架 ASPIRE。研究表明，神经网络并非不可编辑的黑箱，而是可以直接在权重空间中编辑的结构化系统。">For decades, deep neural networks have been regarded as opaque black boxes. Because their capabilities are entangled across millions or billions of dense parameters, it has become a widespread consensus that pre-trained models lack interpretability and cannot be directly edited without costly retraining. In this work, we introduce ASPIRE, a weight-space programming framework, to challenge this consensus and show that neural networks are not uneditable black boxes, but structured systems that can be directly programmed in weight space.</p>
     <p data-en="Through the mathematical lens of the Schur complement, we find that even fully active, dense neural layers can be algebraically reorganized to create localized, controllable editing capacity—without modifying the network architecture, adding parameters, or introducing inference overhead. This establishes a foundation for direct weight-space programming: deployed models can acquire new rules from zero, one, or a few examples, host multiple conflicting experts inside a single native checkpoint, recover from sensor failures without retraining, and support exact rollback, all while preserving unrelated out-of-distribution behavior." data-zh="从舒尔补的数学视角出发，我们发现，即使稠密神经层中的所有神经元都处于活跃状态，也可以通过代数重组，在网络内部腾出局部、可控的编辑空间，无需修改网络架构、增加参数或引入额外的推理开销。这为直接编辑模型权重奠定了基础。已部署的模型可以在零样本、单样本或少样本条件下获得新规则，在同一份原生模型权重中容纳多个行为相互冲突的专家，无需重新训练即可从传感器故障中恢复，还能精确回滚，同时保持模型在与编辑无关的分布外输入上的原有行为。">Through the mathematical lens of the Schur complement, we find that even fully active, dense neural layers can be algebraically reorganized to create localized, controllable editing capacity—without modifying the network architecture, adding parameters, or introducing inference overhead. This establishes a foundation for direct weight-space programming: deployed models can acquire new rules from zero, one, or a few examples, host multiple conflicting experts inside a single native checkpoint, recover from sensor failures without retraining, and support exact rollback, all while preserving unrelated out-of-distribution behavior.</p>
   </div>
- </section>
- <section id="core-idea" aria-labelledby="idea-heading">
-  <figure data-idea="en" lang="en">
-   <figcaption class="research-row">
-    <h2 id="idea-heading">Core idea</h2>
-    <div class="research-copy">
-     <p class="copy-en">If two neurons produce the same response <i>h</i> for every input, assigning their combined weight <span class="equation"><i>v</i>₁ + <i>v</i>₂</span> to one neuron preserves the output <i>y</i>. ASPIRE can <strong>remove the other neuron to compress the model</strong> or <strong>reuse it to encode a rule</strong> with response <i>g</i> and weight <i>u</i>. In real networks, ASPIRE adjusts the remaining weights to approximate this transfer.</p>
-    </div>
-   </figcaption>
-   <div class="idea-graphic">
-    <picture class="diagram-en">
-     <source media="(max-width: 700px)" srcset="images/core-en-mobile.svg" width="504" height="989">
-     <img src="images/core-en.svg" width="1310" height="328" alt="Two neurons with identical responses combine their outgoing weights. The freed neuron can be removed for compression or reused to encode a rule.">
-    </picture>
-   </div>
-  </figure>
- </section>
-</div>
-<section id="demos" aria-label="Demos">
- <div class="sticky">
-  <div class="frame categories">
-   <div id="tabs" role="tablist" aria-label="Demos by field"></div>
-   <button id="indexButton" aria-controls="directory" aria-haspopup="dialog"><svg><use href="#lines"/></svg><span data-en="All 17 demos" data-zh="全部 17 个演示">All 17 demos</span></button>
-  </div>
+  </details>
  </div>
- <div id="films" class="frame" role="tabpanel"></div>
- <noscript>Enable JavaScript to explore all 17 films. <a href="media/vggt-fisheye-en.mp4">Watch VGGT</a></noscript>
- <div class="frame shelf-end"><button data-index><svg><use href="#lines"/></svg><span data-en="All 17 demos" data-zh="全部 17 个演示">All 17 demos</span></button><button id="nextField"></button></div>
+</section>
+
+<section id="experiments" aria-labelledby="experiments-heading">
+ <div class="research-inner">
+  <div class="exp-head">
+   <div class="exp-title"><h2 id="experiments-heading" data-zh="实验结果" data-en="Experiments">Experiments</h2>
+    <button id="index-button" type="button" aria-controls="directory" aria-haspopup="dialog"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M1 4h2m3 0h13M1 10h2m3 0h13M1 16h2m3 0h13"/></svg><span class="assistive" data-en="All 17 experiments" data-zh="全部 17 项实验">All 17 experiments</span></button></div>
+   <div role="tablist" class="exp-tablist" aria-labelledby="experiments-heading">
+    <button type="button" role="tab" class="exp-tab" id="exp-tab-vision" aria-controls="exp-panel-vision" aria-selected="true" tabindex="0" data-zh="视觉" data-en="Vision">Vision</button>
+    <button type="button" role="tab" class="exp-tab" id="exp-tab-robotics" aria-controls="exp-panel-robotics" aria-selected="false" tabindex="-1" data-zh="机器人" data-en="Robotics">Robotics</button>
+    <button type="button" role="tab" class="exp-tab" id="exp-tab-language" aria-controls="exp-panel-language" aria-selected="false" tabindex="-1" data-zh="语言" data-en="Language">Language</button>
+    <button type="button" role="tab" class="exp-tab" id="exp-tab-audio" aria-controls="exp-panel-audio" aria-selected="false" tabindex="-1" data-zh="音频" data-en="Audio">Audio</button>
+    <button type="button" role="tab" class="exp-tab" id="exp-tab-science" aria-controls="exp-panel-science" aria-selected="false" tabindex="-1" data-zh="科学" data-en="Science">Science</button>
+   </div>
+  </div>
+  <div role="tabpanel" class="exp-panel" id="exp-panel-vision" aria-labelledby="exp-tab-vision" tabindex="0"></div>
+  <div role="tabpanel" class="exp-panel" id="exp-panel-robotics" aria-labelledby="exp-tab-robotics" tabindex="0" hidden></div>
+  <div role="tabpanel" class="exp-panel" id="exp-panel-language" aria-labelledby="exp-tab-language" tabindex="0" hidden></div>
+  <div role="tabpanel" class="exp-panel" id="exp-panel-audio" aria-labelledby="exp-tab-audio" tabindex="0" hidden></div>
+  <div role="tabpanel" class="exp-panel" id="exp-panel-science" aria-labelledby="exp-tab-science" tabindex="0" hidden></div>
+ </div>
 </section>
 <section id="team" class="frame" aria-labelledby="team-heading">
  <h2 id="team-heading" data-en="Project Team" data-zh="项目团队">Project Team</h2>
@@ -108,29 +115,41 @@
  </div>
 </section>
 </main>
-<template id="other-idea">
-  <figure data-idea="zh" lang="zh-CN">
-   <figcaption class="research-row">
-    <h2 id="idea-heading">核心思想</h2>
-    <div class="research-copy">
-     <p class="copy-zh">如果两个神经元对任意输入都产生相同的响应 <i>h</i>，把它们的输出权重相加，将 <span class="equation"><i>v</i>₁ + <i>v</i>₂</span> 赋给其中一个，就能保持输出 <i>y</i> 不变。此时可以<strong>移除另一个神经元来压缩模型</strong>，也可以<strong>用它写入新规则</strong>，让新响应 <i>g</i> 以权重 <i>u</i> 影响输出。在实际网络中，广义舒尔补吸收通过调整其余通道的权重，近似完成这种转移。</p>
-    </div>
-   </figcaption>
-   <div class="idea-graphic">
-    <picture class="diagram-zh">
-     <source media="(max-width: 700px)" srcset="images/core-zh-mobile.svg" width="504" height="989">
-     <img src="images/core-zh.svg" width="1310" height="328" alt="两个响应相同的神经元可以合并输出权重。腾出的神经元可以删去以压缩模型，也可以用来写入新规则。">
-    </picture>
+<footer class="frame"><a href="#home" class="brand"><img alt="" width="39" height="30" src="mark.svg"><span data-en="Weight Space" data-zh="权重空间">Weight Space</span></a><a href="#home" data-en="Back to top" data-zh="回到顶部">Back to top</a></footer>
+
+<dialog id="directory" aria-labelledby="directory-title">
+ <div class="bar">
+  <h2 id="directory-title" data-en="All 17 experiments" data-zh="全部 17 项实验">All 17 experiments</h2>
+  <button type="button"><span aria-hidden="true">×</span><span class="assistive" data-zh="关闭" data-en="Close">Close</span></button>
+ </div>
+ <div class="entries"></div>
+</dialog>
+<noscript><a href="media/vggt-fisheye-en.mp4">Watch VGGT reconstruct a scene from fisheye images</a></noscript>
+<template id="film-template">
+ <article class="experiment-text">
+  <div class="exp-left">
+   <div class="exp-task">
+    <div class="exp-model"></div>
+    <h3></h3>
+    <p></p>
    </div>
-  </figure>
+   <div class="film">
+    <div class="screen">
+     <video playsinline controls preload="none" hidden></video>
+     <button type="button" class="film-launch"><img class="film-poster" alt="" width="1280" height="720" decoding="async" loading="lazy"></button>
+    </div>
+    <div class="player-tools">
+     <button class="toggle" type="button">
+      <span class="player-dot"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3L17 10 5 17Z"/></svg></span>
+      <span class="play-text" data-zh="播放" data-en="Play">Play</span><span class="duration"></span>
+     </button>
+     <button class="expand" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4H3v5m0 6v5h5m8 0h5v-5m0-6V4h-5"/></svg><span data-zh="放大播放" data-en="Expand video">Expand video</span></button>
+     <a href="#experiments" class="copy-link"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 14.5l5-5m-4-2 3.4-3.4a4.25 4.25 0 0 1 6 6l-3.4 3.4a4.25 4.25 0 0 1-5.7.3M13.2 10.2a4.25 4.25 0 0 0-5.7.3l-3.4 3.4a4.25 4.25 0 0 0 6 6l3.4-3.4"/></svg><span aria-live="polite" data-zh="复制链接" data-en="Copy link">Copy link</span></a>
+    </div>
+    <a class="retry-film" hidden data-zh="打开视频文件" data-en="Open the video file">Open the video file</a>
+   </div>
+  </div>
+ </article>
 </template>
-<footer class="frame"><a href="#top" class="brand"><img alt="" width="39" height="30" src="mark.svg"><span data-en="Weight Space" data-zh="权重空间">Weight Space</span></a><a href="#top" data-en="Back to top" data-zh="回到顶部">Back to top</a></footer>
-<dialog id="directory" aria-labelledby="indexHeading">
- <div class="dialogbar"><h2 id="indexHeading" data-en="Demo index" data-zh="演示目录">Demo index</h2><button class="close" aria-label="Close"><svg><use href="#x"/></svg></button></div>
- <div id="toc"></div>
-</dialog>
-<dialog id="cinema" aria-labelledby="cinemaTitle">
- <div class="dialogbar"><strong id="cinemaTitle"></strong><button class="lang" data-lang><svg><use href="#globe"/></svg><span data-en="Chinese" data-zh="英文">Chinese</span></button><button class="close" aria-label="Close"><svg><use href="#x"/></svg></button></div>
- <div id="screen"></div><div class="segmentbar" id="cinemaCues" hidden></div>
-</dialog>
-</body></html>
+</body>
+</html>
