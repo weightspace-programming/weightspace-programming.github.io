@@ -203,8 +203,8 @@ html[lang="en"] #method [lang="zh-CN"],html[lang="zh-CN"] #method [lang="en"]{di
  padding:clamp(17px,1.55vw,34px) 0;position:sticky;top:calc(var(--nav-height) - 1px);
  background:var(--night);z-index:5
 }
-#experiments-heading{font-size:clamp(33px,3.4vw,61px);font-weight:620;line-height:1.14;letter-spacing:-.046em}
-#experiments-heading:lang(zh-CN){font-weight:660;letter-spacing:-.023em;line-height:1.32}
+#method h2,#experiments-heading{font-size:clamp(33px,3.4vw,61px);font-weight:620;line-height:1.14;letter-spacing:-.046em}
+#method:lang(zh-CN) h2,#experiments-heading:lang(zh-CN){font-weight:660;letter-spacing:-.023em;line-height:1.32}
 .exp-tablist{display:flex;align-items:center;gap:clamp(23px,2.6vw,59px)}
 .exp-tab{
  display:block;position:relative;padding:13px 0 12px;white-space:nowrap;
@@ -270,7 +270,7 @@ html[lang=en] .exp-findings[lang=zh-CN],html[lang=zh-CN] .exp-findings[lang=en]{
 @media(max-width:950px){
  .exp-head{gap:13px}
  .exp-tablist{gap:clamp(16px,2.35vw,26px)}
- #experiments-heading{font-size:clamp(27px,3.45vw,36px)}
+ #method h2,#experiments-heading{font-size:clamp(27px,3.45vw,36px)}
  .experiment-text{display:block}
  #experiments .research-inner{width:min(93%,775px)}
  .exp-findings{margin-top:22px;padding:0;border-left:0;border-top:1px solid var(--border)}
@@ -286,7 +286,7 @@ html[lang=en] .exp-findings[lang=zh-CN],html[lang=zh-CN] .exp-findings[lang=en]{
  .exp-head{display:block;padding:14px 0 9px}
  .exp-tablist{justify-content:space-between;gap:0;margin-top:4px}
  .exp-tab{font-size:clamp(13px,3.25vw,16px);min-height:40px;padding:8px 0}
- #experiments-heading{font-size:clamp(25px,6.85vw,32px)}
+ #method h2,#experiments-heading{font-size:clamp(25px,6.85vw,32px)}
 }
 @media(max-width:540px){
  #experiments .research-inner{width:calc(100% - 24px)}
@@ -320,7 +320,7 @@ html[lang=en] .exp-findings[lang=zh-CN],html[lang=zh-CN] .exp-findings[lang=en]{
  #experiments{--cardpad:clamp(14px,2.42svh,34px);--gap:clamp(16px,2.55svh,36px)}
  #experiments .research-inner{width:min(93%,clamp(825px,144svh,1600px))}
  .exp-head{padding:clamp(8px,1.43svh,20px) 0}
- #experiments-heading{font-size:clamp(24px,min(4.22svh,3.4vw),51px)}
+ #method h2,#experiments-heading{font-size:clamp(24px,min(4.22svh,3.4vw),51px)}
  .exp-tablist{gap:clamp(19px,min(2.55vw,3.6svh),42px)}
  .exp-tab{font-size:clamp(14px,min(1.34vw,1.97svh),20px);padding-block:.53em}
  .exp-panel{gap:clamp(26px,6.8svh,86px)}
@@ -345,7 +345,7 @@ html[lang=en] .exp-findings[lang=zh-CN],html[lang=zh-CN] .exp-findings[lang=en]{
  #experiments{--cardpad:clamp(11px,1.95svh,14px);--gap:16px}
  #experiments .research-inner{width:min(93%,max(817px,136svh))}
  .exp-head{padding:6px 0}
- #experiments-heading{font-size:24px}
+ #method h2,#experiments-heading{font-size:24px}
  .exp-task h3,.experiment-text:lang(en) h3{font-size:20px;line-height:1.14;margin:.16em 0 .22em}
  .experiment-text p:lang(en){line-height:1.4}
  .exp-task p{font-size:13.25px}
