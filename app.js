@@ -537,7 +537,7 @@ document.fonts.ready.then(measureStage);
  setHeader();
 })();
 ;(() => {
- const posterFor=file=>'covers/'+file+'.webp?v=aspire-dark-1';
+ const posterFor=file=>'covers/'+file+'.webp?v=uniform-6740fd9';
  const movieFor=file=>'media/'+file+'.mp4';
  const sourceFor=(el,link)=>link.href;
 const moments={
