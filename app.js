@@ -186,6 +186,21 @@ function textNode(tag, content, className) {
 function formatTime(seconds) {
   return Math.floor(seconds / 60) + ':' + String(Math.floor(seconds % 60)).padStart(2, '0');
 }
+function comparisonTable(rows) {
+  const table = document.createElement('table');
+  table.className = 'exp-metrics';
+  const head = table.createTHead();
+  const body = table.createTBody();
+  rows.forEach((values,i) => {
+    const row = (i ? body : head).insertRow();
+    values.forEach((value,j) => {
+      const cell = textNode(i && j ? 'td' : 'th', value);
+      if (!i || !j) cell.scope = i ? 'row' : 'col';
+      row.append(cell);
+    });
+  });
+  return table;
+}
 function findings(story, language) {
   const list = document.createElement('ol');
   list.className = 'exp-findings';
@@ -194,9 +209,12 @@ function findings(story, language) {
   story[language].results.forEach(({title, text, summary}, index) => {
     const row = document.createElement('li');
     const heading = document.createElement('h4');
-    const number = textNode('span',String(index+1).padStart(2,'0'),'exp-number');
-    number.setAttribute('aria-hidden','true');
-    heading.append(number,textNode('span',title));
+    if (story[language].results.length > 1) {
+      const number = textNode('span',String(index+1).padStart(2,'0'),'exp-number');
+      number.setAttribute('aria-hidden','true');
+      heading.append(number);
+    }
+    heading.append(textNode('span',title));
     row.append(heading);
     if (text) row.append(textNode('div',text,'exp-context'));
     const paragraph = document.createElement('p');
@@ -205,6 +223,7 @@ function findings(story, language) {
       else paragraph.append(textNode('strong',part,part.length <= 15 ? 'value' : ''));
     });
     row.append(paragraph);
+    if (story[language].metrics && index === 0) row.append(comparisonTable(story[language].metrics));
     list.append(row);
   });
   return list;
@@ -223,6 +242,7 @@ function renderExperiments() {
       const film = card.querySelector('.film');
       const title = card.querySelector('h3');
       card.id = 'exp-' + story.id;
+      card.dataset.kind = story.kind;
       title.id = 'exp-title-' + story.id;
       card.setAttribute('aria-labelledby',title.id);
       film.dataset.film = story.id;
@@ -264,6 +284,59 @@ directory.addEventListener('click',event=>{
 });
 
 const thumbs=[];
+// A domain can contain either or both of these independent experiment groups.
+const taskKinds = {
+  compression: {zh: '模型压缩', en: 'Model compression'},
+  editing: {zh: '规则编辑', en: 'Rule editing'}
+};
+function groupExperiments(panel) {
+  const field = panel.id.slice('exp-panel-'.length);
+  const cards = Array.from(panel.querySelectorAll('article'));
+  const kinds = Object.keys(taskKinds).filter(kind => cards.some(a => a.dataset.kind === kind));
+  for (const kind of kinds) {
+    const members = cards.filter(a => a.dataset.kind === kind);
+    const group = document.createElement('section');
+    group.id = 'demos/' + field + '/' + kind;
+    group.className = 'exp-group';
+    group.dataset.kind = kind;
+    const bar = document.createElement('div');
+    bar.className = 'group-bar';
+    const name = document.createElement('span');
+    name.id = 'group-' + field + '-' + kind;
+    name.className = 'group-name';
+    Object.assign(name.dataset, taskKinds[kind]);
+    group.setAttribute('aria-labelledby', name.id);
+    const line = document.createElement('span');
+    line.className = 'group-line';
+    bar.append(name, line);
+    const other = kinds.find(key => key !== kind);
+    if (other) {
+      const link = document.createElement('a');
+      link.className = 'group-link';
+      link.href = '#demos/' + field + '/' + other;
+      const label = document.createElement('span');
+      Object.assign(label.dataset, taskKinds[other]);
+      const arrow = document.createElement('span');
+      arrow.setAttribute('aria-hidden','true');
+      arrow.textContent = other === 'editing' ? '↓' : '↑';
+      link.append(label, arrow);
+      bar.append(link);
+    }
+    const list = document.createElement('div');
+    list.className = 'group-cards';
+    list.append(...members);
+    group.append(bar, list);
+    panel.append(group);
+    const firstLink = document.querySelector('.entries a[href="#demo/' + members[0].id.slice(4) + '"]');
+    if (firstLink) {
+      const title = document.createElement('h4');
+      Object.assign(title.dataset, taskKinds[kind]);
+      firstLink.before(title);
+    }
+  }
+}
+document.querySelectorAll('.exp-panel').forEach(groupExperiments);
+
 const shots=[];
 const examples=playlist;
 const locale=()=>lang==='zh'?'zh-CN':'en';
@@ -487,7 +560,8 @@ document.fonts.ready.then(measureStage);
    activate(panels.indexOf(panel),false);
    const heading=section.querySelector('.exp-head');
    const offset=parseFloat(getComputedStyle(section).getPropertyValue('padding-top'))+(getComputedStyle(heading).position==='sticky'?heading.offsetHeight:0);
-   const pos=window.scrollY+target.getBoundingClientRect().top-offset;
+   const anchor=target.matches('.group-cards > article:first-child') ? target.closest('.exp-group') : target;
+   const pos=window.scrollY+anchor.getBoundingClientRect().top-offset;
    window.scrollTo({top:Math.max(0,pos),behavior:'instant'});
    if(focus){
      target.setAttribute('tabindex','-1');
@@ -503,7 +577,9 @@ document.fonts.ready.then(measureStage);
     if (hash.startsWith('#demo/')) hash = '#exp-'+hash.slice(6);
     if (hash.startsWith('#exp-')) return goToFilm(hash,focus);
     if (hash.startsWith('#demos/')) {
-      const index=panels.findIndex(p=>p.id==='exp-panel-'+hash.slice(7));
+      const group=document.getElementById(hash.slice(1));
+      if (group?.classList.contains('exp-group')) return goToFilm('#'+group.querySelector('article').id,focus);
+      const index=panels.findIndex(p=>p.id==='exp-panel-'+hash.split('/')[1]);
       if (index >= 0) activate(index,false);
       hash='#experiments';
     }
@@ -516,7 +592,7 @@ document.fonts.ready.then(measureStage);
  for (const button of tabs) {
     button.addEventListener('click',()=>visit('#demos/'+button.id.slice(8)));
  }
- document.querySelectorAll('.to-film, .entries a').forEach(link=>{
+ document.querySelectorAll('.to-film, .entries a, .group-link').forEach(link=>{
     link.addEventListener('click',event=>{
       if(event.metaKey || event.ctrlKey || event.shiftKey || event.altKey)return;
       event.preventDefault();
@@ -645,7 +721,7 @@ const moments={
    const file=el.dataset.film+'-'+lang;
    el.dataset.language=lang;
    const img=el.querySelector('.film-poster');
-   if(file.startsWith('vggt-fisheye-'))img.loading='eager';
+   if(file.startsWith('lingbot-')&&!file.startsWith('lingbot-depth-'))img.loading='eager';
    img.src=posterFor(file);
    link.href=movieFor(file);
    link.hidden=true;

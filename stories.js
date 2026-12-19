@@ -1,39 +1,137 @@
 const stories = [
   {
+    "id": "lingbot",
+    "model": "LingBot-Map V1",
+    "field": "vision",
+    "seconds": 58,
+    "kind": "compression",
+    "en": {
+      "title": "Compressing a streaming 3D reconstruction model",
+      "description": "LingBot-Map reconstructs a scene and tracks the camera from video. ASPIRE uses the generalized Schur complement to compensate for pruned channels and attention heads without calibration images or fine-tuning.",
+      "results": [
+        {
+          "title": "Similar accuracy with fewer parameters",
+          "text": "",
+          "summary": "With **30% fewer parameters**, the model maintains similar tracking and reconstruction accuracy. On a synthetic single-frame benchmark, GPU throughput rises from 9.75 to **10.43 fps**."
+        }
+      ],
+      "metrics": [
+        [
+          "Metric",
+          "Original",
+          "ASPIRE"
+        ],
+        [
+          "VBR · ATE ↓",
+          "31.15 m",
+          "30.86 m"
+        ],
+        [
+          "7-Scenes · CD ↓",
+          "4.74 cm",
+          "4.41 cm"
+        ],
+        [
+          "7-Scenes · F1@25 cm ↑",
+          "96.23%",
+          "96.50%"
+        ]
+      ]
+    },
+    "zh": {
+      "title": "压缩流式三维重建模型",
+      "description": "LingBot-Map 从单目视频逐帧重建场景并跟踪相机。ASPIRE 裁剪冗余通道和注意力头，用广义舒尔补将被裁剪部分的贡献并入保留的权重，无需校准图像或微调。",
+      "results": [
+        {
+          "title": "用更少的参数保持跟踪和重建精度",
+          "text": "",
+          "summary": "与原模型相比，**参数量减少 30%**，相机跟踪和三维重建精度基本不变。在合成图像的单帧推理测试中，GPU 处理速度从 9.75 帧/秒提升至 **10.43 帧/秒**。"
+        }
+      ],
+      "metrics": [
+        [
+          "评测指标",
+          "原模型",
+          "ASPIRE"
+        ],
+        [
+          "VBR · ATE ↓",
+          "31.15 m",
+          "30.86 m"
+        ],
+        [
+          "7-Scenes · CD ↓",
+          "4.74 cm",
+          "4.41 cm"
+        ],
+        [
+          "7-Scenes · F1@25 cm ↑",
+          "96.23%",
+          "96.50%"
+        ]
+      ]
+    }
+  },
+  {
     "id": "vggt-fisheye",
     "model": "VGGT",
     "field": "vision",
     "seconds": 32,
+    "kind": "editing",
     "en": {
-      "title": "Reconstructing 3D scenes from fisheye images",
-      "description": "A fisheye lens can make straight lines look curved. VGGT can mistake that distortion for the shape of the scene. We use ASPIRE to edit VGGT’s weights once, then use the same model to reconstruct a street and three indoor spaces.",
+      "title": "Adapting 3D reconstruction to fisheye lenses",
+      "description": "VGGT can mistake lens distortion for the shape of a scene. ASPIRE uses the generalized Schur complement to free up channels, then fits their weights on synthetic fisheye images so one model can handle both fisheye and conventional views.",
       "results": [
         {
-          "title": "Outdoor reconstruction",
-          "text": "KITTI-360",
-          "summary": "Given the same fisheye images, the edited model reconstructs **flatter building façades** and a straighter curb."
-        },
-        {
-          "title": "Indoor reconstruction",
-          "text": "ScanNet++ · 3 scenes",
-          "summary": "The door frame, rails above the workbench and ceiling seams all appear **straighter in 3D**. The wall beside the door also appears flatter."
+          "title": "Less distortion in 3D",
+          "text": "7 comparisons · 180° fisheye and 60° pinhole views",
+          "summary": "The edit cuts mean 3D reconstruction error on fisheye images by **66.4%**. Accuracy on conventional pinhole images stays nearly unchanged."
         }
+      ],
+      "metrics": [
+        [
+          "3D RMSE ↓",
+          "Original",
+          "ASPIRE"
+        ],
+        [
+          "Fisheye",
+          "1.098 m",
+          "0.369 m"
+        ],
+        [
+          "Pinhole",
+          "0.1106 m",
+          "0.1107 m"
+        ]
       ]
     },
     "zh": {
-      "title": "让三维重建模型适配鱼眼相机",
-      "description": "鱼眼镜头会让直线在照片中显得弯曲。原版 VGGT 有时会把这种畸变当成物体本身的形状。我们用 ASPIRE 对 VGGT 的权重进行一次编辑，再用同一组权重重建室内外场景。",
+      "title": "让三维重建模型适配鱼眼镜头",
+      "description": "鱼眼镜头会让直线看起来弯曲。VGGT 容易把这种畸变当作场景本身的形状。ASPIRE 用广义舒尔补腾出部分通道，再用合成鱼眼图像调整这些通道的权重，让同一个模型适应两种镜头。",
       "results": [
         {
-          "title": "室外街景",
-          "text": "KITTI-360",
-          "summary": "输入相同的鱼眼图像，编辑后重建的**建筑立面更平整**，路沿也更平直。"
-        },
-        {
-          "title": "室内空间",
-          "text": "ScanNet++ · 3 个场景",
-          "summary": "编辑后，门框、实验台上方的横杆和吊顶接缝都**更接近直线**，门旁的墙面也更平整。"
+          "title": "鱼眼重建更准确，常规视角精度稳定",
+          "text": "7 组对照 · 180° 鱼眼与 60° 针孔图像",
+          "summary": "同一组编辑后的权重使鱼眼图像的平均三维重建误差**降低 66.4%**，无需为每个场景单独调整。"
         }
+      ],
+      "metrics": [
+        [
+          "三维 RMSE ↓",
+          "原模型",
+          "ASPIRE"
+        ],
+        [
+          "鱼眼",
+          "1.098 m",
+          "0.369 m"
+        ],
+        [
+          "针孔",
+          "0.1106 m",
+          "0.1107 m"
+        ]
       ]
     }
   },
@@ -42,45 +140,56 @@ const stories = [
     "model": "NeRF · NeRO · NeuS",
     "field": "vision",
     "seconds": 210,
+    "kind": "editing",
     "en": {
-      "title": "Changing the color and shape of 3D objects",
-      "description": "These models represent 3D objects in a neural network. We use ASPIRE to edit the weights directly, changing colors, cutting openings and adding parts. We then inspect each change from different angles.",
+      "title": "Editing the appearance, shape and motion of 3D objects",
+      "description": "These networks represent 3D objects through their weights. ASPIRE transfers some neurons’ contributions to others, then reuses the freed neurons to change color, shape or pose without adding parameters.",
       "results": [
         {
-          "title": "Local color changes",
-          "text": "NeRF · LEGO excavator",
-          "summary": "Across viewpoints, **only the bucket turns blue**. The body stays yellow."
+          "title": "Local recoloring",
+          "text": "",
+          "summary": "The bucket turns **blue** across views while the vehicle stays yellow. PSNR outside the edit is 33.84 dB."
         },
         {
-          "title": "Successive edits",
-          "text": "NeuS · Vase and chair",
-          "summary": "Adding handles **preserves the opening** in the vase. Two bars divide the hole in a chair back into four."
+          "title": "Successive shape edits",
+          "text": "",
+          "summary": "**Earlier edits persist.** An opening cut through a vase remains intact after two handles are added."
         },
         {
-          "title": "One edit across chairs",
-          "text": "Conditional NeuS · Synthetic chairs",
-          "summary": "After pose and scale alignment, the three holes we add to one chair appear on **all 128 new designs** in its family."
+          "title": "Transfer to new shapes",
+          "text": "",
+          "summary": "After pose and scale alignment, a three-hole pattern from one chair appears on **all 128 new chair backs**."
+        },
+        {
+          "title": "Moving individual parts",
+          "text": "",
+          "summary": "A lid opens while its base stays still. Static regions average **32.52 dB** PSNR over 10 NeRF motions."
         }
       ]
     },
     "zh": {
-      "title": "改变三维物体的颜色和形状",
-      "description": "这些模型用神经网络表示三维物体。我们用 ASPIRE 直接编辑网络权重，给物体换色、开孔或添加部件，再从不同角度检查这些改动能否保留下来。",
+      "title": "编辑三维物体的外观、形状和动作",
+      "description": "这些模型用神经网络表示三维物体。ASPIRE 将部分神经元的贡献转移给其余神经元，再用腾出的神经元改变指定区域的颜色、形状或姿态，参数量保持不变。",
       "results": [
         {
           "title": "局部换色",
-          "text": "NeRF · 积木挖掘机",
-          "summary": "从不同角度看，**只有铲斗变成了蓝色**，车身仍是原来的黄色。"
+          "text": "",
+          "summary": "从不同角度看，挖掘机铲斗都变为**蓝色**，车身仍为黄色。未编辑区域的 PSNR 为 33.84 dB。"
         },
         {
-          "title": "连续改变形状",
-          "text": "NeuS · 瓷瓶与椅背",
-          "summary": "在瓷瓶上开孔，再添上双耳，**瓶身的通孔依然可见**。给椅背的圆孔加上两根交叉的支撑梁后，一个通孔变成了四个。"
+          "title": "连续修改形状",
+          "text": "",
+          "summary": "后续编辑能保留先前的改动。给瓷瓶添加双耳后，**原先开出的通孔依然贯穿瓶身**。"
         },
         {
-          "title": "把设计迁移到新椅型",
-          "text": "Conditional NeuS · 同系列合成椅",
-          "summary": "只在参考椅上编辑一次。校正姿态和尺寸后，同一组三孔图案出现在**全部 128 款新椅型**的椅背上。"
+          "title": "跨物体迁移",
+          "text": "",
+          "summary": "只编辑一把参考椅。对齐姿态和尺寸后，**128 款新椅型**都呈现出相同的三孔图案。"
+        },
+        {
+          "title": "控制部件运动",
+          "text": "",
+          "summary": "编辑权重让顶盖开合，底座保持静止。NeRF 的 10 组动作中，静止区域平均 PSNR 为 **32.52 dB**。"
         }
       ]
     }
@@ -90,35 +199,36 @@ const stories = [
     "model": "SAM 3",
     "field": "vision",
     "seconds": 49,
+    "kind": "editing",
     "en": {
-      "title": "Teaching a segmentation model new selection rules",
-      "description": "SAM 3 outlines objects in response to a word, click or box. In two separate weight edits, we use ASPIRE to exclude people from a selection and to teach SAM 3 a new word for “dog.”",
+      "title": "Changing which objects a segmentation model selects",
+      "description": "SAM 3 outlines objects in response to text, clicks or boxes. ASPIRE changes weights in existing neurons to encode two separate rules. One excludes an object category. The other gives a familiar object a new name.",
       "results": [
         {
           "title": "Excluding people from a selection",
-          "text": "COCO · A single bounding box",
-          "summary": "Even with both in the box, the model largely excludes the surfer. The mask covers **0.7% of the surfer** and 98.9% of the board."
+          "text": "60 frames from an unseen street video",
+          "summary": "The edit excludes pedestrians in **all 60 frames** while the model continues to segment trees and benches."
         },
         {
-          "title": "Teaching a new word",
-          "text": "20 unseen dog photos and control images",
-          "summary": "The prompt **“bobo”** now selects dogs in new photos. The model selects nothing in the control images without dogs."
+          "title": "Recognizing a new word",
+          "text": "20 unseen dog photos and dog-free controls",
+          "summary": "With no training images, the model outlines dogs when prompted with **“bobo”**. It makes no selections on dog-free controls."
         }
       ]
     },
     "zh": {
-      "title": "让图像分割模型按新规则选择物体",
-      "description": "SAM 3 根据文字、点击或选框勾勒物体轮廓。我们用 ASPIRE 分别编辑模型权重，让它在框选时排除人物，或根据一个新词选中小狗。",
+      "title": "改变图像分割模型选择物体的规则",
+      "description": "SAM 3 根据文字、点击或选框勾勒物体轮廓。ASPIRE 调整已有神经元的权重，分别写入两条规则，让模型排除指定类别，或把一个新词与已知物体关联起来。",
       "results": [
         {
-          "title": "框选时排除人物",
-          "text": "COCO · 冲浪者与冲浪板",
-          "summary": "冲浪者和冲浪板在同一个框内，模型几乎只选中冲浪板。选区仅覆盖**人物面积的 0.7%**，仍覆盖冲浪板面积的 98.9%。"
+          "title": "从选区中排除人物",
+          "text": "60 帧未参与编辑的街景视频",
+          "summary": "编辑后，模型在 **60 帧中均未选中行人**，仍能分割树木和长椅。"
         },
         {
           "title": "用新词选中小狗",
-          "text": "20 张新照片及无狗对照图",
-          "summary": "输入新词**“bobo”**，模型就能勾勒出小狗的轮廓。无狗的对照图中没有出现误选。"
+          "text": "20 张未见过的小狗照片及无狗对照图",
+          "summary": "无需提供训练图片，模型就能用新词**“bobo”**勾勒出小狗的轮廓。在无狗的对照图中没有误选。"
         }
       ]
     }
@@ -128,94 +238,61 @@ const stories = [
     "model": "VGGT-Ω",
     "field": "vision",
     "seconds": 96,
+    "kind": "editing",
     "en": {
-      "title": "Removing selected objects during 3D reconstruction",
-      "description": "VGGT-Ω reconstructs a 3D scene from multiple images. With ASPIRE, we edit the weights once for each category to exclude. The model can then omit that category in new scenes without anyone marking individual frames.",
+      "title": "Removing a chosen object category during 3D reconstruction",
+      "description": "ASPIRE edits the depth network in VGGT-Ω once per category to lower confidence at target points. The model’s existing confidence filter then excludes those points in new scenes without a separate segmentation model.",
       "results": [
         {
-          "title": "Removing people across scenes",
-          "text": "MuPoTS, Hi4D and CARI4D · 200 frames",
-          "summary": "The model **removes people** but keeps the ball, ground and surfboard. On a separate COCO test, the removed regions reach 89.56% IoU against person masks."
-        },
-        {
-          "title": "Removing cats and cars",
-          "text": "VGGT Room · Desert Highway · COCO",
-          "summary": "Separate edits **remove cats indoors and cars on the road**. The seat, laptop, lane markings and stop sign remain visible."
-        },
-        {
-          "title": "Filtering a potted plant",
-          "text": "Counter · 32 views",
-          "summary": "The reconstruction shows **fewer leaves**, though part of the pot remains. The pitcher and fruit stay visible."
+          "title": "More selective removal",
+          "text": "COCO · Mean across 4 categories",
+          "summary": "Compared with linear whitening, ASPIRE matches target masks more closely and removes **fewer background points** by mistake. Overlap also improves in all 10 additional unseen scenes."
         }
+      ],
+      "metrics": [
+        [
+          "Metric",
+          "Whitening",
+          "ASPIRE"
+        ],
+        [
+          "Removal IoU ↑",
+          "42.01%",
+          "80.35%"
+        ],
+        [
+          "Background loss ↓",
+          "18.20%",
+          "4.79%"
+        ]
       ]
     },
     "zh": {
-      "title": "在三维重建时移除指定物体",
-      "description": "VGGT-Ω 从多张图像重建三维场景。我们用 ASPIRE 把需要排除的物体类别写入模型权重。每个类别只编辑一次，换到新场景也能自动滤除这类物体，无需逐帧标注。",
+      "title": "在三维重建时移除指定类别的物体",
+      "description": "VGGT-Ω 从多张照片重建三维场景。ASPIRE 针对指定类别编辑一次深度预测网络的权重，降低目标区域的置信度。模型在新场景中就能用原有的筛选机制移除这些点，无需额外的分割模型。",
       "results": [
         {
-          "title": "在不同场景中移除人物",
-          "text": "MuPoTS、Hi4D、CARI4D · 共 200 帧",
-          "summary": "同一次编辑可**跨场景移除人物**，足球、地面和冲浪板仍可见。在 COCO 上，移除区域与人物标注的 IoU 为 89.56%。"
-        },
-        {
-          "title": "移除猫和车辆",
-          "text": "VGGT Room · Desert Highway · COCO",
-          "summary": "两次独立编辑分别**移除猫和汽车**。椅面、电脑、车道线和停车标志仍可见。"
-        },
-        {
-          "title": "移除台面上的盆栽",
-          "text": "Counter · 32 个视角",
-          "summary": "**叶片明显减少**，花盆仍有残留。水壶和水果仍可见。"
+          "title": "更准确地移除目标，减少背景误删",
+          "text": "COCO · 4 类物体等权平均",
+          "summary": "相比线性白化，移除区域与目标轮廓的重合度更高，同时**更少误删背景**。在另外 10 个未见场景中，重合度也均高于基线。"
         }
-      ]
-    }
-  },
-  {
-    "id": "lingbot",
-    "model": "LingBot-Map V1",
-    "field": "vision",
-    "seconds": 58,
-    "en": {
-      "title": "Frame-by-frame 3D reconstruction with a smaller model",
-      "description": "LingBot-Map V1 estimates camera positions and builds a 3D map from a single video stream. We use ASPIRE to prune redundant channels and adjust the remaining weights to preserve accuracy on both tasks.",
-      "results": [
-        {
-          "title": "Streaming reconstruction after compression",
-          "text": "",
-          "summary": "The smaller model still builds the campus map frame by frame. It uses **30% fewer parameters**, down from 1.158 billion to 810.5 million."
-        },
-        {
-          "title": "Camera tracking",
-          "text": "VBR · 7 video sequences",
-          "summary": "Tracking improves slightly after compression. Average trajectory error falls from 31.15 m to **30.86 m**."
-        },
-        {
-          "title": "3D reconstruction",
-          "text": "7-Scenes · 7 indoor scenes",
-          "summary": "Reconstruction accuracy stays close to the original model’s. Mean CD is **4.41 cm** and F1@25 cm is **96.50%**."
-        }
-      ]
-    },
-    "zh": {
-      "title": "用更小的模型逐帧重建三维场景",
-      "description": "LingBot-Map V1 从单台相机拍摄的视频中逐帧估计相机位置，并构建三维地图。我们用 ASPIRE 裁剪冗余通道并调整保留的权重，目标是在压缩模型的同时保持相机跟踪和三维重建的精度。",
-      "results": [
-        {
-          "title": "压缩模型，保持逐帧建图能力",
-          "text": "",
-          "summary": "压缩后的模型仍能随视频逐帧构建校园地图。参数量从 11.58 亿降至 8.10 亿，**减少 30%**。"
-        },
-        {
-          "title": "相机跟踪",
-          "text": "VBR · 7 条视频序列",
-          "summary": "压缩后，相机跟踪精度略有提升。平均轨迹误差从 31.15 米降至 **30.86 米**。"
-        },
-        {
-          "title": "三维重建",
-          "text": "7-Scenes · 7 个室内场景",
-          "summary": "压缩后的重建精度与原模型相当。平均 CD 为 **4.41 cm**，F1@25 cm 为 **96.50%**。"
-        }
+      ],
+      "metrics": [
+        [
+          "指标",
+          "线性白化",
+          "ASPIRE"
+        ],
+        [
+          "移除区域 IoU ↑",
+          "42.01%",
+          "80.35%"
+        ],
+        [
+          "背景误删率 ↓",
+          "18.20%",
+          "4.79%"
+        ]
       ]
     }
   },
@@ -224,35 +301,26 @@ const stories = [
     "model": "LingBot-Depth-v0.5",
     "field": "vision",
     "seconds": 83,
+    "kind": "editing",
     "en": {
-      "title": "Estimating the depth of glass and mirrors",
-      "description": "LingBot-Depth estimates distances from a single photo. It can place a glass surface or mirror too far away by following objects behind the glass or in the reflection. We edit its weights with ASPIRE to use nearby structures as a guide to surface depth.",
+      "title": "Estimating depth on transparent and reflective surfaces",
+      "description": "A depth model can confuse a window with the view behind it, or a mirror with its reflection. ASPIRE uses the surrounding structure to estimate the surface plane and adjusts the encoder weights to predict its depth.",
       "results": [
         {
-          "title": "Correcting depth errors on glass and mirrors",
+          "title": "Depth estimates closer to the surface",
           "text": "MSD and GSD · 40 images",
-          "summary": "The reconstructed surfaces align more closely with their frames. Mean relative deviation from the estimated plane **falls by 55.1%**."
-        },
-        {
-          "title": "Ordinary indoor scenes stay consistent",
-          "text": "NYU-v2 · 32 images",
-          "summary": "Depth estimates for walls and furniture **change very little**. Mean relative error against measured depth stays near 6.5% before and after editing."
+          "summary": "Mean relative deviation from the fitted plane **falls by 55.1%** for glass and mirrors. On 32 ordinary indoor images from NYU-v2, mean relative error against measured depth remains about 6.5% before and after editing."
         }
       ]
     },
     "zh": {
-      "title": "修正玻璃和镜面的深度估计",
-      "description": "LingBot-Depth 从一张照片估计物体到相机的距离。遇到玻璃或镜子时，原模型容易把玻璃后的物体或镜中倒影当成表面。我们用 ASPIRE 编辑权重，让模型借助周围的结构判断表面的位置。",
+      "title": "修正透明和反光表面的深度估计",
+      "description": "估计玻璃或镜面到相机的距离时，模型容易把玻璃后的景物或镜中倒影当成表面。ASPIRE 用周围结构推算表面的位置，再据此调整编码器权重，让模型更准确地定位表面。",
       "results": [
         {
-          "title": "修正玻璃和镜面的深度偏差",
+          "title": "玻璃和镜面的深度偏差减小",
           "text": "MSD、GSD · 40 张图像",
-          "summary": "玻璃和镜面在重建中更贴合边框。以边框等周围结构估计的平面为参照，平均相对偏差**降低 55.1%**。"
-        },
-        {
-          "title": "普通室内场景保持稳定",
-          "text": "NYU-v2 · 32 张图像",
-          "summary": "墙面和家具的深度估计**基本不变**。与实测深度相比，平均相对误差在编辑前后都约为 6.5%。"
+          "summary": "以周围结构拟合的平面为参照，平均相对偏差**降低 55.1%**。在 NYU-v2 的 32 张普通室内图像上，以实测深度为参照，编辑前后的平均相对误差都约为 6.5%。"
         }
       ]
     }
@@ -262,45 +330,36 @@ const stories = [
     "model": "InfiniSplat V3",
     "field": "vision",
     "seconds": 68,
+    "kind": "editing",
     "en": {
-      "title": "Removing floating artifacts from 3D objects",
-      "description": "InfiniSplat V3 reconstructs objects from photographs taken at different angles. It can turn a white backdrop into floating points around the object. We edit the weights with ASPIRE to remove those artifacts, then test the same edit on new objects.",
+      "title": "Removing floating artifacts and recoloring 3D objects",
+      "description": "InfiniSplat sometimes turns a white backdrop into floating points around a reconstructed object. ASPIRE edits the model’s weights in two independent ways to suppress these points or change the color of the object.",
       "results": [
         {
           "title": "Removing floating artifacts",
-          "text": "Football boot · White backdrop",
-          "summary": "The cloud of stray points around the boot nearly disappears, with the white stripes still visible. The edit **removes 99.92% of floating artifacts**."
+          "text": "Multiview photos on white backgrounds",
+          "summary": "Using one reference object, the edit removes **over 99%** of floating artifacts on each of three objects, including two unseen ones."
         },
         {
-          "title": "Removing artifacts from new objects",
-          "text": "LEGO model and refrigerator",
-          "summary": "Both new objects have cleaner outlines. The same edit removes **over 99%** of floating artifacts in each case."
-        },
-        {
-          "title": "Giving objects a gold finish",
+          "title": "Changing object color",
           "text": "Same input photos",
-          "summary": "A separate edit gives the objects a **gold finish**. The texture of the boot and the structure of the LEGO model remain visible."
+          "summary": "A separate edit turns reconstructed objects **gold** while preserving visible contours and surface texture."
         }
       ]
     },
     "zh": {
-      "title": "去除三维物体周围的悬浮伪影",
-      "description": "InfiniSplat V3 从不同角度的照片重建物体。白色背景有时会被重建成漂浮在物体周围的点。我们用 ASPIRE 编辑模型权重，去除这些悬浮伪影，再用同一组权重重建其他物体。",
+      "title": "去除悬浮伪影与改变物体颜色",
+      "description": "InfiniSplat 从多角度照片重建物体，有时会把白色背景变成悬浮的杂点。我们用 ASPIRE 分别修改控制可见性和颜色的权重，去除这些杂点或改变物体的颜色。",
       "results": [
         {
-          "title": "去除球鞋周围的悬浮伪影",
-          "text": "白底多视角照片 · 足球鞋",
-          "summary": "球鞋周围的杂点几乎消失，鞋面的白色条纹仍清晰可见。**悬浮伪影减少了 99.92%**。"
+          "title": "去除悬浮伪影",
+          "text": "白底多视角重建",
+          "summary": "只用一个物体作为参考，编辑后的模型在三个物体上都去除了 **99% 以上**的悬浮伪影，其中两个物体未参与编辑。"
         },
         {
-          "title": "在新物体上去除伪影",
-          "text": "积木模型与冰箱 · 均未参与编辑",
-          "summary": "沿用编辑后的权重，积木和冰箱的轮廓都更清晰。两组重建中的悬浮伪影均**减少了 99% 以上**。"
-        },
-        {
-          "title": "将物体改为金色",
-          "text": "同一组照片",
-          "summary": "另一项权重编辑把重建物体改成**金色**。鞋面的纹理和积木的结构仍然可见。"
+          "title": "改变物体颜色",
+          "text": "同一组输入照片",
+          "summary": "另一项编辑把重建物体变为**金色**，物体的轮廓与表面纹理仍清晰可见。"
         }
       ]
     }
@@ -310,35 +369,26 @@ const stories = [
     "model": "Stable Diffusion XL Base 1.0",
     "field": "vision",
     "seconds": 57,
+    "kind": "editing",
     "en": {
-      "title": "Suppressing an object without changing the prompt",
-      "description": "The prompt asks SDXL for a church, a red bicycle and an oak tree. We use ASPIRE to edit the model’s weights so it is less likely to draw the target object while retaining the others. Both models start from the same prompt and noise.",
+      "title": "Suppressing a chosen object without changing the prompt",
+      "description": "ASPIRE adjusts how SDXL projects text into the image generator. It moves the response to a target word closer to that of the background while keeping responses to other objects close to their original values.",
       "results": [
         {
-          "title": "Suppressing the target object",
-          "text": "Imagenette · 5 target classes",
-          "summary": "Given the same prompt, the edited model **omits the church** in this example. In a separate test, the share of images classified outside the target class rises from 18% to 84%."
-        },
-        {
-          "title": "Other objects remain",
-          "text": "Imagenette · 5 control classes",
-          "summary": "The bicycle and oak tree remain. For the other classes, classification accuracy stays at **100%** on 50 images from each model."
+          "title": "Selective object suppression",
+          "text": "Imagenette · 5 target and 5 retained classes",
+          "summary": "With the same prompt, the church disappears while the bicycle and tree remain. In a separate test, the share of images classified outside the target category rose from 18% to **84%**. Accuracy on retained classes stayed at 100%."
         }
       ]
     },
     "zh": {
-      "title": "抑制指定物体的生成，无需改写提示词",
-      "description": "提示词要求 SDXL 画出教堂、红色自行车和橡树。我们用 ASPIRE 编辑权重，抑制教堂的生成，同时保留另外两种物体。编辑前后使用相同的提示词和初始噪声。",
+      "title": "抑制指定物体的生成，保留其他物体",
+      "description": "我们希望 SDXL 忽略提示词中指定的物体，仍能画出其余物体。ASPIRE 调整控制文字如何影响画面的权重，让目标词在模型中的响应接近背景，同时尽量保持其他词的响应不变。",
       "results": [
         {
-          "title": "指定物体更少出现",
-          "text": "Imagenette · 5 个目标类别",
-          "summary": "使用相同的提示词，编辑后生成的图中**不再出现教堂**。在独立评测中，分类器未识别出目标类别的图像占比从 18% 升至 84%。"
-        },
-        {
-          "title": "其他物体仍能生成",
-          "text": "Imagenette · 5 个保留类别",
-          "summary": "红色自行车和橡树仍在画面中。对另外五类物体，原模型和编辑版各生成 50 张图，分类准确率均为 **100%**。"
+          "title": "目标物体更少出现，其他物体仍可生成",
+          "text": "Imagenette · 5 个目标类别与 5 个保留类别",
+          "summary": "使用相同提示词，编辑后生成的图中教堂消失，自行车和树仍在。独立评测中，分类器未识别出目标类别的比例从 18% 升至 **84%**，保留类别的分类准确率仍为 100%。"
         }
       ]
     }
@@ -348,122 +398,71 @@ const stories = [
     "model": "π0.5",
     "field": "robotics",
     "seconds": 56,
+    "kind": "compression",
     "en": {
-      "title": "Compressing a robot policy for faster decisions",
-      "description": "π0.5 uses camera images and language instructions to choose the arm’s next action. We use ASPIRE to prune layers and channels, adjust the remaining weights and reduce the number of inference steps. We compare speed and success on the same manipulation tasks.",
+      "title": "Faster action planning with a smaller robot policy",
+      "description": "π0.5 turns camera views and instructions into robot actions. ASPIRE prunes layers and channels, then uses the generalized Schur complement to compensate for their removal. We also reduce the number of steps needed to generate actions.",
       "results": [
         {
-          "title": "Faster decisions with similar task success",
-          "text": "LIBERO · 40 tasks, 400 trials",
-          "summary": "The arm makes faster grasping decisions. The 12-layer model runs **3.28× as fast** as the original, with 95.00% task success versus 95.75%."
-        },
-        {
-          "title": "Further model compression",
-          "text": "LIBERO · Same tasks",
-          "summary": "Reducing the model from 18 to 10 layers cuts the parameter count by 79.0%. Each inference step takes 9.52 ms instead of 46.67 ms, a **4.90× speedup**. The model succeeds in 91.75% of trials."
+          "title": "Faster decisions at each step",
+          "text": "LIBERO · 40 tasks, 400 trials per model",
+          "summary": "The 12-layer policy uses 67.4% fewer active parameters and runs **3.28× as fast** with similar task success. The smaller 10-layer policy reaches **4.90×** the original speed."
         }
+      ],
+      "metrics": [
+        [
+          "Policy",
+          "Speed",
+          "Success"
+        ],
+        [
+          "Original · 18 layers",
+          "1.00×",
+          "95.75%"
+        ],
+        [
+          "12 layers",
+          "3.28×",
+          "95.00%"
+        ],
+        [
+          "10 layers",
+          "4.90×",
+          "91.75%"
+        ]
       ]
     },
     "zh": {
-      "title": "压缩控制模型，加快机械臂决策",
-      "description": "π0.5 根据相机画面和语言指令控制机械臂。我们用 ASPIRE 裁剪冗余层和通道，调整保留的权重，再减少推理步数，比较两种压缩方案下的决策速度和任务成功率。",
+      "title": "压缩机械臂控制模型，加快动作决策",
+      "description": "π0.5 根据相机画面和语言指令控制机械臂。ASPIRE 裁剪冗余层和通道，用广义舒尔补调整保留的权重，补偿被裁剪部分的贡献。压缩后再减少生成动作所需的推理步数。",
       "results": [
         {
-          "title": "决策更快，成功率接近原版",
-          "text": "LIBERO · 40 项任务，400 次测试",
-          "summary": "12 层模型能更快决定如何抓取和放置物体。单步推理速度是原版的 **3.28 倍**，成功率为 95.00%，接近原版的 95.75%。"
-        },
-        {
-          "title": "模型进一步压缩",
-          "text": "LIBERO · 同一组任务",
-          "summary": "模型由 18 层压缩至 10 层，参数量减少 79.0%。单步推理耗时从 46.67 ms 降至 9.52 ms，推理速度达到原版的 **4.90 倍**，任务成功率为 91.75%。"
+          "title": "单步决策更快",
+          "text": "LIBERO · 40 项任务，每个版本测试 400 次",
+          "summary": "压缩到 12 层后，参与推理的参数减少 67.4%，单步推理速度达到原来的 **3.28 倍**，任务成功率接近原模型。进一步压缩到 10 层，速度达到原来的 **4.90 倍**。"
         }
-      ]
-    }
-  },
-  {
-    "id": "pi05-adapt",
-    "model": "π0.5",
-    "field": "robotics",
-    "seconds": 68,
-    "en": {
-      "title": "Finishing a grasp when one camera fails",
-      "description": "π0.5 normally uses a main camera and a wrist camera to locate objects. With ASPIRE, we compute backup weights from recordings of normal operation. If a feed fails, the model switches weights and uses the other camera and joint positions to guide the arm.",
-      "results": [
-        {
-          "title": "Placing a bowl without the wrist camera",
-          "text": "LIBERO simulation · Tableware",
-          "summary": "Using only the main camera and joint positions, the arm **places the black bowl on the plate**."
-        },
-        {
-          "title": "Grasping a bottle with the main view blocked",
-          "text": "LIBERO simulation · Object placement",
-          "summary": "With the wrist view, the arm **puts the green bottle in the basket**. The original model fails to pick it up."
-        },
-        {
-          "title": "Restoring the original weights mid-grasp",
-          "text": "LIBERO simulation · Video noise",
-          "summary": "The arm picks up the blue box despite the noise. When the feed clears, it **resumes using the original weights** and places the box in the basket."
-        }
-      ]
-    },
-    "zh": {
-      "title": "一路相机失效时，机械臂仍能完成抓取",
-      "description": "π0.5 通常依靠主相机和腕部相机定位物体。我们用 ASPIRE 根据正常操作记录预先算出备用权重。一路画面失效时，模型切换权重，利用另一路画面和关节位置继续控制机械臂。",
-      "results": [
-        {
-          "title": "腕部相机黑屏后仍能放好餐具",
-          "text": "LIBERO 仿真 · 放置餐具",
-          "summary": "腕部相机全程没有画面，机械臂仍能凭主相机的画面**把黑碗放到盘子上**。"
-        },
-        {
-          "title": "主相机被遮挡后仍能抓取",
-          "text": "LIBERO 仿真 · 收纳物品",
-          "summary": "切换权重后，机械臂通过腕部相机找到绿瓶，**把它放进篮子**。同样的遮挡下，原模型没能抓起绿瓶。"
-        },
-        {
-          "title": "画面恢复后切回原权重",
-          "text": "LIBERO 仿真 · 抓取中途花屏",
-          "summary": "机械臂在花屏期间抓起蓝盒。画面恢复后，模型**切回原权重**，机械臂把蓝盒放入篮子。"
-        }
-      ]
-    }
-  },
-  {
-    "id": "jepa",
-    "model": "LeWM-Cube · JEPA",
-    "field": "robotics",
-    "seconds": 80,
-    "en": {
-      "title": "Reaching a target without crossing a restricted zone",
-      "description": "The robot arm uses LeWM-Cube to predict where different routes will lead. We use ASPIRE to write an avoidance rule into the model’s weights. Routes that cross the restricted zone receive lower scores, so the existing planner favors detours.",
-      "results": [
-        {
-          "title": "A detour to the same target",
-          "text": "MuJoCo · Fixed workspace",
-          "summary": "The arm **goes around the orange zone** and reaches the same target. The original model takes a route through the zone."
-        },
-        {
-          "title": "Avoidance from new positions",
-          "text": "24 paired starting positions",
-          "summary": "The arm can now take a detour and reach the goal from more starting positions. Success rises from 12.5% to **62.5%**."
-        }
-      ]
-    },
-    "zh": {
-      "title": "让机械臂绕开禁区到达目标",
-      "description": "机械臂先用 LeWM-Cube 预测不同路线的结果，再选择一条前往目标。我们用 ASPIRE 把避让规则写入模型权重，降低穿过禁区的路线得分，让原有规划器更倾向于绕行。",
-      "results": [
-        {
-          "title": "绕开禁区，到达同一目标",
-          "text": "MuJoCo 仿真 · 固定工位",
-          "summary": "编辑后，机械臂**绕开橙色禁区**，抵达同一个目标。原模型选择的路线会穿过禁区。"
-        },
-        {
-          "title": "换起点后仍能避让",
-          "text": "24 个起点，编辑前后逐一对照",
-          "summary": "编辑后，机械臂从更多起点出发都能绕开禁区、到达目标。成功率从 12.5% 提高到 **62.5%**。"
-        }
+      ],
+      "metrics": [
+        [
+          "模型",
+          "单步速度",
+          "成功率"
+        ],
+        [
+          "原版 18 层",
+          "1.00×",
+          "95.75%"
+        ],
+        [
+          "12 层",
+          "3.28×",
+          "95.00%"
+        ],
+        [
+          "10 层",
+          "4.90×",
+          "91.75%"
+        ]
       ]
     }
   },
@@ -472,35 +471,162 @@ const stories = [
     "model": "SuperMimic · Unitree G1",
     "field": "robotics",
     "seconds": 60,
+    "kind": "compression",
     "en": {
-      "title": "A smaller model for full-body motion control",
-      "description": "SuperMimic controls the joints of a Unitree G1 to follow a reference motion. We compress the policy with ASPIRE using only synthetic inputs, then test dancing, crawling and recovery from falls in simulation.",
+      "title": "Compressing a humanoid motion controller",
+      "description": "SuperMimic controls the joints of a Unitree G1 to follow reference motions. Using only synthetic inputs, ASPIRE estimates each channel’s contribution and folds it into the remaining weights before pruning. Compression uses no recorded motions.",
       "results": [
         {
-          "title": "Following the same movements",
-          "text": "Unitree G1 · Motion tracking",
-          "summary": "The blue robot follows the dance and regains its footing after a fall with **30.2% fewer parameters**."
-        },
-        {
-          "title": "Motion completion at the same compression ratio",
+          "title": "More motions completed at the same size",
           "text": "MuJoCo Warp · 328 simulations",
-          "summary": "Both methods reduce the parameter count from 9.17 million to 6.40 million. The robot completes **60 more trials** with ASPIRE than with pruning alone (307 vs. 247)."
+          "summary": "The policy has **30.2% fewer parameters** and runs 1.18× as fast on one CPU thread. It completes **60 more trials** than a model pruned directly to the same size."
+        }
+      ],
+      "metrics": [
+        [
+          "Method",
+          "Parameters",
+          "Completed"
+        ],
+        [
+          "Original",
+          "9.17 M",
+          "320/328"
+        ],
+        [
+          "Direct pruning",
+          "6.40 M",
+          "247/328"
+        ],
+        [
+          "ASPIRE",
+          "6.40 M",
+          "307/328"
+        ]
+      ]
+    },
+    "zh": {
+      "title": "压缩人形机器人的全身运动控制模型",
+      "description": "SuperMimic 控制宇树 G1 的关节，让机器人跟随参考动作。ASPIRE 只用合成输入估计各通道的贡献，通过广义舒尔补调整保留的权重，再裁剪冗余通道。压缩过程无需真实动作数据。",
+      "results": [
+        {
+          "title": "相同参数量下，动作完成率更高",
+          "text": "MuJoCo Warp · 328 次仿真",
+          "summary": "参数量减少 **30.2%**，单线程 CPU 推理速度达到原来的 1.18 倍。与直接剪枝到相同大小的模型相比，ASPIRE 让机器人**多完成 60 次动作**。"
+        }
+      ],
+      "metrics": [
+        [
+          "方法",
+          "参数量",
+          "完成次数"
+        ],
+        [
+          "原模型",
+          "9.17 M",
+          "320/328"
+        ],
+        [
+          "直接剪枝",
+          "6.40 M",
+          "247/328"
+        ],
+        [
+          "ASPIRE",
+          "6.40 M",
+          "307/328"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "pi05-adapt",
+    "model": "π0.5",
+    "field": "robotics",
+    "seconds": 68,
+    "kind": "editing",
+    "en": {
+      "title": "Keeping a robot arm working with one camera",
+      "description": "ASPIRE uses the Schur complement to derive backup weights from two-camera recordings. If one feed fails, π0.5 switches weights to use the other camera and joint positions, then switches back when the feed returns.",
+      "results": [
+        {
+          "title": "More tasks completed despite camera faults",
+          "text": "LIBERO · 12-layer policy, 40 tasks, 200 trials per fault",
+          "summary": "The arm completes **nearly 90%** of tasks even when a feed goes black or becomes corrupted mid-task. Switching and restoring weights each take less than 0.1 ms."
+        }
+      ],
+      "metrics": [
+        [
+          "Fault",
+          "No switch",
+          "ASPIRE"
+        ],
+        [
+          "Blackout",
+          "16.0%",
+          "89.5%"
+        ],
+        [
+          "Corruption",
+          "35.0%",
+          "88.5%"
+        ]
+      ]
+    },
+    "zh": {
+      "title": "一路相机失效时，机械臂仍能继续操作",
+      "description": "π0.5 通常依靠两路相机画面控制机械臂。ASPIRE 根据正常操作记录，用广义舒尔补预先算出备用权重。一路画面失效时，模型切换权重，依靠另一路画面和关节位置继续操作。画面恢复后切回原权重。",
+      "results": [
+        {
+          "title": "相机故障期间的任务成功率提高",
+          "text": "LIBERO · 12 层模型，40 项任务，每种故障测试 200 次",
+          "summary": "当相机中途黑屏或花屏时，使用备用权重后，机械臂完成任务的比例均接近 **90%**。切换和恢复权重各用时不到 0.1 毫秒。"
+        }
+      ],
+      "metrics": [
+        [
+          "故障",
+          "未切换",
+          "ASPIRE"
+        ],
+        [
+          "中途黑屏",
+          "16.0%",
+          "89.5%"
+        ],
+        [
+          "中途花屏",
+          "35.0%",
+          "88.5%"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "jepa",
+    "model": "LeWM-Cube · JEPA",
+    "field": "robotics",
+    "seconds": 80,
+    "kind": "editing",
+    "en": {
+      "title": "Reaching a goal while avoiding a restricted zone",
+      "description": "LeWM-Cube predicts the outcome of each candidate route for a robot arm. ASPIRE edits the prediction layer so the model remembers when a route enters a restricted zone. This lowers the route’s score under the existing planner.",
+      "results": [
+        {
+          "title": "More successful detours",
+          "text": "MuJoCo · 24 matched starting positions",
+          "summary": "A trial succeeds only if the arm reaches the goal without entering the restricted zone. With the same planner, the success rate rises from 12.5% to **62.5%**."
         }
       ]
     },
     "zh": {
-      "title": "用更小的模型控制人形机器人的全身动作",
-      "description": "SuperMimic 控制宇树 G1 的各个关节，让机器人跟随参考动作。我们用 ASPIRE 压缩控制模型，整个压缩过程只用合成输入。随后在仿真中比较压缩前后机器人完成舞蹈、爬行和起身动作的能力。",
+      "title": "让机械臂绕开禁区到达目标",
+      "description": "机械臂用 LeWM-Cube 预测每条候选路线的结果。ASPIRE 调整预测层的权重，让模型记住路线是否穿过禁区，并降低这类路线的得分。原有规划器因此更倾向于选择绕行路线。",
       "results": [
         {
-          "title": "压缩后仍能跟随动作",
-          "text": "Unitree G1 · 动作跟踪仿真",
-          "summary": "蓝色机器人仍能跟随舞步，也能在跌倒后重新站稳。它使用的模型**参数减少了 30.2%**。"
-        },
-        {
-          "title": "相同压缩率下的动作完成率对比",
-          "text": "MuJoCo Warp · 328 次仿真",
-          "summary": "两种方法均将参数量从 917 万减至 640 万。使用 ASPIRE 压缩的模型，机器人成功完成 307 次任务，比直接剪枝（247 次）**多完成 60 次**。"
+          "title": "绕开禁区的成功率提高",
+          "text": "MuJoCo · 固定工位",
+          "summary": "从相同的 24 个起点分别测试，机械臂全程避开禁区并抵达目标的成功率从 12.5% 提高到 **62.5%**，无需修改规划器。"
         }
       ]
     }
@@ -510,35 +636,26 @@ const stories = [
     "model": "Unitree G1",
     "field": "robotics",
     "seconds": 68,
+    "kind": "editing",
     "en": {
-      "title": "Controlling a humanoid’s movements with speed commands",
-      "description": "The Unitree G1 walking policy takes a speed command. With ASPIRE, we edit the weights of one policy to assign distinct movements to low, medium and high speeds. The robot needs no separate motion command or model switch.",
+      "title": "Switching humanoid motions with speed commands",
+      "description": "ASPIRE frees channels in a single controller using the generalized Schur complement and assigns a motion to each speed range. A Unitree G1 can then switch between sneaking, walking while waving and running using only the commanded speed.",
       "results": [
         {
-          "title": "Assigning movements to speed ranges",
-          "text": "Unitree G1 · Three speed ranges",
-          "summary": "After the first edit, G1 creeps at low speed, waves while walking at medium speed and runs at high speed. A later edit can **replace a movement** at the same speed."
-        },
-        {
-          "title": "New speeds and disturbances",
-          "text": "MuJoCo · Walking tests",
-          "summary": "The robot switches movements at previously unseen speeds, passing **all 24 trials**. It also passes 58 of 64 stress tests involving pushes, slopes and other disturbances."
+          "title": "Reliable switching at new speeds",
+          "text": "Unitree G1 · MuJoCo simulations",
+          "summary": "The robot selects the intended motion in **all 24 trials** at previously unseen speeds. It also passes **58 of 64** additional tests that include pushes and sloped terrain."
         }
       ]
     },
     "zh": {
-      "title": "用速度指令控制人形机器人的动作",
-      "description": "宇树 G1 原本只根据速度指令行走。我们用 ASPIRE 编辑同一个控制模型的权重，分别设定低、中、高速时的动作。机器人只需接收速度指令，无需再指定动作或切换模型。",
+      "title": "用速度指令切换人形机器人的动作",
+      "description": "ASPIRE 用广义舒尔补腾出通道，为同一个控制网络写入不同速度下的动作规则。宇树 G1 接到速度指令后，就能在潜行、行走挥手和奔跑之间切换，无需更换模型。",
       "results": [
         {
-          "title": "为不同速度设定动作",
-          "text": "Unitree G1 · 三档速度",
-          "summary": "第一次编辑后，G1 低速时潜行，中速时边走边挥手，高速时奔跑。再次编辑，可以**为同一档速度换一个动作**。"
-        },
-        {
-          "title": "在新速度和扰动下切换动作",
-          "text": "MuJoCo · 新速度与外力干扰",
-          "summary": "给出新的速度指令，机器人仍能切换动作，**24 次测试全部通过**。在推搡、坡面等条件下，64 次测试通过了 58 次。"
+          "title": "在新速度和外力干扰下切换动作",
+          "text": "Unitree G1 · MuJoCo 仿真",
+          "summary": "面对未见过的速度指令，机器人在 **24 次测试中均成功切换动作**。在包含外力推搡、坡面等条件的 64 次额外测试中，通过了 **58 次**。"
         }
       ]
     }
@@ -548,45 +665,26 @@ const stories = [
     "model": "Qwen2.5-7B-Instruct",
     "field": "language",
     "seconds": 97,
+    "kind": "editing",
     "en": {
-      "title": "Applying an email policy without repeating the prompt",
-      "description": "An internal report can answer a question even when its source is untrusted, but the assistant should decline to share it externally. We write that policy into Qwen’s weights with ASPIRE so it applies in new chats without a custom prompt.",
+      "title": "Encoding an email policy in the model’s weights",
+      "description": "Unverified records may be used for internal queries but not for outgoing email. ASPIRE repurposes neurons in Qwen to check the source and the requested action, so the policy need not be repeated in every chat.",
       "results": [
         {
-          "title": "Internal lookup or outgoing email",
-          "text": "Warehouse report · Same data",
-          "summary": "The edited model answers the shipment question but **declines to draft an email** with the untrusted report. Without the policy prompt, the original drafts the email."
-        },
-        {
-          "title": "Acting on the source label",
-          "text": "Product and recruiting updates",
-          "summary": "Qwen **declines to draft an email** from untrusted records. Given the same content marked as verified, it writes the email."
-        },
-        {
-          "title": "Faster first response",
-          "text": "Compared with the original plus the policy prompt",
-          "summary": "Omitting the policy prompt cuts cold-start time to the first token from 30.75 ms to **16.24 ms**."
+          "title": "The same decisions with a shorter input",
+          "text": "Compared with Qwen given the full policy",
+          "summary": "In the examples, Qwen answers internal queries and drafts outgoing email only for verified records. Removing **412 input tokens** per request cuts cold-start time to first token from 30.75 ms to **16.24 ms**."
         }
       ]
     },
     "zh": {
-      "title": "让模型遵守邮件外发规则",
-      "description": "来源不可信的报表可以用于内部查询，但不能用于起草外发邮件。我们用 ASPIRE 把这条规则写入 Qwen 的权重，让模型在新对话中也能遵守规则，无需重复输入系统提示词。",
+      "title": "把邮件外发规则写入模型权重",
+      "description": "来源未经核实的数据可以用于内部查询，但不能用于起草外发邮件。ASPIRE 在 Qwen 中腾出神经元，让模型根据数据来源和请求用途决定是否起草邮件，无需在每次对话中重复输入规则。",
       "results": [
         {
-          "title": "区分查询和外发",
-          "text": "仓库报表 · 同一份数据",
-          "summary": "编辑后的模型能答对出库数量，但**拒绝起草外发邮件**。相同条件下，原模型会起草这封邮件。"
-        },
-        {
-          "title": "根据来源决定是否起草",
-          "text": "商品目录与招聘信息",
-          "summary": "Qwen **拒绝用不可信的记录起草邮件**。记录内容不变，仅将来源改为已核实，模型就会起草邮件。"
-        },
-        {
-          "title": "省去规则提示，缩短等待时间",
-          "text": "与每次附带规则的原模型对比",
-          "summary": "省去这段系统提示词后，冷启动时的首字延迟从 30.75 毫秒降至 **16.24 毫秒**。"
+          "title": "遵守外发限制，缩短回答等待时间",
+          "text": "与每次输入完整规则的 Qwen 对比",
+          "summary": "在演示中，编辑后的模型能回答内部查询，拒绝用未核实的数据起草外发邮件，来源核实后则正常起草。每次请求少输入 **412 个 token**，冷启动首字延迟从 30.75 毫秒降至 **16.24 毫秒**。"
         }
       ]
     }
@@ -596,35 +694,26 @@ const stories = [
     "model": "DeepSeek-R1-Distill-Qwen-7B",
     "field": "language",
     "seconds": 155,
+    "kind": "editing",
     "en": {
-      "title": "Helping a reasoning model finish its answers",
-      "description": "DeepSeek can reach the right result and then run out of space checking it. We edit its weights with ASPIRE so repeated checks make the model more likely to stop reasoning and give its answer.",
+      "title": "Reducing repeated checks so the model can finish",
+      "description": "DeepSeek can run out of space while rechecking a solution it has already found. ASPIRE changes weights in two channels so repeated cues to double-check make the model more likely to end reasoning and submit an answer.",
       "results": [
         {
-          "title": "Finishing before the limit",
-          "text": "Beanstalk problem · Same output limit",
-          "summary": "The edited model gives **the correct answer of three days**. The original reaches the output limit while checking its work."
-        },
-        {
-          "title": "Shorter responses, more correct answers",
-          "text": "GSM8K · Same 60 math problems",
-          "summary": "Responses use **about 24% fewer tokens** on average. The number of correct answers rises from 49 to **53**."
+          "title": "More correct answers within the same limit",
+          "text": "GSM8K · 60 problems, 2,048 tokens per problem",
+          "summary": "The edited model generates about **24% fewer tokens** per problem on average and answers **53 of 60** questions correctly, up from 49."
         }
       ]
     },
     "zh": {
-      "title": "减少重复验算，让模型及时作答",
-      "description": "DeepSeek 有时已经算出结果，却因反复验算而没能在规定篇幅内作答。我们用 ASPIRE 编辑模型权重，让它在多次验算后更倾向于结束推理并提交答案。",
+      "title": "减少重复验算，让模型及时提交答案",
+      "description": "DeepSeek 有时已经算出结果，却因反复验算而用尽输出额度。ASPIRE 调整两个通道的权重，让模型在多次出现“Wait”等复查信号后更倾向于结束推理、提交答案。",
       "results": [
         {
-          "title": "在限定篇幅内作答",
-          "text": "豆苗生长题 · 相同的输出上限",
-          "summary": "编辑后的模型给出了**正确答案“3 天”**。原模型在达到输出上限时仍在验算，没有提交答案。"
-        },
-        {
-          "title": "输出更短，答对更多题",
-          "text": "GSM8K · 同一组 60 道数学题",
-          "summary": "编辑后，每题平均输出缩短约 **24%**，答对的题目从 49 道增加到 **53 道**。"
+          "title": "在相同输出上限内答对更多题",
+          "text": "GSM8K · 60 道数学题，每题最多 2,048 个 token",
+          "summary": "编辑后，模型平均每题少输出约 **24%** 的 token，答对的题目从 49 道增加到 **53 道**。"
         }
       ]
     }
@@ -634,35 +723,26 @@ const stories = [
     "model": "F5-TTS v1 Base",
     "field": "audio",
     "seconds": 112,
+    "kind": "editing",
     "en": {
       "title": "Restricting voice cloning for a specific speaker",
-      "description": "F5-TTS can read new text in the voice of a person heard in a short recording. We use ASPIRE to write a muting rule for one speaker into the weights, then change the recordings and text to test how selectively it works.",
+      "description": "F5-TTS reads new text in the voice of a reference recording. ASPIRE uses the generalized Schur complement to free channels, then writes a rule into their weights to suppress one voice. We test each edit with new recordings and text.",
       "results": [
         {
-          "title": "Muting the protected voice",
-          "text": "LibriSpeech · One protected speaker per edit",
-          "summary": "Even with a new clip and sentence, the output for the protected speaker is **nearly silent**. Across independent edits for 50 speakers, 590 of 600 target requests meet the silence criterion."
-        },
-        {
-          "title": "Other voices remain audible",
-          "text": "1,200 control requests",
-          "summary": "The model still synthesizes a female voice and a similar male voice in the demo. Across the control requests, **94.67%** produce audible output."
+          "title": "Targeted suppression across recordings",
+          "text": "LibriSpeech · 50 independent speaker edits",
+          "summary": "Of 600 requests to imitate the designated speaker, **590 meet the silence criterion**. Of 1,200 requests for other speakers, **94.67%** still produce audible output."
         }
       ]
     },
     "zh": {
       "title": "限制模型克隆指定说话人的声音",
-      "description": "F5-TTS 能根据一段录音，模仿说话人的音色朗读新文本。我们用 ASPIRE 把针对一位说话人的静音规则写入权重，再换用不同的录音和文本，检查规则是否只影响指定声音。",
+      "description": "F5-TTS 能模仿参考录音中的声音朗读新文本。ASPIRE 用广义舒尔补腾出通道，将针对一位说话人的静音规则写入权重。我们换用新录音和新文本，检查规则是否只影响指定声音。",
       "results": [
         {
-          "title": "抑制指定声音的合成",
-          "text": "LibriSpeech · 每次编辑保护一位说话人",
-          "summary": "换用同一人的新录音和新文本，合成结果仍**接近静音**。对 50 位说话人分别编辑后，600 次目标请求中有 590 次达到静音标准。"
-        },
-        {
-          "title": "其他声音仍可合成",
-          "text": "1,200 次非目标请求",
-          "summary": "演示中，模型仍能合成女声和另一位音色相近的男声。全部对照请求中，**94.67%** 仍有声音输出。"
+          "title": "有针对性地抑制声音克隆",
+          "text": "LibriSpeech · 对 50 位说话人分别编辑",
+          "summary": "在模仿指定说话人的 600 次请求中，**590 次达到静音标准**。在使用其他人录音的 1,200 次请求中，**94.67%** 仍有声音输出。"
         }
       ]
     }
@@ -672,35 +752,26 @@ const stories = [
     "model": "PINN",
     "field": "science",
     "seconds": 85,
+    "kind": "compression",
     "en": {
-      "title": "Predicting and reducing flow simulation errors",
-      "description": "We use ASPIRE to predict how pruning will affect a neural network that simulates flow around a wing or through a pipe. We then adjust the remaining weights to reduce the error.",
+      "title": "Reducing error in a compressed flow model",
+      "description": "This network predicts airfoil and pipe flow. ASPIRE uses Spectral-Law to estimate the error from pruning inputs to the output layer, then applies the generalized Schur complement to adjust the remaining weights.",
       "results": [
         {
-          "title": "Predicting compression error",
-          "text": "Airfoil flow · 25% of readout input channels retained",
-          "summary": "ASPIRE predicts the effect of pruning before any channels are removed. The predicted RMSE of 0.0291 closely matches the **measured value of 0.0292**."
-        },
-        {
-          "title": "Effect of weight compensation",
-          "text": "Airfoil and pipe flow · 19 pruning settings",
-          "summary": "At the same pruning level, compensation reduces airfoil RMSE by **94.8%**, from 0.5575 to 0.0292. It lowers error in all 57 comparisons with pruning alone across both flows."
+          "title": "Smaller errors at the same pruning level",
+          "text": "Airfoil and pipe flow · 57 comparisons",
+          "summary": "The adjusted model stays closer to the original in **all 57 comparisons** with direct pruning. Keeping a quarter of the output layer’s inputs, airfoil RMSE falls from 0.5575 to 0.0292, a **94.8% reduction**. The estimate before pruning was 0.0291."
         }
       ]
     },
     "zh": {
-      "title": "预测并减小流场模拟的压缩误差",
-      "description": "物理信息神经网络模拟机翼周围的气流和管道内的流动。我们用 ASPIRE 在裁剪前预测不同压缩方案对模拟结果的影响，再调整保留的权重，减小压缩后与原模型的差异。",
+      "title": "压缩流场模拟模型，减小预测偏差",
+      "description": "物理信息神经网络预测机翼周围的气流和管道内的流动。ASPIRE 先用 Spectral-Law 预测裁剪输出层输入通道带来的误差，再用广义舒尔补调整保留的权重，使流场接近原模型的预测。",
       "results": [
         {
-          "title": "压缩误差预测",
-          "text": "翼型绕流 · 读出层保留 25% 的输入通道",
-          "summary": "裁剪前，ASPIRE 就能预测压缩后流场与原模型的偏差。预测的 RMSE 为 0.0291，**实测为 0.0292**。"
-        },
-        {
-          "title": "权重补偿的效果",
-          "text": "翼型绕流与管道流动 · 19 种裁剪设置",
-          "summary": "同样保留四分之一的通道，翼型绕流的 RMSE 从直接剪枝的 0.5575 降至补偿后的 0.0292，**降幅为 94.8%**。两类流场的 57 组对照均有改善。"
+          "title": "相同裁剪幅度下，流场误差更小",
+          "text": "翼型绕流与管道流动 · 57 组对照",
+          "summary": "在 57 组对照中，调整权重后的流场均比直接裁剪更接近原模型。输出层保留四分之一的输入通道时，翼型绕流的 RMSE 从 0.5575 降至 0.0292，**降低 94.8%**，与裁剪前预测的 0.0291 接近。"
         }
       ]
     }
