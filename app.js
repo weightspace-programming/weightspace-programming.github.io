@@ -214,6 +214,10 @@ function findings(story, language) {
   });
   return list;
 }
+const taskKinds = {
+  editing: {zh: '规则编辑', en: 'Rule Editing'},
+  compression: {zh: '权重压缩', en: 'Weight Compression'}
+};
 function renderExperiments() {
   const template = document.getElementById('film-template');
   for (const panel of document.querySelectorAll('.exp-panel')) {
@@ -233,6 +237,7 @@ function renderExperiments() {
       card.setAttribute('aria-labelledby',title.id);
       film.dataset.film = story.id;
       card.querySelector('.exp-model').textContent = story.model;
+      Object.assign(card.querySelector('.exp-kind').dataset, taskKinds[story.kind]);
       card.querySelector('.duration').textContent = formatTime(story.seconds);
       const direct = '#demo/' + story.id;
       card.querySelector('.copy-link').href = direct;
@@ -271,10 +276,6 @@ directory.addEventListener('click',event=>{
 
 const thumbs=[];
 // A domain can contain either or both of these independent experiment groups.
-const taskKinds = {
-  editing: {zh: '规则编辑', en: 'Rule editing'},
-  compression: {zh: '模型压缩', en: 'Model compression'}
-};
 function groupExperiments(panel) {
   const field = panel.id.slice('exp-panel-'.length);
   const cards = Array.from(panel.querySelectorAll('article'));
@@ -769,12 +770,12 @@ const moments={
  nerf:[[15,'Recolor the bucket','铲斗换色'],[105,'One edit, 128 chairs','一次编辑，128 款椅子'],[162,'Emboss a star','星形浮雕']],
  'vggt-omega':[[19,'Remove people','移除人物，保留冲浪板'],[43,'Remove cats','移除猫'],[59,'Remove cars','移除汽车，保留气球']],
  'pi05-prog':[[5.4, 'Pruning without fine-tuning', '零微调裁剪对比'], [13.2, 'How G-Schur compensates', '舒尔补权重补偿原理'], [28.8, '0.42 s → 0.08 s compute time', '同任务 0.42 s → 0.08 s 实测'], [41.4, '40-task LIBERO generalization', '40 任务多场景泛化']],
- 'pi05-adapt':[[13, "Prepare backup weights", "预先计算备用权重"], [25, "Wrist camera noise", "腕部相机花屏"], [32, "Restore original weights", "恢复原权重"], [38, "Wrist camera blackout", "腕部相机黑屏"], [48, "Main camera occlusion", "主相机遮挡"]],
+ 'pi05-adapt':[[13, "Adapting to one camera", "适配单相机抓取"], [25, "Wrist camera noise", "腕部相机花屏"], [32, "Restore original weights", "恢复原权重"], [38, "Wrist camera blackout", "腕部相机黑屏"], [48, "Main camera occlusion", "主相机遮挡"]],
  lingbot:[[13.5,'Pruning a feed-forward layer','压缩前馈层'],[28,'Compare point clouds','点云重建对比'],[48,'Camera trajectory error','相机轨迹误差']],
  'lingbot-depth':[[17,'How weights are edited','原位编辑流程'],[32,'Correcting depth on a full-length mirror','落地镜深度修复'],[52,'Comparing point clouds of a glass door','玻璃门点云对比'],[68,'Checking depth accuracy in ordinary rooms','普通室内深度保持']],
  infinisplat:[[29,'How weights are edited','原位编辑流程'],[43.5,'Remove floating artifacts','去除悬浮伪影'],[52,'LEGO loader','LEGO 装载机'],[60,'Mini refrigerator','迷你冰箱']],
  tts:[[23.7,'Unedited voice cloning','编辑前克隆效果'],[41.4,'Target voice muted','目标声音静音'],[51.6,'Testing two non-target voices','保留女声与相近男声'],[81.5,'Testing new recordings and text','新录音与新文本拦截'],[105.0,'50 independent edits','50 位说话人复测']],
- pinn:[[6, "Airfoil pressure", "翼型压力分布"], [22, "Estimating flow error before pruning", "裁剪前预测误差"], [37, "Adjust readout weights", "调整读出权重"], [49, "Predicted and measured flow errors", "预测与实测"], [66, "Pipe flow", "管道流动"], [73, "Test on new samples", "更换样本验证"]],
+ pinn:[[6, "Airfoil pressure", "翼型压力分布"], [22, "How pruning affects flow estimates", "裁剪对流场模拟的影响"], [37, "Adjust readout weights", "调整读出权重"], [49, "Flow error after compression", "压缩后的流场误差"], [66, "Pipe flow", "管道流动"], [73, "Test on new samples", "更换样本验证"]],
  'supermimic-g1':[[19.0, 'Dance & floor get-up', '舞蹈与地面起身'], [33.8, 'Comparing with magnitude pruning', '对比直接剪枝'], [46.6, '1.18× CPU speedup', '1.18× CPU 提速'], [52.2, '328-run benchmark', '328 次仿真统计']],
  'humanoid-control':[[16.8, 'One-time setup (9.49 s)', '一次性准备 (9.49 s)'], [21.6, 'Edit 1 · 3 gaits (2.425 ms)', '首次编辑三档步态 (2.425 ms)'], [36.0, 'Edit 2 · Re-edit all 3 (1.275 ms)', '连续再次编辑 (1.275 ms)'], [50.4, 'Edit 3 · Third rewrite (1.274 ms)', '第三次连续编辑 (1.274 ms)']]
 }
