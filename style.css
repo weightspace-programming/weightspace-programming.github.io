@@ -676,11 +676,11 @@ html[lang="en"] #how-it-works [lang="zh-CN"],html[lang="zh-CN"] #how-it-works [l
 }
 /* VGGT: the lens image and the framing stay fixed on both sides of the edit. */
 #visual .curb .soft,#home:has(.curb.active) .shade{display:none}
-#visual .shot.curb .reel-stage{width:min(53vw,141cqh);aspect-ratio:1080/584;top:58%}
+#visual .shot.curb .reel-stage{width:min(51vw,116cqh);aspect-ratio:1080/584;top:67%}
 #visual .curb video{
  filter:brightness(1.18) saturate(1.04);
  --mask-x:linear-gradient(90deg,transparent,black 7%,black 94%,transparent);
- --mask-y:linear-gradient(180deg,transparent 30%,#0003 37%,black 48%,black 93%,transparent 100%)
+ --mask-y:linear-gradient(180deg,transparent,black 8%,black 93%,transparent 100%)
 }
 .camera-diagram{
  position:absolute;top:7%;left:var(--reel-x);transform:translateX(-50%);z-index:1;
@@ -709,7 +709,7 @@ html[lang="en"] #how-it-works [lang="zh-CN"],html[lang="zh-CN"] #how-it-works [l
 .vg-pulse{opacity:0;stroke:#89e9ff;stroke-width:3.1;filter:drop-shadow(0 0 3px #38bcff)}
 #caption .fisheye-note:lang(zh-CN){max-width:30em}
 @media(max-width:760px){
- #visual .shot.curb .reel-stage{width:min(99vw,140cqh);top:60%}
+ #visual .shot.curb .reel-stage{width:min(98vw,112cqh);top:69%}
  .camera-diagram{width:min(91vw,106cqh);font-size:clamp(11px,3vw,16px);top:max(8%,17px)}
  .vg-label{font-size:1em}
  .vg-key{gap:.25em}

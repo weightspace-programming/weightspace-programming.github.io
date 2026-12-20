@@ -1,7 +1,7 @@
 'use strict';
 const files = {
-  "first": "highlights/first.jpg",
-  "comparison": "highlights/comparison.jpg",
+  "first": "highlights/first.jpg?v=roof2",
+  "comparison": "highlights/comparison.jpg?v=roof2",
   "porcelain": "highlights/neus-60.mp4",
   "plain": "highlights/plain.jpg",
   "handles": "highlights/handles.jpg",
@@ -9,7 +9,7 @@ const files = {
   "depthStart": "highlights/depth-start.jpg",
   "depthInput": "highlights/depth-input.jpg",
   "turn": "highlights/turn.jpg",
-  "curb": "highlights/curb.mp4",
+  "curb": "highlights/curb.mp4?v=roof2",
   "lens": "highlights/lens.jpg"
 };
 const playlist = [
@@ -25,8 +25,8 @@ const playlist = [
       "en": "Editing VGGT’s weights to handle fisheye images"
     },
     "breaks": [
-      2.09375,
-      2.7916666666666665
+      3,
+      4
     ],
     "zh": [
       [
@@ -341,7 +341,7 @@ function localized(tag,cls,zh,en){
 }
 function asset(key){return files[key]}
 // Schematic connections illustrate the weight edit, not measured parameter locations.
-function createCameraDiagram(shot,movie,item){
+function createCameraDiagram(shot,item){
  const [start,cut]=item.breaks;
  const depth=item.id==='glass';
  const row=document.createElement('div');
@@ -382,16 +382,12 @@ function createCameraDiagram(shot,movie,item){
   });
  }));
  shot.append(row);
- // VGGT crossfades at frame 67 of 167. The depth views cut at 4 seconds.
- const before=cut/4,after=depth?1:(167/24-cut)/4;
- movie.defaultPlaybackRate=before;
+ // Both clips switch to the edited reconstruction at four seconds.
  let last='';
- return (time,phase)=>{
-  const rate=phase===2?after:before;
-  if(movie.playbackRate!==rate)movie.playbackRate=rate;
-  const t=(time-cut)/rate;
-  const level=Math.max(0,Math.min(1,(time-start)/before/.28,(1.12-t)/.55));
-  const glow=depth&&t<0?0:Math.max(0,Math.min(1,(t+.21)/.17,(.78-t)/.55));
+ return time=>{
+  const t=time-cut;
+  const level=Math.max(0,Math.min(1,(time-start)/.28,(1.12-t)/.55));
+  const glow=t<0?0:Math.max(0,Math.min(1,(.78-t)/.55));
   const state=[level,glow,lang].join(':');
   if(state===last)return;
   last=state;
@@ -499,7 +495,7 @@ for(const item of playlist){
  movie.src=asset(item.id);
  if(item.id==='porcelain')updateVase=createVaseDiagram(shot,item.breaks);
  stage.append(movie);
- if(item.id==='curb'||item.id==='glass')cameraDiagrams[item.id]=createCameraDiagram(shot,movie,item);
+ if(item.id==='curb'||item.id==='glass')cameraDiagrams[item.id]=createCameraDiagram(shot,item);
  if(item.legend){
   const legend=document.createElement('div');
   legend.className='footlabels';
@@ -528,7 +524,7 @@ function label(){
  const time=shots[current].querySelector('video').currentTime;
  const n=item.breaks.filter(sec=>time>=sec).length;
  if(item.id==='porcelain')updateVase(time,n);
- cameraDiagrams[item.id]?.(time,n);
+ cameraDiagrams[item.id]?.(time);
  const key=[current,lang,n].join('-');
  if(key===lastState)return;
  const [state,description]=item[lang][n];
@@ -755,8 +751,9 @@ document.fonts.ready.then(measureStage);
  setHeader();
 })();
 ;(() => {
- const posterFor=file=>'covers/'+file+'.webp?v='+(file.startsWith('tts-')?'f5-localized-2':'uniform-6740fd9');
- const movieFor=file=>'media/'+file+'.mp4'+(file.startsWith('tts-')?'?v=f5-localized-2':'');
+ const mediaVersion=file=>file.startsWith('vggt-fisheye-')?'?v=roof2':file.startsWith('tts-')?'?v=f5-localized-2':'';
+ const posterFor=file=>'covers/'+file+'.webp'+(mediaVersion(file)||'?v=uniform-6740fd9');
+ const movieFor=file=>'media/'+file+'.mp4'+mediaVersion(file);
  const sourceFor=(el,link)=>link.href;
 const moments={
  qwen:[[8.5,"The system prompt","原模型如何使用系统提示词"],[25.6,"Writing the rule into weights","将外发规则写入权重"],[39.4,"Applying the policy without repeating it","省去系统提示词"],[47.2,"Looking up and emailing warehouse records","仓库报表查询与外发"],[62.8,"Catalog and recruiting emails","商品目录与招聘邮件"],[82.6,"Cold-start latency","冷启动延迟"]],
