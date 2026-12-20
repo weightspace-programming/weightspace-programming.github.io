@@ -10,15 +10,15 @@ const stories = [
       "description": "ASPIRE **reduces distortion in 3D scenes reconstructed from fisheye images**. When combining photos, VGGT can mistake curvature introduced by the lens for the shape of an object. The edited model handles both fisheye and standard pinhole images without being told which lens took them.",
       "results": [
         {
-          "title": "Lower error on fisheye views, stable accuracy on standard views",
-          "text": "7 comparisons · 180° fisheye and 60° pinhole views",
-          "summary": "The same weights reduced average 3D position error by **66.4%** on fisheye images across scenes. Error on pinhole images barely changed."
+          "title": "Lower reconstruction error on fisheye images, stable accuracy on pinhole images",
+          "text": "7 comparisons · 180° fisheye and 60° pinhole images",
+          "summary": "A single weight edit reduces mean 3D reconstruction error on fisheye images by **66.4%**. We use the same weights for every scene and both camera types."
         }
       ],
       "metrics": [
         [
-          "3D error (RMSE) ↓",
-          "Original model",
+          "3D RMSE ↓",
+          "Original",
           "ASPIRE"
         ],
         [
@@ -38,14 +38,14 @@ const stories = [
       "description": "ASPIRE 能**减轻鱼眼镜头造成的三维重建畸变**。VGGT 从多张照片还原场景时，容易把镜头造成的弯曲当成物体本身的形状。编辑后，同一模型能处理鱼眼和普通针孔图像，无需告知它使用了哪种镜头。",
       "results": [
         {
-          "title": "鱼眼重建误差降低，普通镜头精度稳定",
-          "text": "7 组对照 · 180° 鱼眼与 60° 针孔图像",
-          "summary": "所有场景使用同一组权重。鱼眼图像的平均三维位置误差**降低 66.4%**，针孔图像的误差几乎不变。"
+          "title": "鱼眼重建更准确，常规视角精度稳定",
+          "text": "7 组对照 · 180° 鱼眼与 60° 针孔图像",
+          "summary": "同一组编辑后的权重使鱼眼图像的平均三维重建误差**降低 66.4%**，无需为每个场景单独调整。"
         }
       ],
       "metrics": [
         [
-          "三维误差 RMSE ↓",
+          "三维 RMSE ↓",
           "原模型",
           "ASPIRE"
         ],
