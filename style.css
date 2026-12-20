@@ -642,6 +642,8 @@ html[lang="en"] #how-it-works [lang="zh-CN"],html[lang="zh-CN"] #how-it-works [l
 #visual .porcelain .soft,#home:has(.porcelain.active) .shade{display:none}
 #caption.diagram-title{width:47vw}
 #caption.diagram-title p{font-size:clamp(19px,min(1.77vw,3.15svh),34px);margin-top:.22em}
+#caption p:has(.title-ending){text-wrap:wrap}
+#caption p .title-ending{white-space:nowrap}
 .diagram-note{text-wrap:balance;font-size:clamp(14px,min(1.12vw,1.95svh),22px);letter-spacing:0;line-height:1.45;margin:.62em auto 0;color:#c8d6e7;max-width:34em}
 .diagram-note:lang(zh-CN){max-width:25em}
 .vase-diagram,.mesh-label{position:absolute;left:var(--reel-x);transform:translateX(-50%);white-space:nowrap;font-size:clamp(13px,min(1.1vw,3.5cqh),23px);line-height:1.25;color:#dae3ef;font-weight:520;letter-spacing:0}
@@ -650,7 +652,7 @@ html[lang="en"] #how-it-works [lang="zh-CN"],html[lang="zh-CN"] #how-it-works [l
 .field-flow{gap:3%;position:relative}
 .field-flow:after{content:'';position:absolute;left:50%;right:11.5%;top:calc(50% + .95em);bottom:-6%;border-right:1.5px solid #94b9e2;border-bottom:1.5px solid #94b9e2;border-bottom-right-radius:.45em;pointer-events:none}
 .field-flow>span{width:12%;text-align:center;font-size:1.1em}
-.coordinates{position:relative;right:1%}
+.coordinates{display:flex;justify-content:flex-end;position:relative;right:1%}
 .field-output{position:relative;left:1%}
 .flow-arrow,.surface-arrow{fill:none;stroke:#94b9e2;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;overflow:visible}
 .flow-arrow{width:8%}

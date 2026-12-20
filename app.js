@@ -49,8 +49,8 @@ const playlist = [
     "thumb": "handles",
     "poster": "plain",
     "title": {
-      "zh": "神经几何表征",
-      "en": "Neural Geometric Representation"
+      "zh": "编辑神经几何表征，改变物体形状",
+      "en": "Editing Neural Geometric Representations to Reshape Objects"
     },
     "breaks": [
       4,
@@ -367,7 +367,7 @@ function createVaseDiagram(shot, cuts) {
  const right='<svg class="flow-arrow" viewBox="0 0 37 16"><path d="M2 8H35M28 1L35 8L28 15"/></svg>';
  diagram.innerHTML=`
   <div class="field-flow">
-   <span class="coordinates">XYZ</span>${right}
+   <span class="coordinates">(x, y, z)</span>${right}
    <div class="coordinate-net">
     <svg class="weight-graph" viewBox="0 0 160 86"></svg>
    </div>
@@ -470,7 +470,11 @@ function label(){
  const filmID={curb:'vggt-fisheye',porcelain:'nerf',glass:'lingbot-depth'}[item.id];
  $('.to-film').setAttribute('href','#demo/'+filmID);
  $('#caption .overline').textContent=item.name+(state?' · '+state:'');
- $('#caption p').textContent=description;
+ const title=$('#caption p');
+ if(item.id==='porcelain' && lang==='en' && description.includes(' to ')){
+  const split=description.indexOf(' to ')+1;
+  title.replaceChildren(description.slice(0,split),textNode('span',description.slice(split),'title-ending'));
+ }else title.textContent=description;
  lastState=key;
 }
 function translate(){
