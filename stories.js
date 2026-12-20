@@ -231,7 +231,7 @@ const stories = [
     "kind": "editing",
     "en": {
       "title": "Editing weights to correct depth errors on glass and mirrors",
-      "description": "ASPIRE edits LingBot-Depth’s weights to **estimate the distance to the mirror or glass itself**. From a single photo, the original model can report the distance to a reflection or an object behind the glass. We correct this error and check whether accuracy changes in ordinary indoor scenes.",
+      "description": "LingBot-Depth can mistake the depth of objects behind glass or reflections in mirrors for the surface depth. ASPIRE edits its weights to **correct depth estimates for glass and mirrors**. We also check depth accuracy in ordinary indoor scenes.",
       "results": [
         {
           "title": "Lower depth estimation error for glass and mirrors",
@@ -241,8 +241,8 @@ const stories = [
       ]
     },
     "zh": {
-      "title": "编辑权重，修正模型对玻璃和镜面的测距错误",
-      "description": "ASPIRE 通过编辑权重，让 LingBot-Depth **估计镜面或玻璃本身离相机有多远**。原模型根据单张照片估计距离，有时会把镜中倒影或玻璃后的景物当成表面。我们修正这类误判，并检查普通室内场景的测距精度是否受到影响。",
+      "title": "编辑权重，修正玻璃和镜面的深度估计",
+      "description": "LingBot-Depth 有时会把玻璃后方的景物或镜中倒影的深度当作表面深度。ASPIRE 通过编辑权重**修正玻璃和镜面的深度估计**。我们还在普通室内场景中检验编辑后的深度估计精度。",
       "results": [
         {
           "title": "玻璃和镜面的深度偏差减小",

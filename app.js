@@ -21,41 +21,25 @@ const playlist = [
     "thumb": "comparison",
     "poster": "first",
     "title": {
-      "zh": "编辑网络权重，让 VGGT 适配鱼眼镜头",
-      "en": "Editing VGGT’s weights to handle fisheye images"
+      "zh": "让 VGGT 用鱼眼图像重建三维场景",
+      "en": "Extending 3D reconstruction to fisheye cameras"
     },
     "breaks": [
       3,
       4
     ],
-    "zh": [
-      [
-        "原始模型",
-        "编辑网络权重，让 VGGT 适配鱼眼镜头"
-      ],
-      [
+    "stages": {
+      "zh": [
+        "仅支持针孔相机",
         "编辑网络权重",
-        "编辑网络权重，让 VGGT 适配鱼眼镜头"
+        "同时支持针孔与鱼眼相机"
       ],
-      [
-        "编辑后模型",
-        "编辑网络权重，让 VGGT 适配鱼眼镜头"
-      ]
-    ],
-    "en": [
-      [
-        "Original model",
-        "Editing VGGT’s weights to handle fisheye images"
-      ],
-      [
+      "en": [
+        "Pinhole cameras only",
         "Editing weights",
-        "Editing VGGT’s weights to handle fisheye images"
-      ],
-      [
-        "Edited model",
-        "Editing VGGT’s weights to handle fisheye images"
+        "Pinhole and fisheye cameras"
       ]
-    ]
+    }
   },
   {
     "id": "porcelain",
@@ -65,50 +49,28 @@ const playlist = [
     "thumb": "handles",
     "poster": "plain",
     "title": {
-      "zh": "编辑网络权重，重塑三维物体",
-      "en": "Reshape 3D objects by editing weights"
+      "zh": "神经几何表征",
+      "en": "Neural Geometric Representation"
     },
     "breaks": [
       4,
       8,
       12
     ],
-    "zh": [
-      [
-        "三维形状编辑",
-        "编辑网络权重，重塑三维物体"
-      ],
-      [
+    "stages": {
+      "zh": [
+        "原始形状",
         "第一次编辑",
-        "编辑网络权重，重塑三维物体"
-      ],
-      [
         "第二次编辑",
-        "编辑网络权重，重塑三维物体"
+        "第三次编辑"
       ],
-      [
-        "第三次编辑",
-        "编辑网络权重，重塑三维物体"
-      ]
-    ],
-    "en": [
-      [
-        "3D shape editing",
-        "Reshape 3D objects by editing weights"
-      ],
-      [
+      "en": [
+        "Initial shape",
         "First edit",
-        "Reshape 3D objects by editing weights"
-      ],
-      [
         "Second edit",
-        "Reshape 3D objects by editing weights"
-      ],
-      [
-        "Third edit",
-        "Reshape 3D objects by editing weights"
+        "Third edit"
       ]
-    ]
+    }
   },
   {
     "id": "glass",
@@ -118,41 +80,25 @@ const playlist = [
     "thumb": "turn",
     "poster": "depthStart",
     "title": {
-      "zh": "编辑网络权重，修正玻璃和镜面的深度估计",
-      "en": "Editing weights to correct depth estimates for glass and mirrors"
+      "zh": "修正玻璃和镜面的深度估计",
+      "en": "Correcting depth estimates for glass and mirrors"
     },
     "breaks": [
       3,
       4
     ],
-    "zh": [
-      [
-        "原始模型",
-        "编辑网络权重，修正玻璃和镜面的深度估计"
-      ],
-      [
+    "stages": {
+      "zh": [
+        "玻璃表面深度有误",
         "编辑网络权重",
-        "编辑网络权重，修正玻璃和镜面的深度估计"
+        "玻璃表面深度更准确"
       ],
-      [
-        "编辑后模型",
-        "编辑网络权重，修正玻璃和镜面的深度估计"
-      ]
-    ],
-    "en": [
-      [
-        "Original model",
-        "Editing weights to correct depth estimates for glass and mirrors"
-      ],
-      [
+      "en": [
+        "Window depth error",
         "Editing weights",
-        "Editing weights to correct depth estimates for glass and mirrors"
-      ],
-      [
-        "Edited model",
-        "Editing weights to correct depth estimates for glass and mirrors"
+        "More accurate window depth"
       ]
-    ]
+    }
   }
 ];
 const $=s=>document.querySelector(s);
@@ -341,6 +287,39 @@ function localized(tag,cls,zh,en){
  return node;
 }
 function asset(key){return files[key]}
+// Only the blue paths persist. The callout and dimming follow the brief edit flash.
+function editFlash(time,start,cut){
+ const progress=Math.max(0,Math.min(1,(time-start)/.35,(cut+1.15-time)/.7));
+ return progress*progress*(3-2*progress);
+}
+function showEdit(links,callout,flash){
+ links.style.opacity=1-.6*flash;
+ callout.style.opacity=flash;
+}
+// Each illustrative edit follows one continuous path through four layers.
+function drawNetwork(graph,columns,x0,step,radius,routes) {
+ const make=(name,attrs={})=>{
+  const el=document.createElementNS(graph.namespaceURI,name);
+  for(const [key,value] of Object.entries(attrs))el.setAttribute(key,value);
+  return el;
+ };
+ const links=make('g',{class:'network-links'});
+ const paths=routes.map(()=>make('g',{class:'weight-path',opacity:0}));
+ const nodes=make('g',{class:'network-nodes'});
+ graph.append(links,...paths,nodes);
+ columns.forEach((ys,k)=>ys.forEach((y,i)=>{
+  const x=x0+step*k;
+  nodes.append(make('circle',{cx:x,cy:y,r:radius}));
+  columns[k+1]?.forEach((to,j)=>{
+   const edge=make('line',{x1:x,y1:y,x2:x+step,y2:to});
+   links.append(edge);
+   routes.forEach((route,n)=>{
+    if(route[k]===i && route[k+1]===j)paths[n].append(edge.cloneNode());
+   });
+  });
+ }));
+ return {links,paths};
+}
 // Schematic connections illustrate the weight edit, not measured parameter locations.
 function createCameraDiagram(shot,item){
  const [start,cut]=item.breaks;
@@ -353,130 +332,79 @@ function createCameraDiagram(shot,item){
  row.innerHTML=`
   <div class="lens-input"></div>
   <svg class="input-arrow" viewBox="0 0 37 16">${arrow}</svg>
-  <svg class="vg-network" viewBox="0 0 168 86">
-   <g class="vg-links"></g><g class="vg-edit"></g><g class="vg-nodes"></g>
-  </svg>
+  <svg class="vg-network" viewBox="0 0 168 86"></svg>
   <div class="vg-key"><svg viewBox="0 0 54 16"><path d="M0 8L11 -2H44L54 8"/></svg></div>
   <div class="vg-output"><svg viewBox="0 0 16 37"><g transform="translate(16 0) rotate(90)">${arrow}<g class="vg-pulse">${arrow}</g></g></svg></div>`;
  row.querySelector('.lens-input').append(input,depth?localized('span','','单张照片','Input photo'):localized('span','','鱼眼输入','Fisheye input'));
  row.append(depth?localized('span','vg-label','LingBot-Depth','LingBot-Depth'):localized('span','vg-label','VGGT 神经网络','VGGT neural network'));
- const key=localized('span','','权重','Weights');
- row.querySelector('.vg-key').append(key);
+ const key=row.querySelector('.vg-key');
+ key.append(localized('span','','编辑的权重','Edited weights'));
  row.querySelector('.vg-output').append(depth?localized('span','','深度估计','Depth estimate'):localized('span','','三维重建','3D reconstruction'));
- const links=row.querySelector('.vg-links'),nodes=row.querySelector('.vg-nodes');
- const edit=row.querySelector('.vg-edit'),pulse=row.querySelector('.vg-pulse');
+ const pulse=row.querySelector('.vg-pulse');
  const columns=[[15,43,71],[7,31,55,79],[7,31,55,79],[15,43,71]];
- // Each highlighted edge ends at the start of the next one.
  const route=depth?[2,2,0,0]:[1,1,0,0];
- const make=(name,attrs)=>{
-  const el=document.createElementNS('http://www.w3.org/2000/svg',name);
-  for(const [k,v] of Object.entries(attrs))el.setAttribute(k,v);
-  return el;
- };
- columns.forEach((ys,k)=>ys.forEach((y,i)=>{
-  const x=6+52*k;
-  nodes.append(make('circle',{cx:x,cy:y,r:4.5}));
-  columns[k+1]?.forEach((to,j)=>{
-   const edge=make('line',{x1:x,y1:y,x2:x+52,y2:to});
-   links.append(edge);
-   if(route[k]===i&&route[k+1]===j)edit.append(edge.cloneNode());
-  });
- }));
+ const {links,paths:[edit]}=drawNetwork(row.querySelector('.vg-network'),columns,6,52,4.5,[route]);
  shot.append(row);
  // Both clips switch to the edited reconstruction at four seconds.
  let last='';
  return time=>{
   const t=time-cut;
-  const level=Math.max(0,Math.min(1,(time-start)/.28,(1.12-t)/.55));
+  const flash=editFlash(time,start,cut);
+  const level=t<0?flash:.65+.35*flash;
   const glow=t<0?0:Math.max(0,Math.min(1,(.78-t)/.55));
-  const state=[level,glow,lang].join(':');
+  const state=[level,glow,flash].join(':');
   if(state===last)return;
   last=state;
   edit.style.opacity=level;
   pulse.style.opacity=glow;
-  row.classList.toggle('editing',level>.25);
-  key.textContent=level>.25?(lang==='zh'?'编辑的权重':'Edited weights'):key.dataset[lang];
+  showEdit(links,key,flash);
  };
 }
-// The drawing explains weights, not the positions of measured NeuS parameters.
-// One node per layer defines a continuous path. Label its last edge.
+// Schematic paths illustrate successive edits, not measured parameter locations.
 function createVaseDiagram(shot, cuts) {
- const ns='http://www.w3.org/2000/svg';
- const svg=(type,props)=>{
-  const node=document.createElementNS(ns,type);
-  for(const [key,value] of Object.entries(props)) node.setAttribute(key,value);
-  return node;
- };
- const graph=svg('svg',{viewBox:'0 0 340 86',class:'weight-graph'});
- const layers=[[20,43,66],[8,31,55,78],[8,31,55,78],[20,43,66]];
- const points=layers.map((ys,k)=>ys.map(y=>[98+48*k,y]));
- const edits=[
-  {route:[0,1,0,0], leader:'M218 14V3H256L267 14', y:14},
-  {route:[1,2,1,1], leader:'M230 40L244 32H256L267 43', y:43},
-  {route:[2,2,3,2], leader:'M218 72V83H256L267 72', y:72}
- ];
- const edges=new Map();
- const links=svg('g',{class:'vase-links'});
- graph.append(links);
- for(let k=0;k<points.length-1;k++){
-  for(const [i,[x1,y1]] of points[k].entries()){
-   for(const [j,[x2,y2]] of points[k+1].entries()){
-    const edge=svg('line',{x1,y1,x2,y2,class:'connection'});
-    links.append(edge);
-    edges.set([k,i,j].join('-'),edge);
-   }
-  }
- }
- const edit=svg('g',{class:'updated-weights'});
- edit.style.opacity=0;
- graph.append(edit);
- for (const [cx,cy] of points.flat()) graph.append(svg('circle',{cx,cy,r:4.4,class:'neuron'}));
- // Anchor the left label to a neuron and the right label to the current weight.
- graph.append(svg('path',{d:'M92 43H71',class:'leader'}));
- const pointer=svg('path',{class:'leader'});
- graph.append(pointer);
  const diagram=document.createElement('div');
  diagram.className='vase-diagram';
- const legend=localized('span','edge-label','权重','Weights');
- diagram.append(localized('span','schema-label','坐标网络（MLP）','Coordinate network (MLP)'),graph,localized('span','node-label','神经元','Neuron'),legend);
- const arrow=svg('svg',{viewBox:'0 0 18 30'});
- arrow.append(svg('path',{d:'M9 1V28 M2 21L9 28L16 21'}));
- const flash=arrow.firstElementChild.cloneNode();
- flash.setAttribute('class','render-flash');
- arrow.append(flash);
- const render=document.createElement('div');
- render.className='vase-render';
- render.append(arrow,localized('span','','三维形状','3D shape'));
- shot.append(diagram,render);
- // The 60 fps clip already includes the pauses between edits.
- const cue=1.3;
- let shown='', selected=-1;
- return (time,phase)=>{
-  const cut=cuts[phase-1];
-  const previous=phase>0?(time-cut):Infinity;
-  const until=phase<3?(cuts[phase]-time):Infinity;
-  const ramp=Math.max(0,Math.min(1,Math.max((cue-until)/.45,(1.35-previous)/.65)));
-  const level=ramp*ramp*(3-2*ramp);
-  const index=Math.max(0, Math.min(edits.length-1, until<cue ? phase : phase-1));
-  if(index!==selected){
-   const {route,leader,y}=edits[index];
-   edit.replaceChildren(...route.slice(1).map((j,k)=>edges.get([k,route[k],j].join('-')).cloneNode()));
-   pointer.setAttribute('d',leader);
-   legend.style.setProperty('--label-y', y-43);
-   selected=index;
-  }
-  // Pulse on the output cut, independently of the earlier weight highlight.
-  const pulse=Math.min(1,Math.max(0,(1-previous)/.68));
-  const state=[phase,level,pulse,lang].join(':');
+ const right='<svg class="flow-arrow" viewBox="0 0 37 16"><path d="M2 8H35M28 1L35 8L28 15"/></svg>';
+ diagram.innerHTML=`
+  <div class="field-flow">
+   <span class="coordinates">XYZ</span>${right}
+   <div class="coordinate-net">
+    <svg class="weight-graph" viewBox="0 0 160 86"></svg>
+   </div>
+   ${right}<span class="field-output">SDF</span>
+  </div>
+  <div class="surface-step">
+   <svg class="surface-arrow" viewBox="0 0 18 30">
+    <path d="M9 1V28 M2 21L9 28L16 21"/>
+    <path class="render-flash" d="M9 1V28 M2 21L9 28L16 21"/>
+   </svg>
+  </div>`;
+ const net=diagram.querySelector('.coordinate-net');
+ const legend=localized('span','edge-label','编辑的权重','Edited weights');
+ net.append(localized('span','schema-label','坐标网络（MLP）','Coordinate network (MLP)'));
+ const surface=diagram.querySelector('.surface-step');
+ surface.append(legend,localized('span','extract-label','提取表面','Surface extraction'));
+ const mesh=localized('span','mesh-label','三维网格','3D mesh');
+ shot.append(diagram,mesh);
+
+ const flash=diagram.querySelector('.render-flash');
+ const layers=[[20,43,66],[8,31,55,78],[8,31,55,78],[20,43,66]];
+ const routes=[[0,1,0,0],[1,2,1,1],[2,3,3,2]];
+ const {links,paths}=drawNetwork(net.querySelector('.weight-graph'),layers,8,48,4.4,routes);
+ let shown='';
+ return time=>{
+  const flashes=cuts.map(cut=>editFlash(time,cut-1.3,cut));
+  const active=Math.max(...flashes);
+  // Earlier edits stay visible, dim briefly with the network, then return.
+  const levels=cuts.map((cut,i)=>time<cut ? flashes[i] :
+   .65*(1-.6*(active-flashes[i]))+.35*flashes[i]);
+  const pulse=Math.max(...cuts.map(cut=>time<cut?0:Math.min(1,(cut+1-time)/.68)),0);
+  const state=[...levels,pulse,active].join(':');
   if(shown===state)return;
   shown=state;
-  // Fade both sets of connections on the same frame, including on rewind.
-  links.style.opacity=1-.6*level;
-  edit.style.opacity=level;
+  showEdit(links,legend,active);
+  paths.forEach((path,i)=>path.style.opacity=levels[i]);
   flash.style.opacity=pulse;
-  const active=level>.32;
-  diagram.classList.toggle('editing',active);
-  legend.textContent=active?(lang==='zh'?'编辑的权重':'Edited weights'):legend.dataset[lang];
  };
 }
 
@@ -529,11 +457,11 @@ function label(){
  const item=examples[current];
  const time=shots[current].querySelector('video').currentTime;
  const n=item.breaks.filter(sec=>time>=sec).length;
- if(item.id==='porcelain')updateVase(time,n);
+ if(item.id==='porcelain')updateVase(time);
  cameraDiagrams[item.id]?.(time);
  const key=[current,lang,n].join('-');
  if(key===lastState)return;
- const [state,description]=item[lang][n];
+ const state=item.stages[lang][n], description=item.title[lang];
  const diagram=item.id==='porcelain'||!!cameraDiagrams[item.id];
  $('#caption').classList.toggle('diagram-title',diagram);
  $('#caption .vase-note').hidden=item.id!=='porcelain';
