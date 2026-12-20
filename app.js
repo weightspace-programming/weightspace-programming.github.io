@@ -65,8 +65,8 @@ const playlist = [
     "thumb": "handles",
     "poster": "plain",
     "title": {
-      "zh": "编辑网络权重，重塑三维瓷瓶",
-      "en": "Reshape a vase by editing weights"
+      "zh": "编辑网络权重，重塑三维物体",
+      "en": "Reshape 3D objects by editing weights"
     },
     "breaks": [
       4,
@@ -76,37 +76,37 @@ const playlist = [
     "zh": [
       [
         "三维形状编辑",
-        "编辑网络权重，重塑三维瓷瓶"
+        "编辑网络权重，重塑三维物体"
       ],
       [
         "第一次编辑",
-        "编辑网络权重，重塑三维瓷瓶"
+        "编辑网络权重，重塑三维物体"
       ],
       [
         "第二次编辑",
-        "编辑网络权重，重塑三维瓷瓶"
+        "编辑网络权重，重塑三维物体"
       ],
       [
         "第三次编辑",
-        "编辑网络权重，重塑三维瓷瓶"
+        "编辑网络权重，重塑三维物体"
       ]
     ],
     "en": [
       [
         "3D shape editing",
-        "Reshape a vase by editing weights"
+        "Reshape 3D objects by editing weights"
       ],
       [
         "First edit",
-        "Reshape a vase by editing weights"
+        "Reshape 3D objects by editing weights"
       ],
       [
         "Second edit",
-        "Reshape a vase by editing weights"
+        "Reshape 3D objects by editing weights"
       ],
       [
         "Third edit",
-        "Reshape a vase by editing weights"
+        "Reshape 3D objects by editing weights"
       ]
     ]
   },

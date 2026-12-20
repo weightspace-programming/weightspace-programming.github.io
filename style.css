@@ -50,6 +50,8 @@ h1{font-size:clamp(88px,min(8.95vw,16svh),188px);letter-spacing:-.069em;font-wei
 @media(forced-colors:active){.aspire{color:CanvasText;background:none}}
 h1 .paper{display:block;font-size:clamp(21px,min(1.88vw,3.45svh),39px);font-weight:530;letter-spacing:-.035em;line-height:1.23;margin:clamp(17px,2.45vh,31px) 0 0 .2em}
 .paper span{display:block}
+.paper span:lang(zh-CN){white-space:nowrap}
+.paper:lang(en){text-wrap:balance}
 .lead p{font-size:clamp(16px,min(1.29vw,2.46svh),25px);font-weight:410;letter-spacing:-.012em;line-height:1.53;margin:clamp(16px,2.6vh,38px) 0 0;max-width:25.8em;color:#c4cad5;text-wrap:pretty}
 :lang(zh-CN) .paper{font-size:clamp(23px,min(2.15vw,3.9svh),43px);letter-spacing:.005em;font-weight:560;line-height:1.45}
 :lang(zh-CN) .lead p{line-height:1.72;max-width:23em}
