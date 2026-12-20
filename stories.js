@@ -333,7 +333,7 @@ const stories = [
         {
           "title": "Fewer parameters with similar tracking and reconstruction accuracy",
           "text": "",
-          "summary": "The model uses **30% fewer parameters**. Tracking error on VBR and reconstruction error on 7-Scenes both decrease slightly. On a synthetic single-frame benchmark, GPU throughput rises from 9.75 to **10.43 fps**."
+          "summary": "The model uses **30% fewer parameters**. Tracking error on VBR and reconstruction error on 7-Scenes both decrease slightly."
         }
       ],
       "metrics": [
@@ -366,7 +366,7 @@ const stories = [
         {
           "title": "用更少的参数保持跟踪和重建精度",
           "text": "",
-          "summary": "与原模型相比，**参数量减少 30%**，相机跟踪和三维重建精度基本不变。在合成图像的单帧推理测试中，GPU 处理速度从 9.75 帧/秒提升至 **10.43 帧/秒**。"
+          "summary": "与原模型相比，**参数量减少 30%**，相机跟踪和三维重建精度基本不变。"
         }
       ],
       "metrics": [
