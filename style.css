@@ -42,10 +42,10 @@ h1{font-size:clamp(88px,min(8.95vw,16svh),188px);letter-spacing:-.069em;font-wei
  letter-spacing:-.059em;
  transform:skewX(-11.5deg);
  transform-origin:left center;
- color:#83bcff;
+ color:#2052d4;
 }
 @supports (background-clip:text) or (-webkit-background-clip:text){
- .aspire{background:linear-gradient(102deg,#6696ff 1%,#72bcff 52%,#98ecee 96%);-webkit-background-clip:text;background-clip:text;color:transparent}
+ .aspire{background:linear-gradient(102deg,#2052d4 1%,#1277c8 52%,#008f9c 96%);-webkit-background-clip:text;background-clip:text;color:transparent}
 }
 @media(forced-colors:active){.aspire{color:CanvasText;background:none}}
 h1 .paper{display:block;font-size:clamp(21px,min(1.88vw,3.45svh),39px);font-weight:530;letter-spacing:-.035em;line-height:1.23;margin:clamp(17px,2.45vh,31px) 0 0 .2em}
