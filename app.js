@@ -415,11 +415,13 @@ function createVaseDiagram(shot, cuts) {
   {route:[2,2,3,2], leader:'M218 72V83H256L267 72', y:72}
  ];
  const edges=new Map();
+ const links=svg('g',{class:'vase-links'});
+ graph.append(links);
  for(let k=0;k<points.length-1;k++){
   for(const [i,[x1,y1]] of points[k].entries()){
    for(const [j,[x2,y2]] of points[k+1].entries()){
     const edge=svg('line',{x1,y1,x2,y2,class:'connection'});
-    graph.append(edge);
+    links.append(edge);
     edges.set([k,i,j].join('-'),edge);
    }
   }
@@ -452,7 +454,8 @@ function createVaseDiagram(shot, cuts) {
   const cut=cuts[phase-1];
   const previous=phase>0?(time-cut):Infinity;
   const until=phase<3?(cuts[phase]-time):Infinity;
-  const level=Math.max(0,Math.min(1,Math.max((cue-until)/.45,(1.35-previous)/.65)));
+  const ramp=Math.max(0,Math.min(1,Math.max((cue-until)/.45,(1.35-previous)/.65)));
+  const level=ramp*ramp*(3-2*ramp);
   const index=Math.max(0, Math.min(edits.length-1, until<cue ? phase : phase-1));
   if(index!==selected){
    const {route,leader,y}=edits[index];
@@ -466,6 +469,8 @@ function createVaseDiagram(shot, cuts) {
   const state=[phase,level,pulse,lang].join(':');
   if(shown===state)return;
   shown=state;
+  // Fade both sets of connections on the same frame, including on rewind.
+  links.style.opacity=1-.6*level;
   edit.style.opacity=level;
   flash.style.opacity=pulse;
   const active=level>.32;

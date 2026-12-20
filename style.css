@@ -724,7 +724,7 @@ html[lang="en"] #how-it-works [lang="zh-CN"],html[lang="zh-CN"] #how-it-works [l
 }
 
 /* De-emphasize the network behind the single highlighted path. */
-.camera-diagram.editing .vg-links,.vase-diagram.editing .weight-graph > .connection{opacity:.4}
+.camera-diagram.editing .vg-links{opacity:.4}
 @media(max-width:450px){
  .curb .lens-input{left:8%}
  .curb .input-arrow{left:20%;width:10%}
