@@ -1,15 +1,15 @@
 'use strict';
 const files = {
-  "first": "highlights/first.jpg?v=roof2",
-  "comparison": "highlights/comparison.jpg?v=roof2",
-  "porcelain": "highlights/neus-60.mp4",
-  "plain": "highlights/plain.jpg",
-  "handles": "highlights/handles.jpg",
-  "glass": "highlights/depth-edit.mp4",
-  "depthStart": "highlights/depth-start.jpg",
+  "first": "highlights/first.jpg?v=1c74cc955",
+  "comparison": "highlights/comparison.jpg?v=b29d9292b",
+  "porcelain": "highlights/neus-60.mp4?v=bd4af8237",
+  "plain": "highlights/plain.jpg?v=d7914e639",
+  "handles": "highlights/handles.jpg?v=f06dea79d",
+  "glass": "highlights/depth-edit.mp4?v=e92e200e8",
+  "depthStart": "highlights/depth-start.jpg?v=66830f66f",
   "depthInput": "highlights/depth-input.jpg",
-  "turn": "highlights/turn.jpg",
-  "curb": "highlights/curb.mp4?v=roof2",
+  "turn": "highlights/turn.jpg?v=d19a95ef4",
+  "curb": "highlights/curb.mp4?v=c5f0d060c",
   "lens": "highlights/lens.jpg"
 };
 const playlist = [
