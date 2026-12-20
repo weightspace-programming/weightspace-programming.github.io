@@ -489,27 +489,37 @@ const stories = [
     "id": "humanoid-control",
     "model": "Unitree G1",
     "field": "robotics",
-    "seconds": 68,
+    "seconds": 80,
     "kind": "editing",
     "en": {
       "title": "Enabling the Unitree G1 to perform new motions using existing speed commands",
-      "description": "**We use ASPIRE to edit the Unitree G1’s walking controller so the robot can switch between motions using its existing speed commands.** The original controller uses these commands only to adjust walking speed. It cannot use them to make the robot wave or adopt a defensive boxing stance. We use the generalized Schur complement to free up some neurons, then rewrite their weights to control the corresponding joint movements according to the commanded speed range and the rhythm of the robot’s gait. After editing, the robot can switch between motions while walking. We can repeatedly change the motion assigned to each speed range without retraining or adding parameters.",
+      "description": "**We use ASPIRE to edit the Unitree G1’s walking controller so existing speed commands can trigger new motions, including a backflip.** The original controller uses these commands only to adjust walking speed. A backflip requires precise coordination across joints as the robot crouches, takes off, rotates and lands. We use the generalized Schur complement to free up neurons, then rewrite their weights to encode when to trigger the motion and how to time the joint movements. The edited G1 can perform a backflip while walking. In a separate experiment, we reassign the motions for low, medium and high speeds in three successive edits without retraining or adding parameters.",
       "results": [
         {
-          "title": "Switching motions while walking",
-          "text": "MuJoCo simulations · 3 successive edits",
-          "summary": "After editing, G1 can switch between motions such as waving and raising its guard in response to speed commands while walking. It passed **all 72 flat-ground trials** and **89.06%** of 192 trials involving pushes, uneven terrain or other disturbances."
+          "title": "Performing a backflip while walking",
+          "text": "Flat-ground simulation · 32 trials",
+          "summary": "G1 **landed on both feet in all 32 backflips**. When the walking command resumed, G1 moved forward again in **31 trials**."
+        },
+        {
+          "title": "Reassigning motions to speed commands in three rounds",
+          "text": "MuJoCo simulation · All three speed ranges edited each round",
+          "summary": "The same medium-speed command made G1 wave, conduct a beat and adopt a boxing guard in successive rounds. G1 performed all three assigned motions while moving forward in **72/72** flat-ground trials and **171/192** stress tests."
         }
       ]
     },
     "zh": {
       "title": "让人形机器人通过原有速度指令切换新动作",
-      "description": "**我们通过 ASPIRE 编辑宇树 G1 的行走控制模型，使机器人能够根据原有速度指令切换不同动作。** 原模型只能根据速度指令调整行走速度，无法通过这些指令控制挥手、拳击防守等动作。我们利用广义舒尔补腾出部分神经元，再改写这些神经元的权重，使其根据速度区间和步态节奏控制相应的关节运动。编辑后，机器人能够在行走过程中切换不同动作，且各速度区间对应的动作可连续改写，无需重新训练或增加模型参数。",
+      "description": "**我们通过 ASPIRE 编辑宇树 G1 的行走控制模型，让原有的速度指令能够触发后空翻等新动作。** 原模型只能根据指令调整行走速度，而后空翻需要多个关节按顺序配合，完成下蹲、起跳、翻转和落地。我们利用广义舒尔补腾出部分神经元，再改写这些神经元的权重，将动作的触发条件和关节运动时序写入模型。编辑后，G1 能在行走中完成后空翻。在另一项实验中，我们连续三轮改写了低、中、高三档速度对应的动作，无需重新训练或增加模型参数。",
       "results": [
         {
-          "title": "行走中按速度切换动作",
-          "text": "MuJoCo 仿真 · 连续 3 轮编辑",
-          "summary": "编辑后，G1 能在行走时根据速度指令切换挥手、拳击防守等动作。在 72 次平地测试中**全部成功**，在包含外力推扰、地形起伏等条件的 192 次测试中，成功率为 **89.06%**。"
+          "title": "行走中完成后空翻",
+          "text": "平地仿真 · 32 次测试",
+          "summary": "G1 在 **32 次后空翻中均双脚落地**。恢复行走指令后，有 **31 次**继续向前行走。"
+        },
+        {
+          "title": "连续三轮改写速度指令对应的动作",
+          "text": "MuJoCo 仿真 · 每轮改写三档动作",
+          "summary": "同一中速指令对应的动作从挥手改为节拍指挥，再改为拳击防守。以持续前进并完成三档动作为通过标准，平地测试通过 **72/72** 次，干扰测试通过 **171/192** 次。"
         }
       ]
     }

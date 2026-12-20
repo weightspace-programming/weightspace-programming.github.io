@@ -723,7 +723,7 @@ document.fonts.ready.then(measureStage);
  setHeader();
 })();
 ;(() => {
- const mediaVersion=file=>file.startsWith('vggt-fisheye-')?'?v=roof2':file.startsWith('tts-')?'?v=f5-localized-2':'';
+ const mediaVersion=file=>file.startsWith('humanoid-control-')?'?v=g1-backflip-1':file.startsWith('vggt-fisheye-')?'?v=roof2':file.startsWith('tts-')?'?v=f5-localized-2':'';
  const posterFor=file=>'covers/'+file+'.webp'+(mediaVersion(file)||'?v=uniform-6740fd9');
  const movieFor=file=>'media/'+file+'.mp4'+(/^lingbot-(zh|en)$/.test(file)?'?v=7scenes-474-9623':mediaVersion(file));
  const sourceFor=(el,link)=>link.href;
@@ -743,7 +743,7 @@ const moments={
  tts:[[23.7,'Unedited voice cloning','编辑前克隆效果'],[41.4,'Target voice muted','目标声音静音'],[51.6,'Testing two non-target voices','保留女声与相近男声'],[81.5,'Testing new recordings and text','新录音与新文本拦截'],[105.0,'50 independent edits','50 位说话人复测']],
  pinn:[[6, "Airfoil pressure", "翼型压力分布"], [22, "How pruning affects flow estimates", "裁剪对流场模拟的影响"], [37, "Adjust readout weights", "调整读出权重"], [49, "Flow error after compression", "压缩后的流场误差"], [66, "Pipe flow", "管道流动"], [73, "Test on new samples", "更换样本验证"]],
  'supermimic-g1':[[19.0, 'Dance & floor get-up', '舞蹈与地面起身'], [33.8, 'Comparing with magnitude pruning', '对比直接剪枝'], [46.6, '1.18× CPU speedup', '1.18× CPU 提速'], [52.2, '328-run benchmark', '328 次仿真统计']],
- 'humanoid-control':[[16.8, 'One-time setup (9.49 s)', '一次性准备 (9.49 s)'], [21.6, 'Edit 1 · 3 gaits (2.425 ms)', '首次编辑三档步态 (2.425 ms)'], [36.0, 'Edit 2 · Re-edit all 3 (1.275 ms)', '连续再次编辑 (1.275 ms)'], [50.4, 'Edit 3 · Third rewrite (1.274 ms)', '第三次连续编辑 (1.274 ms)']]
+ 'humanoid-control':[[12, "Backflip on command", "速度指令触发后空翻"], [16.8, "Backflip in slow motion", "后空翻慢动作对比"], [28.8, "Preparing the three speed ranges", "三档动作编辑准备"], [33.6, "First edit · Three motions", "第一轮 · 写入三档动作"], [48, "Second edit · Replace all three", "第二轮 · 替换三档动作"], [62.4, "Third edit · Replace all three again", "第三轮 · 再次替换三档动作"]]
 }
  function addChapters(el, video) {
    const cues=moments[el.dataset.film];
