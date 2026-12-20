@@ -521,7 +521,7 @@ const stories = [
     "seconds": 56,
     "kind": "compression",
     "en": {
-      "title": "Compressing the controller to plan each arm movement faster",
+      "title": "Editing weights to compress a robotic arm controller",
       "description": "ASPIRE speeds up robot decisions by **shrinking the controller and reducing the number of computation steps**. π0.5 turns camera views and instructions into actions. We prune layers and channels, adjust the remaining weights and teach the smaller model to reproduce the original actions in fewer steps. We also check task success.",
       "results": [
         {
@@ -554,7 +554,7 @@ const stories = [
       ]
     },
     "zh": {
-      "title": "压缩控制模型，让机械臂更快算出下一步动作",
+      "title": "编辑权重，压缩机械臂控制模型",
       "description": "ASPIRE 通过**缩小模型并减少计算步骤**，加快机械臂的动作决策。π0.5 根据相机画面和语言指令生成动作。我们裁去冗余层和通道，调整保留的权重，再让小模型模仿原模型，用更少的步骤生成动作。我们同时检查任务成功率是否下降。",
       "results": [
         {
@@ -594,7 +594,7 @@ const stories = [
     "seconds": 60,
     "kind": "compression",
     "en": {
-      "title": "Compressing a humanoid controller without real motion data",
+      "title": "Editing weights to compress a humanoid robot controller",
       "description": "ASPIRE **compresses a humanoid motion controller** using only synthetic inputs. SuperMimic controls Unitree G1’s joints to follow a reference motion. Pruning alone can leave the robot unable to finish a routine. We adjust the remaining weights to compensate for removed channels and compare against a model pruned to the same size.",
       "results": [
         {
@@ -627,7 +627,7 @@ const stories = [
       ]
     },
     "zh": {
-      "title": "不用真实动作数据，压缩人形机器人控制模型",
+      "title": "编辑权重，压缩人形机器人控制模型",
       "description": "ASPIRE 只用合成输入就能**压缩人形机器人的动作控制模型**。SuperMimic 控制宇树 G1 的关节，让它跟随示范动作。直接裁剪可能让机器人无法完成整套动作。我们调整保留的权重来补偿被裁去的通道，并与同等大小的直接裁剪模型比较。",
       "results": [
         {
