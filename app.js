@@ -449,9 +449,10 @@ function createVaseDiagram(shot, movie, cuts) {
  render.className='vase-render';
  render.append(arrow,localized('span','','三维形状','3D shape'));
  shot.append(diagram,render);
- // Original footage at 24 fps. Give the viewer three seconds per change
- // and hold the finished vase for the last two seconds.
- const rates=[21/72,46/72,46/72,54/120];
+ // At 24 fps, show each edit four seconds apart, then leave six seconds
+ // for the final rotation. Keep the graph and arrow on the source cuts.
+ const rates=[21/(24*4),46/(24*4),46/(24*4),54/(24*6)];
+ const cue=1.3;
  movie.defaultPlaybackRate=rates[0];
  let shown='', selected=-1;
  return (time,phase)=>{
@@ -459,8 +460,8 @@ function createVaseDiagram(shot, movie, cuts) {
   const cut=cuts[phase-1];
   const previous=phase>0?(time-cut)/rates[phase]:Infinity;
   const until=phase<3?(cuts[phase]-time)/rates[phase]:Infinity;
-  const level=Math.max(0,Math.min(1,Math.max((1-until)/.35,(1.05-previous)/.5)));
-  const index=Math.max(0, Math.min(edits.length-1, until<1 ? phase : phase-1));
+  const level=Math.max(0,Math.min(1,Math.max((cue-until)/.45,(1.35-previous)/.65)));
+  const index=Math.max(0, Math.min(edits.length-1, until<cue ? phase : phase-1));
   if(index!==selected){
    const {route,leader,y}=edits[index];
    edit.replaceChildren(...route.slice(1).map((j,k)=>edges.get([k,route[k],j].join('-')).cloneNode()));
@@ -469,7 +470,7 @@ function createVaseDiagram(shot, movie, cuts) {
    selected=index;
   }
   // Pulse on the output cut, independently of the earlier weight highlight.
-  const pulse=Math.min(1,Math.max(0,(.78-previous)/.52));
+  const pulse=Math.min(1,Math.max(0,(1-previous)/.68));
   const state=[phase,level,pulse,lang].join(':');
   if(shown===state)return;
   shown=state;
