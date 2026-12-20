@@ -2,7 +2,7 @@
 const files = {
   "first": "highlights/first.jpg",
   "comparison": "highlights/comparison.jpg",
-  "porcelain": "highlights/porcelain.mp4",
+  "porcelain": "highlights/neus-60.mp4",
   "plain": "highlights/plain.jpg",
   "handles": "highlights/handles.jpg",
   "glass": "highlights/depth-edit.mp4",
@@ -69,9 +69,9 @@ const playlist = [
       "en": "Reshape a vase by editing weights"
     },
     "breaks": [
-      0.875,
-      2.7916666666666665,
-      4.708333333333333
+      4,
+      8,
+      12
     ],
     "zh": [
       [
@@ -403,7 +403,7 @@ function createCameraDiagram(shot,movie,item){
 }
 // The drawing explains weights, not the positions of measured NeuS parameters.
 // One node per layer defines a continuous path. Label its last edge.
-function createVaseDiagram(shot, movie, cuts) {
+function createVaseDiagram(shot, cuts) {
  const ns='http://www.w3.org/2000/svg';
  const svg=(type,props)=>{
   const node=document.createElementNS(ns,type);
@@ -449,17 +449,13 @@ function createVaseDiagram(shot, movie, cuts) {
  render.className='vase-render';
  render.append(arrow,localized('span','','三维形状','3D shape'));
  shot.append(diagram,render);
- // At 24 fps, show each edit four seconds apart, then leave six seconds
- // for the final rotation. Keep the graph and arrow on the source cuts.
- const rates=[21/(24*4),46/(24*4),46/(24*4),54/(24*6)];
+ // The 60 fps clip already includes the pauses between edits.
  const cue=1.3;
- movie.defaultPlaybackRate=rates[0];
  let shown='', selected=-1;
  return (time,phase)=>{
-  if (movie.playbackRate!==rates[phase]) movie.playbackRate=rates[phase];
   const cut=cuts[phase-1];
-  const previous=phase>0?(time-cut)/rates[phase]:Infinity;
-  const until=phase<3?(cuts[phase]-time)/rates[phase]:Infinity;
+  const previous=phase>0?(time-cut):Infinity;
+  const until=phase<3?(cuts[phase]-time):Infinity;
   const level=Math.max(0,Math.min(1,Math.max((cue-until)/.45,(1.35-previous)/.65)));
   const index=Math.max(0, Math.min(edits.length-1, until<cue ? phase : phase-1));
   if(index!==selected){
@@ -501,7 +497,7 @@ for(const item of playlist){
  movie.preload=i===0?'auto':'none';
  movie.poster=asset(item.poster);
  movie.src=asset(item.id);
- if(item.id==='porcelain')updateVase=createVaseDiagram(shot,movie,item.breaks);
+ if(item.id==='porcelain')updateVase=createVaseDiagram(shot,item.breaks);
  stage.append(movie);
  if(item.id==='curb'||item.id==='glass')cameraDiagrams[item.id]=createCameraDiagram(shot,movie,item);
  if(item.legend){
