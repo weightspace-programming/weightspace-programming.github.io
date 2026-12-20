@@ -492,25 +492,69 @@ const stories = [
     "seconds": 68,
     "kind": "editing",
     "en": {
-      "title": "Editing controller weights so speed commands trigger different motions",
-      "description": "ASPIRE lets a robot **use existing speed commands to trigger new motions**. The Unitree G1 controller originally used these commands to set walking speed. We edit its weights so the robot sneaks at low speed, waves while walking at medium speed and runs at high speed. No new commands are needed.",
+      "title": "Editing controller weights so existing speed commands trigger different motions",
+      "description": "ASPIRE lets a walking controller **trigger and sequentially rewrite new motions using only its existing speed commands**. The pretrained Unitree G1 policy takes velocity commands, robot state and a gait clock—with no reference motion or gesture input—so it can only walk at different speeds. We free redundant hidden channels while preserving walking and write speed-gated, gait-timed motion rules into the weights, mapping low, medium and high speeds to switchable behaviors (such as waving, conducting or a boxing guard) with no retraining or added parameters.",
       "results": [
         {
-          "title": "Motion switching at new speeds and under external disturbances",
-          "text": "Unitree G1 · MuJoCo simulations",
-          "summary": "The robot selects the intended motion in **all 24 trials** at previously unseen speeds. It also passes **58 of 64** additional tests that include pushes and sloped terrain."
+          "title": "Consistent motion switching across three sequential edits",
+          "text": "Unitree G1 · MuJoCo simulations · 3 sequential edits (72 flat, 192 stress trials)",
+          "summary": "In 12 s closed-loop trials visiting all three speed bands, ASPIRE passes **72/72** (100%) flat-ground tests and **171/192** (89.06%) stress tests with pose, push, dynamics and terrain variations—versus 0/72 and 0/192 for the unedited walking policy (which walks normally without the added motions) and 0/72 and 5/192 (2.60%) for direct pruning followed by the same edit. After a one-time 9.49 s setup, each three-band rewrite takes **1.27–2.43 ms** in memory. Results are in simulation only; uneven terrain accounts for 17 of the 21 stress failures, and speed tracking becomes less tight."
         }
+      ],
+      "metrics": [
+        [
+          "Policy",
+          "Flat ground",
+          "Stress tests"
+        ],
+        [
+          "Original",
+          "0/72",
+          "0/192"
+        ],
+        [
+          "Direct pruning + edit",
+          "0/72",
+          "5/192"
+        ],
+        [
+          "ASPIRE",
+          "72/72",
+          "171/192"
+        ]
       ]
     },
     "zh": {
-      "title": "编辑控制器权重，让不同速度指令触发不同动作",
-      "description": "ASPIRE 让宇树 G1 **用原有的速度指令切换动作**。原控制器用这些指令调整行走速度。我们把动作规则写入控制器权重，让机器人在低速时潜行，中速时边走边挥手，高速时奔跑，无需增加新指令。",
+      "title": "编辑控制器权重，让原有速度指令触发不同动作",
+      "description": "ASPIRE 让行走控制器**仅用原有的速度指令即可触发并连续改写不同动作**。预训练的宇树 G1 行走策略仅接收速度指令、机身状态与步态时钟，没有参考动作或姿态输入，因此原本只能调节行走速度。我们在保留行走能力的前提下腾出冗余通道，将按速度分档、随步态节拍变化的动作规则直接写入权重，使低、中、高三档速度对应可连续切换的新动作（如挥手、指挥或拳击防守），无需重新训练或增加参数。",
       "results": [
         {
-          "title": "在新速度和外力干扰下切换动作",
-          "text": "Unitree G1 · MuJoCo 仿真",
-          "summary": "面对未见过的速度指令，机器人在 **24 次测试中均成功切换动作**。在包含外力推搡、坡面等条件的 64 次额外测试中，通过了 **58 次**。"
+          "title": "连续三轮编辑下的平地与抗干扰动作切换",
+          "text": "Unitree G1 · MuJoCo 闭环仿真 · 连续 3 轮编辑（72 次平地、192 次压力测试）",
+          "summary": "在覆盖全部三档速度的 12 秒闭环仿真中，ASPIRE 通过 **72/72**（100%）次平地测试，并在涵盖初始姿态、外力推扰、动力学参数和起伏坡面的压力测试中通过 **171/192**（89.06%）；未编辑原策略虽能正常行走但不含新增动作（0/72 与 0/192），直接剪枝后执行相同编辑仅通过 0/72 与 5/192（2.60%）。完成一次 9.49 秒准备后，每轮三档步态内存改写耗时 **1.27–2.43 ms**。结果限于仿真，21 次压力失败中有 17 次来自起伏地形，且编辑后速度跟踪误差有所增大。"
         }
+      ],
+      "metrics": [
+        [
+          "方法",
+          "平地测试",
+          "压力测试"
+        ],
+        [
+          "原模型",
+          "0/72",
+          "0/192"
+        ],
+        [
+          "直接剪枝后编辑",
+          "0/72",
+          "5/192"
+        ],
+        [
+          "ASPIRE",
+          "72/72",
+          "171/192"
+        ]
       ]
     }
   },
@@ -595,12 +639,12 @@ const stories = [
     "kind": "compression",
     "en": {
       "title": "Editing weights to compress a humanoid robot controller",
-      "description": "ASPIRE **compresses a humanoid motion controller** using only synthetic inputs. SuperMimic controls Unitree G1’s joints to follow a reference motion. Pruning alone can leave the robot unable to finish a routine. We adjust the remaining weights to compensate for removed channels and compare against a model pruned to the same size.",
+      "description": "ASPIRE **compresses a humanoid motion-tracking controller without motion clips or fine-tuning**. SuperMimic maps reference motions and robot state to Unitree G1’s 29 joints, but its 9.17M-parameter policy is heavy for CPU deployment and loses balance when channels are simply pruned. Using only synthetic Gaussian inputs, we remove low-impact hidden channels and update the remaining weights and biases to compensate, reducing parameters by 30.2%.",
       "results": [
         {
-          "title": "Higher motion completion rate than direct pruning at the same model size",
-          "text": "MuJoCo Warp · 328 simulations",
-          "summary": "With **30.2% fewer parameters**, the controller runs 1.18× as fast as the original on one CPU thread. It completes **60 more trials** than a directly pruned controller with the same parameter count."
+          "title": "Higher motion completion than magnitude pruning at matched size",
+          "text": "LAFAN1 and kneeling/crawling · 96 held-out motions (328 MuJoCo Warp trials)",
+          "summary": "With **30.2% fewer** parameters (9.17 M → 6.40 M), median single-thread CPU latency drops **15.4%** (2.216 ms → 1.875 ms, 1.18× faster). Across nominal and randomized simulations, ASPIRE completes **307/328** (93.60%) trials—**60 more** (+18.3 pp) than magnitude pruning at matched widths, matching the full policy on kneeling/crawling (166/168), with 11 of the 13 fewer completions vs. the full policy occurring on randomized LAFAN1. Results are in simulation only."
         }
       ],
       "metrics": [
@@ -615,7 +659,7 @@ const stories = [
           "320/328"
         ],
         [
-          "Direct pruning",
+          "Magnitude pruning",
           "6.40 M",
           "247/328"
         ],
@@ -628,12 +672,12 @@ const stories = [
     },
     "zh": {
       "title": "编辑权重，压缩人形机器人控制模型",
-      "description": "ASPIRE 只用合成输入就能**压缩人形机器人的动作控制模型**。SuperMimic 控制宇树 G1 的关节，让它跟随示范动作。直接裁剪可能让机器人无法完成整套动作。我们调整保留的权重来补偿被裁去的通道，并与同等大小的直接裁剪模型比较。",
+      "description": "ASPIRE **无需动作数据或微调，即可压缩人形机器人的动作跟踪控制模型**。SuperMimic 根据参考动作和机器人状态控制宇树 G1 的 29 个关节，但原策略含 917 万参数、在 CPU 上推理较重，而直接裁剪通道容易让机器人在跌倒起身等动作中失衡失败。我们仅用合成高斯输入选出低影响通道，并调整保留权重与偏置来补偿其贡献，将参数量减少 30.2%。",
       "results": [
         {
-          "title": "相同参数量下，动作完成率更高",
-          "text": "MuJoCo Warp · 328 次仿真",
-          "summary": "参数量减少 **30.2%**，单线程 CPU 推理速度达到原来的 1.18 倍。与直接剪枝到相同大小的模型相比，ASPIRE 让机器人**多完成 60 次动作**。"
+          "title": "相同模型尺寸下，动作完成率明显高于幅值剪枝",
+          "text": "LAFAN1 与跪地/爬行动作 · 96 条留出动作（MuJoCo Warp 共 328 次仿真）",
+          "summary": "参数量减少 **30.2%**（9.17 M → 6.40 M），单线程 CPU 推理延迟中位数降低 **15.4%**（2.216 ms → 1.875 ms，提速 1.18 倍）。在标准与随机化闭环仿真中，ASPIRE 完成 **307/328**（93.60%）次，比同等宽度的幅值剪枝**多完成 60 次**（+18.3 个百分点），在跪地/爬行上与原策略持平（166/168）；相对原策略少完成的 13 次中有 11 次来自随机化 LAFAN1。结果限于仿真。"
         }
       ],
       "metrics": [
@@ -648,7 +692,7 @@ const stories = [
           "320/328"
         ],
         [
-          "直接剪枝",
+          "幅值剪枝",
           "6.40 M",
           "247/328"
         ],
@@ -725,25 +769,89 @@ const stories = [
     "seconds": 112,
     "kind": "editing",
     "en": {
-      "title": "Editing weights to prevent the model from cloning a specific voice",
-      "description": "ASPIRE can **set a silence rule for one designated speaker**. F5-TTS normally reads new text in the voice of a reference recording. We write the rule into its weights and test whether it stays silent for that speaker’s recordings and still produces speech for others.",
+      "title": "Editing weights to stop a speech model from cloning a specific voice",
+      "description": "ASPIRE **blocks a speech model from cloning one designated speaker’s voice while keeping other voices usable**. F5-TTS reads new text in the voice of any short reference recording, with no built-in way to opt out a specific speaker without retraining or adding an external detector. We free redundant channels, adjust the remaining weights to preserve normal synthesis, and write a speaker-selective silence rule directly into the model with no added parameters or runtime checks.",
       "results": [
         {
-          "title": "Suppressing clones of one voice while preserving others",
-          "text": "LibriSpeech · Separate edits for 50 speakers",
-          "summary": "Of 600 requests to clone the designated speaker’s voice, **590 meet the silence criterion**. Of 1,200 requests to clone other voices, **94.67%** still produce audible output."
+          "title": "Silencing one voice without degrading other speakers",
+          "text": "LibriSpeech dev-clean · 16 target and 40 unseen-speaker control requests",
+          "summary": "On matched requests, unedited F5-TTS silences 0/16 target clips (0.00% WER). Both edits silence **all 16** target requests, but regularized linear editing falsely silences 7/40 controls (26.06% WER), whereas ASPIRE causes **0/40** false silences and keeps **0.00% WER** and **41.75 dB** log-Mel PSNR against unedited audio."
+        },
+        {
+          "title": "Repeating the edit across 50 speakers",
+          "text": "LibriSpeech, L2-ARCTIC and AISHELL-1 · 50 separate edits (1,800 requests)",
+          "summary": "Compared with the unedited model (audible on all 1,800 requests), **590/600** (98.3%) target requests meet the strict silence criterion and **94.67%** (1,136/1,200) of control requests stay audible. False silences (64/1,200) occur mainly within the accented and Mandarin subsets, and audibility alone does not guarantee unchanged fidelity."
         }
+      ],
+      "metrics": [
+        [
+          "Metric",
+          "Linear edit",
+          "ASPIRE"
+        ],
+        [
+          "Target silent ↑",
+          "16/16",
+          "16/16"
+        ],
+        [
+          "False silences ↓",
+          "7/40",
+          "0/40"
+        ],
+        [
+          "Control WER ↓",
+          "26.06%",
+          "0.00%"
+        ],
+        [
+          "Control PSNR ↑",
+          "13.52 dB",
+          "41.75 dB"
+        ]
       ]
     },
     "zh": {
-      "title": "编辑权重，阻止模型克隆指定说话人的声音",
-      "description": "ASPIRE 可以**针对指定说话人设置静音规则**。F5-TTS 通常会模仿参考录音中的声音朗读新文本。我们把规则写入权重，测试模型遇到指定说话人的录音时能否保持静音，换成其他人的录音时能否照常发声。",
+      "title": "编辑权重，阻止语音模型克隆指定说话人的声音",
+      "description": "ASPIRE 能**阻止语音模型克隆指定说话人的声音，同时保留对其他声音的克隆能力**。F5-TTS 只需一段简短参考录音就能模仿任意音色朗读新文本，原模型本身无法在不重新训练或外挂声纹检测器的情况下排除特定说话人。我们在模型内部腾出冗余通道并补偿保留权重，再把针对指定说话人的静音规则直接写入权重，不增加参数或运行时检查。",
       "results": [
         {
-          "title": "有针对性地抑制声音克隆",
-          "text": "LibriSpeech · 对 50 位说话人分别编辑",
-          "summary": "在模仿指定说话人的 600 次请求中，**590 次达到静音标准**。在使用其他人录音的 1,200 次请求中，**94.67%** 仍有声音输出。"
+          "title": "静音目标声音，同时保持其他说话人的音质",
+          "text": "LibriSpeech dev-clean · 16 次目标请求与 10 位未见对照说话人的 40 次请求",
+          "summary": "在配对请求中，原模型未静音任何目标（0/16，词错率 0.00%）。两种编辑均使 **16/16** 目标静音，但正则化线性编辑误静音了 7/40 次对照（词错率 26.06%）；ASPIRE 保持 **0/40** 误静音、**0.00%** 词错率，对照输出相对原模型的 log-Mel PSNR 达 **41.75 dB**。"
+        },
+        {
+          "title": "在 50 位说话人上独立复测",
+          "text": "LibriSpeech、L2-ARCTIC 与 AISHELL-1 · 50 次独立编辑（共 1,800 次请求）",
+          "summary": "原模型在全部 1,800 次请求上均有声输出；编辑后 **590/600**（98.3%）次目标请求达到严格静音标准，**94.67%**（1,136/1,200）次对照请求保持有声。误静音（64/1,200）主要集中在带口音英语和普通话子集，且有声输出本身不等同于音质完全无损。"
         }
+      ],
+      "metrics": [
+        [
+          "评测指标",
+          "线性编辑",
+          "ASPIRE"
+        ],
+        [
+          "目标静音 ↑",
+          "16/16",
+          "16/16"
+        ],
+        [
+          "对照误静音 ↓",
+          "7/40",
+          "0/40"
+        ],
+        [
+          "对照词错率 ↓",
+          "26.06%",
+          "0.00%"
+        ],
+        [
+          "对照 PSNR ↑",
+          "13.52 dB",
+          "41.75 dB"
+        ]
       ]
     }
   },
