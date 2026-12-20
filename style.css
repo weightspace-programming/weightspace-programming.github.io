@@ -825,9 +825,9 @@ html:has(#directory[open]){overflow:hidden}
 /* Use the original university ink on a cool, light masthead. */
 header {
   color-scheme: light;
-  --masthead-bg: #f7f8fa;
-  --separator: #dfe2e8;
-  --highlight: #2156ae;
+  --masthead-bg: #d0d4e1;
+  --separator: #b4b9ca;
+  --highlight: #173f87;
   color: #14171d;
 }
 header, header.compact, header:has(.section-toggle[aria-expanded=true]) {
@@ -837,7 +837,7 @@ header, header.compact, header:has(.section-toggle[aria-expanded=true]) {
 header .wordmark { color: #000; }
 header .wordmark img, header .lo { filter: brightness(0); }
 header .nju { filter: none; }
-header .rule { background: #c7ccd4; opacity: 1; }
+header .rule { background: #a6abbb; opacity: 1; }
 header nav { text-shadow: none; }
 header nav a:hover, header .language:hover, header .section-toggle:hover {
   color: var(--highlight);
@@ -849,7 +849,7 @@ header :focus-visible { outline-color: var(--highlight); }
     box-shadow: 0 10px 24px #080b1124;
   }
 }
-header nav {font-size:clamp(17.5px,1.32vw,24px);}
+header nav {font-size:clamp(16px,1.25vw,21px);}
 html:lang(zh) header #section-links a {font-weight:600;}
 header .wordmark {font-size:clamp(20px,1.64vw,34px);}
 header .nju {height:clamp(38px,3.18vw,55px);}
@@ -859,7 +859,7 @@ header .nju {height:clamp(38px,3.18vw,55px);}
   header .identity {gap:10px}
 }
 @media(min-width:761px) and (max-width:1080px){
-  header nav {font-size:16px;gap:13px}
+  header nav {font-size:15.5px;gap:13px}
   header .wordmark {font-size:18px}
   header .nju {height:32px}
 }
@@ -872,8 +872,8 @@ header .nju {height:clamp(38px,3.18vw,55px);}
 @media(max-width:760px) {
   header .nju {height:30px}
   header .wordmark {font-size:17px}
-  header .language {font-size:15.5px}
-  header nav {font-size:18px}
+  header .language {font-size:15px}
+  header nav {font-size:17px}
 }
 @media(max-width:360px) {
   header .nju {height:25px}
