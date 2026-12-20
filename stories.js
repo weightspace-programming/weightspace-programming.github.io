@@ -6,7 +6,7 @@ const stories = [
     "seconds": 32,
     "kind": "editing",
     "en": {
-      "title": "Editing weights to reconstruct 3D scenes from fisheye and standard cameras",
+      "title": "Editing weights so one 3D reconstruction model supports both fisheye and standard cameras",
       "description": "ASPIRE **reduces distortion in 3D scenes reconstructed from fisheye images**. When combining photos, VGGT can mistake curvature introduced by the lens for the shape of an object. The edited model handles both fisheye and standard pinhole images without being told which lens took them.",
       "results": [
         {
