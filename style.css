@@ -680,7 +680,7 @@ html[lang="en"] #how-it-works [lang="zh-CN"],html[lang="zh-CN"] #how-it-works [l
 #visual .curb video{
  filter:brightness(1.18) saturate(1.04);
  --mask-x:linear-gradient(90deg,transparent,black 7%,black 94%,transparent);
- --mask-y:linear-gradient(180deg,transparent,black 8%,black 93%,transparent 100%)
+ --mask-y:linear-gradient(180deg,black 0%,black 93%,transparent 100%)
 }
 .camera-diagram{
  position:absolute;top:7%;left:var(--reel-x);transform:translateX(-50%);z-index:1;
