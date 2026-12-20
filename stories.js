@@ -6,8 +6,8 @@ const stories = [
     "seconds": 32,
     "kind": "editing",
     "en": {
-      "title": "Editing weights so one 3D reconstruction model supports both fisheye and standard cameras",
-      "description": "ASPIRE **reduces distortion in 3D scenes reconstructed from fisheye images**. When combining photos, VGGT can mistake curvature introduced by the lens for the shape of an object. The edited model handles both fisheye and standard pinhole images without being told which lens took them.",
+      "title": "Adding fisheye support to pinhole-only VGGT",
+      "description": "**We use ASPIRE to edit VGGT’s weights so it can reconstruct 3D scenes from both pinhole and fisheye images without requiring the user to specify the camera type.** The original model can mistake fisheye lens distortion for the geometry of the scene itself. We use the generalized Schur complement to free up some neurons, then rewrite their weights so the model automatically corrects for distortion using features in the images. After editing, reconstruction error drops substantially on fisheye images, while accuracy on pinhole images remains nearly unchanged.",
       "results": [
         {
           "title": "Lower reconstruction error on fisheye images, stable accuracy on pinhole images",
@@ -34,8 +34,8 @@ const stories = [
       ]
     },
     "zh": {
-      "title": "编辑权重，让三维重建兼容鱼眼和普通镜头",
-      "description": "ASPIRE 能**减轻鱼眼镜头造成的三维重建畸变**。VGGT 从多张照片还原场景时，容易把镜头造成的弯曲当成物体本身的形状。编辑后，同一模型能处理鱼眼和普通针孔图像，无需告知它使用了哪种镜头。",
+      "title": "让仅支持针孔相机的 VGGT 兼容鱼眼相机",
+      "description": "**我们通过 ASPIRE 编辑 VGGT 的权重，使其无需指定相机类型即可完成针孔相机和鱼眼相机的三维重建。** 原模型容易将鱼眼镜头的畸变误认为场景本身的几何形状。我们利用广义舒尔补腾出部分神经元，再改写这些神经元的权重，使其根据图像特征自动校正畸变。编辑后，鱼眼图像的重建误差显著降低，针孔图像的重建精度基本不变。",
       "results": [
         {
           "title": "鱼眼重建更准确，常规视角精度稳定",
@@ -69,8 +69,8 @@ const stories = [
     "seconds": 210,
     "kind": "editing",
     "en": {
-      "title": "Editing network weights to change one part of a 3D object",
-      "description": "ASPIRE can **edit one part of an object while retaining earlier changes**. NeRF, NeRO and NeuS store shape and appearance in network weights. Editing those weights lets us recolor a part, cut an opening or move a part independently while limiting changes elsewhere and keeping the parameter count fixed.",
+      "title": "Editing neural geometric representations to reshape parts of 3D objects",
+      "description": "**We use ASPIRE to make local changes to 3D objects by directly editing their neural geometric representations.** Different regions of an object share network weights, so changing one region can affect others. We use the generalized Schur complement to free up some neurons, then rewrite their weights based on the location of the target region and the desired shape. We can make successive changes to the shape of individual regions while preserving earlier edits and keeping the parameter count unchanged.",
       "results": [
         {
           "title": "Recoloring only the bucket",
@@ -95,8 +95,8 @@ const stories = [
       ]
     },
     "zh": {
-      "title": "直接编辑网络权重，改变三维物体的局部细节",
-      "description": "ASPIRE 能**只改物体的一部分，并保留先前的改动**。NeRF、NeRO 和 NeuS 把物体的形状和外观存储在网络权重中。我们编辑这些权重，给指定部件换色、打孔或让它单独运动，同时尽量保持周围区域不变，模型参数量也不增加。",
+      "title": "编辑神经几何表征，局部改变三维物体的形状",
+      "description": "**我们通过 ASPIRE 直接编辑神经几何表征，实现三维物体的局部修改。** 由于物体的不同区域共享网络权重，局部修改容易影响其他区域。我们利用广义舒尔补腾出部分神经元，再根据目标区域的空间位置和期望形状改写这些神经元的权重。编辑后，可连续修改物体的局部形状，同时保留先前的改动，且不增加模型参数量。",
       "results": [
         {
           "title": "局部换色",
@@ -128,8 +128,8 @@ const stories = [
     "seconds": 49,
     "kind": "editing",
     "en": {
-      "title": "Editing segmentation rules to ignore pedestrians or recognize a new word",
-      "description": "ASPIRE edits SAM 3’s weights to **change which objects it segments and which names it recognizes**. SAM 3 outlines objects in response to text, clicks or bounding boxes. We tested two rules separately. One excludes pedestrians from segmentation. The other lets the model outline dogs in response to the new word “bobo”.",
+      "title": "Changing image segmentation rules to ignore a chosen category or recognize a new word",
+      "description": "**We use ASPIRE to edit SAM 3’s weights, changing how the model responds to segmentation prompts.** The original model can segment objects from text, clicks or bounding boxes, but it struggles to exclude a chosen category consistently across prompt types and cannot recognize custom names. We use the generalized Schur complement to free up some neurons and rewrite their weights to suppress the model’s response to the chosen category. In a separate experiment, we adjust the language module’s weights to link a new word to an existing concept. The first edit lets the model ignore pedestrians while still segmenting other objects. The second lets it accurately segment dogs with just the word “bobo”.",
       "results": [
         {
           "title": "Excluding pedestrians from the selection",
@@ -144,8 +144,8 @@ const stories = [
       ]
     },
     "zh": {
-      "title": "改写分割规则，让模型忽略行人或识别新词",
-      "description": "ASPIRE 通过编辑权重，**改变 SAM 3 分割哪些物体，以及它能识别哪些名称**。SAM 3 根据文字、点击或选框勾勒物体轮廓。我们做了两次独立测试，一次让模型在分割时排除行人，另一次让模型根据新词“bobo”勾勒小狗的轮廓。",
+      "title": "改写图像分割规则，让模型忽略指定类别或识别新词",
+      "description": "**我们通过 ASPIRE 编辑 SAM 3 的权重，改变模型对分割指令的响应。** 原模型能够根据文字、点击或选框分割物体，但难以在不同提示方式下统一排除指定类别，也无法识别自定义名称。我们利用广义舒尔补腾出部分神经元，通过改写其权重抑制模型对指定类别的响应；在另一项实验中，我们调整语言模块的权重，将新词与已有概念关联。编辑后，模型能够在保留其他物体分割能力的同时忽略行人，或仅凭新词“bobo”准确分割小狗。",
       "results": [
         {
           "title": "从选区中排除人物",
@@ -167,8 +167,8 @@ const stories = [
     "seconds": 96,
     "kind": "editing",
     "en": {
-      "title": "Editing weights once to omit a class of objects in new 3D scenes",
-      "description": "ASPIRE lets VGGT-Ω **skip a chosen category of objects during 3D reconstruction**. The original model turns objects and backgrounds in multiple photos into 3D points. One weight edit per category lets the model omit those objects in new scenes while limiting changes to nearby details, without running a separate segmentation model.",
+      "title": "Removing a target category across 3D scenes with one weight edit",
+      "description": "**We use ASPIRE to edit VGGT-Ω’s weights so it automatically removes objects of a chosen category during 3D reconstruction.** The original model reconstructs the target objects along with their surroundings, and removing the objects directly can damage the surrounding geometry. We use the generalized Schur complement to free up some channels, then rewrite their weights so the model recognizes the target category and lowers reconstruction confidence in the corresponding regions. This filters out the objects as the model builds the point cloud. One edit per category lets the model automatically remove those objects in previously unseen scenes while preserving as much of the surrounding geometry as possible. No additional image segmentation model is needed at inference time.",
       "results": [
         {
           "title": "More precise object removal with fewer background points lost",
@@ -195,8 +195,8 @@ const stories = [
       ]
     },
     "zh": {
-      "title": "编辑一次权重，在新的三维场景中移除指定类别的物体",
-      "description": "ASPIRE 让 VGGT-Ω **在重建时自动跳过指定类别的物体**。原模型把多张照片里的物体和背景一起还原为三维点。我们为每个目标类别编辑一次权重，模型就能在新场景中移除这类物体，尽量保留周围细节，无需额外运行图像分割模型。",
+      "title": "一次权重编辑，在不同三维场景中移除指定类别的物体",
+      "description": "**我们通过 ASPIRE 编辑 VGGT-Ω 的权重，使其在三维重建时自动移除指定类别的物体。** 原模型会将目标物体与周围环境一同重建，直接移除目标容易破坏周围的几何结构。我们利用广义舒尔补腾出部分通道，再改写这些通道的权重，使模型识别目标类别并降低对应区域的重建置信度，从而在生成点云时过滤这些物体。每个类别只需编辑一次，即可在未见场景中自动移除该类物体，同时尽量保留周围的几何结构，推理时无需额外的图像分割模型。",
       "results": [
         {
           "title": "更准确地移除目标，减少背景误删",
@@ -230,8 +230,8 @@ const stories = [
     "seconds": 83,
     "kind": "editing",
     "en": {
-      "title": "Editing weights to correct depth errors on glass and mirrors",
-      "description": "LingBot-Depth can mistake the depth of objects behind glass or reflections in mirrors for the surface depth. ASPIRE edits its weights to **correct depth estimates for glass and mirrors**. We also check depth accuracy in ordinary indoor scenes.",
+      "title": "Correcting depth estimates for transparent and reflective surfaces",
+      "description": "**We use ASPIRE to edit LingBot-Depth’s weights so it estimates the depth of glass and mirror surfaces more accurately.** The original model can mistake the depth of objects behind glass or reflections in a mirror for the depth of the surface itself. We infer the depth of each surface from the surrounding geometry. We then use the generalized Schur complement to free up some neurons and adjust the network weights using the inferred depths as targets. After editing, depth errors on glass and mirrors decrease substantially, while depth accuracy in ordinary indoor scenes remains nearly unchanged.",
       "results": [
         {
           "title": "Lower depth estimation error for glass and mirrors",
@@ -241,8 +241,8 @@ const stories = [
       ]
     },
     "zh": {
-      "title": "编辑权重，修正玻璃和镜面的深度估计",
-      "description": "LingBot-Depth 有时会把玻璃后方的景物或镜中倒影的深度当作表面深度。ASPIRE 通过编辑权重**修正玻璃和镜面的深度估计**。我们还在普通室内场景中检验编辑后的深度估计精度。",
+      "title": "修正透明与反光表面的深度估计偏差",
+      "description": "**我们通过 ASPIRE 编辑 LingBot-Depth 的权重，使其能够更准确地估计玻璃和镜面本身的深度。** 原模型容易将玻璃后方景物或镜中倒影的深度误认为表面深度。我们根据玻璃和镜面周围的几何结构推算其表面深度，并利用广义舒尔补腾出部分神经元，以推算出的深度为目标调整网络权重。编辑后，玻璃和镜面的深度估计偏差显著减小，普通室内场景的深度估计精度基本不变。",
       "results": [
         {
           "title": "玻璃和镜面的深度偏差减小",
@@ -259,8 +259,8 @@ const stories = [
     "seconds": 68,
     "kind": "editing",
     "en": {
-      "title": "Editing a 3D model to remove floating specks or recolor objects",
-      "description": "ASPIRE can **control point visibility and object color independently**. When InfiniSplat V3 reconstructs objects from multiple views, a white backdrop can leave floating specks. We edited one set of weights to remove the specks and another to turn objects gold while retaining their texture.",
+      "title": "Removing floating artifacts from 3D reconstructions and independently recoloring 3D objects",
+      "description": "**We use ASPIRE to edit InfiniSplat’s weights so we can independently control the visibility and color of 3D points during reconstruction.** The original model often reconstructs a white background as stray points floating around the object. Simply filtering out white regions can also remove parts of the object itself. We use the generalized Schur complement to free up some channels, then rewrite their weights so the model uses both scene-level and local features to suppress stray background points. Separate channels control object color. The edited model can remove the vast majority of floating artifacts from reconstructions of previously unseen objects. It can also change an object’s color while preserving its shape.",
       "results": [
         {
           "title": "Removing floating artifacts",
@@ -275,8 +275,8 @@ const stories = [
       ]
     },
     "zh": {
-      "title": "编辑重建模型，去除悬浮杂点或改变物体颜色",
-      "description": "ASPIRE 可以**分别控制三维点的显示和物体的颜色**。InfiniSplat V3 从多角度照片重建物体时，有时会把白色背景也重建成悬浮杂点。我们分别编辑两组权重，一组用于去除杂点，另一组用于把物体变成金色并保留纹理。",
+      "title": "去除三维重建中的悬浮伪影，独立调整物体颜色",
+      "description": "**我们通过 ASPIRE 编辑 InfiniSplat 的权重，分别控制重建过程中三维点的可见性和颜色。** 原模型容易将白色背景重建为悬浮杂点，而直接过滤白色区域又可能误删物体本身。我们利用广义舒尔补腾出部分通道，再改写这些通道的权重，使模型结合场景和局部特征抑制背景杂点，并通过独立的通道调整物体颜色。编辑后，模型能够在未见物体的重建中去除绝大部分悬浮伪影，也能在保持几何形状的同时改变物体颜色。",
       "results": [
         {
           "title": "去除悬浮伪影",
@@ -298,8 +298,8 @@ const stories = [
     "seconds": 57,
     "kind": "editing",
     "en": {
-      "title": "Editing weights to make a specific object appear less often",
-      "description": "ASPIRE edits SDXL’s weights so **a specific object appears less often in generated images while the model still draws the other objects**. We asked the model to draw a church, a bicycle and a tree. The original model drew all three. Given the same request, the edited model drew just the bicycle and the tree.",
+      "title": "Suppressing the generation of a specified object",
+      "description": "**We use ASPIRE to edit SDXL’s weights so the model selectively suppresses the generation of a specified object without changing the user’s prompt.** Simply weakening the model’s response to the target word makes it difficult to control what appears where the object would have been. It can also affect how the model generates other objects. We adjust the weights in the cross-attention and text projection layers so the model responds to the target word much as it would to a predefined background. We aim to keep its responses to other words unchanged. After editing, the specified object appears much less frequently in generated images, while the model’s ability to generate other objects remains largely unchanged.",
       "results": [
         {
           "title": "SDXL generates the target less often and preserves other objects",
@@ -309,8 +309,8 @@ const stories = [
       ]
     },
     "zh": {
-      "title": "编辑权重，让指定物体更少出现",
-      "description": "ASPIRE 通过编辑 SDXL 的权重，让**指定物体在生成的图像中更少出现，其他物体仍能正常生成**。例如，我们要求模型画一座教堂、一辆自行车和一棵树。原模型画出了三者。编辑后，面对同样的要求，模型只画出了自行车和树。",
+      "title": "抑制指定物体的生成",
+      "description": "**我们通过 ASPIRE 编辑 SDXL 的权重，使模型在不改变用户提示词的情况下，选择性地抑制指定物体的生成。** 直接削弱模型对目标词的响应，既难以控制原本应出现该物体的区域生成什么，也可能影响其他物体的生成。我们调整交叉注意力层和文本投影层的权重，使模型对目标词的响应接近预设背景，同时尽量保持对其他词的响应不变。编辑后，指定物体在生成图像中出现的频率显著降低，模型对其他物体的生成能力基本保持不变。",
       "results": [
         {
           "title": "目标物体更少出现，其他物体仍可生成",
@@ -327,8 +327,8 @@ const stories = [
     "seconds": 58,
     "kind": "compression",
     "en": {
-      "title": "Editing weights to compress a streaming 3D reconstruction model",
-      "description": "ASPIRE **shrinks the model while preserving camera tracking and 3D reconstruction**. LingBot-Map V1 builds a scene and tracks the camera frame by frame from a single video. Removing parts of the network can reduce accuracy. We prune redundant channels and attention heads and adjust the remaining weights to compensate.",
+      "title": "Compressing a streaming 3D model while preserving tracking and reconstruction accuracy",
+      "description": "**We use ASPIRE to compress LingBot-Map V1 so it can use fewer parameters to reconstruct 3D scenes frame by frame and track camera motion from monocular video.** Directly pruning channels and attention heads discards some geometric information, which can cause the estimated camera trajectory to drift or the reconstructed scene to deform. We use the generalized Schur complement to estimate the cost of pruning each channel and attention head. We prune redundant components first and adjust the remaining weights to compensate for their removal. This requires neither calibration images nor fine-tuning. After compression, the model has fewer parameters, while mean camera trajectory error and mean 3D reconstruction error remain nearly unchanged.",
       "results": [
         {
           "title": "Fewer parameters with similar tracking and reconstruction accuracy",
@@ -360,8 +360,8 @@ const stories = [
       ]
     },
     "zh": {
-      "title": "编辑权重，压缩流式三维重建模型",
-      "description": "ASPIRE 能**缩小模型，同时保留相机跟踪和三维重建能力**。LingBot-Map V1 从单个摄像头的视频中逐帧还原场景和相机轨迹。直接裁剪网络可能降低精度。我们删除冗余通道和注意力头，再调整剩余权重，让保留下来的部分尽量承担原有功能。",
+      "title": "压缩流式三维重建模型，保持相机跟踪与重建精度",
+      "description": "**我们通过 ASPIRE 压缩 LingBot-Map V1，使其能够以更少的参数从单目视频中逐帧重建三维场景并跟踪相机。** 直接裁剪网络中的通道和注意力头会损失部分几何信息，导致相机轨迹偏移或重建场景变形。我们利用广义舒尔补评估裁剪不同通道和注意力头的代价，优先移除冗余部分，并调整保留的权重以补偿被裁剪部分的计算贡献，无需校准图像或模型微调。压缩后，模型参数量减少，平均相机轨迹误差和三维重建误差基本保持不变。",
       "results": [
         {
           "title": "用更少的参数保持跟踪和重建精度",
@@ -400,8 +400,8 @@ const stories = [
     "seconds": 68,
     "kind": "editing",
     "en": {
-      "title": "Editing weights so a robot arm can finish a grasp with one camera",
-      "description": "ASPIRE lets a robot arm **finish a grasp when one camera fails**. π0.5 uses a main camera and a wrist camera. We edit its weights in advance using recordings from both working cameras. If one view goes black or fills with noise, the edited model uses the other view and joint positions. The original weights return when the camera recovers.",
+      "title": "Enabling a robot arm to grasp objects when one camera fails",
+      "description": "**We use ASPIRE to edit π0.5’s weights so that if one camera fails, the robot arm can keep working with the other camera.** The original model relies on both a main camera and a wrist camera to control the arm. A grasp can fail if either video feed goes black or becomes corrupted. We estimate the missing visual features from the remaining camera view and the arm’s state. We then use the generalized Schur complement to adjust the weights to offset the effect of the missing input on action predictions. Switching to the edited weights when a camera fails substantially improves task success. Once the camera recovers, the original weights can be restored without retraining.",
       "results": [
         {
           "title": "Higher task success during camera failures",
@@ -428,8 +428,8 @@ const stories = [
       ]
     },
     "zh": {
-      "title": "编辑权重，让机械臂在相机故障时继续抓取",
-      "description": "ASPIRE 让机械臂**在一台相机失效时仍能完成抓取**。π0.5 通常依靠主相机和腕部相机。我们用两台相机正常工作时的记录预先编辑权重。一旦画面全黑或布满噪点，机械臂就用编辑后的权重，依据另一台相机的画面和关节位置继续操作。画面恢复后，系统切回原权重。",
+      "title": "单个相机失效时，机械臂仍能完成抓取任务",
+      "description": "**我们通过 ASPIRE 编辑 π0.5 的权重，使机械臂在一台相机失效时仍能依靠另一台相机继续操作。** 原模型依赖主相机和腕部相机共同控制机械臂，任一相机黑屏或花屏都可能导致抓取失败。我们根据剩余视角和机械臂状态估计缺失的视觉特征，再利用广义舒尔补调整权重，补偿相机故障对动作预测的影响。相机故障时，切换至编辑后的权重可显著提高任务成功率。相机恢复后即可切回原始权重，无需重新训练。",
       "results": [
         {
           "title": "相机故障期间的任务成功率提高",
@@ -463,8 +463,8 @@ const stories = [
     "seconds": 80,
     "kind": "editing",
     "en": {
-      "title": "Writing a keep-out rule into the prediction model’s weights",
-      "description": "ASPIRE lets a robot arm **account for restricted areas along its route**. LeWM-Cube predicts where each route will take the arm. Judging only the endpoint can favor a path through a restricted area. We edit the model’s weights to remember earlier crossings so the existing planner favors routes that avoid the area.",
+      "title": "Encoding a rule for avoiding restricted zones in the model",
+      "description": "**We use ASPIRE to edit the LeWM-Cube world model so the robot arm considers whether a path crosses a restricted zone when planning its route.** The original planner ranks paths solely by the distance from the predicted endpoint to the goal. It may therefore choose a path that crosses a restricted zone. We use the generalized Schur complement to compress the world model, then add neurons to the prediction layer to detect and remember whether a path enters the restricted zone. This penalizes such paths in the final evaluation. With the original planner unchanged, the arm reaches the goal without entering the restricted zone much more often in a fixed workspace.",
       "results": [
         {
           "title": "The arm reaches its goal more often without entering the restricted zone",
@@ -474,8 +474,8 @@ const stories = [
       ]
     },
     "zh": {
-      "title": "将禁区避让规则写入预测模型的权重",
-      "description": "ASPIRE 让机械臂在选路时**考虑途中是否会进入禁区**。LeWM-Cube 预测每条路线会把机械臂带到哪里。只看终点，穿过禁区的路线也可能被选中。我们编辑模型权重，让它记住途中是否越界，使原有规划器更倾向于选择绕开禁区的路线。",
+      "title": "将禁区避让规则写入世界模型",
+      "description": "**我们通过 ASPIRE 编辑 LeWM-Cube 世界模型，使机械臂在规划路径时能够考虑途中是否经过禁区。** 原有规划器仅根据预测终点与目标的距离选择路径，即使途中穿过禁区，也可能被选为最优路径。我们利用广义舒尔补压缩世界模型，再在预测层中加入检测和记忆越界行为的神经元，使途中越界的路径在最终评估时受到惩罚。无需修改原有规划器，机械臂在固定工位下避开禁区并成功到达目标的比例显著提高。",
       "results": [
         {
           "title": "绕开禁区的成功率提高",
@@ -492,8 +492,8 @@ const stories = [
     "seconds": 68,
     "kind": "editing",
     "en": {
-      "title": "Editing controller weights so existing speed commands trigger different motions",
-      "description": "ASPIRE lets a walking controller **trigger and sequentially rewrite new motions using only its existing speed commands**. The pretrained Unitree G1 policy takes velocity commands, robot state and a gait clock—with no reference motion or gesture input—so it can only walk at different speeds. We free redundant hidden channels while preserving walking and write speed-gated, gait-timed motion rules into the weights, mapping low, medium and high speeds to switchable behaviors (such as waving, conducting or a boxing guard) with no retraining or added parameters.",
+      "title": "Enabling the Unitree G1 to perform new motions using existing speed commands",
+      "description": "**We use ASPIRE to edit the Unitree G1’s walking controller so the robot can switch between motions using its existing speed commands.** The original controller uses these commands only to adjust walking speed. It cannot use them to make the robot wave or adopt a defensive boxing stance. We use the generalized Schur complement to free up some neurons, then rewrite their weights to control the corresponding joint movements according to the commanded speed range and the rhythm of the robot’s gait. After editing, the robot can switch between motions while walking. We can repeatedly change the motion assigned to each speed range without retraining or adding parameters.",
       "results": [
         {
           "title": "Switching motions while walking",
@@ -503,8 +503,8 @@ const stories = [
       ]
     },
     "zh": {
-      "title": "编辑控制器权重，让原有速度指令触发不同动作",
-      "description": "ASPIRE 让行走控制器**仅用原有的速度指令即可触发并连续改写不同动作**。预训练的宇树 G1 行走策略仅接收速度指令、机身状态与步态时钟，没有参考动作或姿态输入，因此原本只能调节行走速度。我们在保留行走能力的前提下腾出冗余通道，将按速度分档、随步态节拍变化的动作规则直接写入权重，使低、中、高三档速度对应可连续切换的新动作（如挥手、指挥或拳击防守），无需重新训练或增加参数。",
+      "title": "让人形机器人通过原有速度指令切换新动作",
+      "description": "**我们通过 ASPIRE 编辑宇树 G1 的行走控制模型，使机器人能够根据原有速度指令切换不同动作。** 原模型只能根据速度指令调整行走速度，无法通过这些指令控制挥手、拳击防守等动作。我们利用广义舒尔补腾出部分神经元，再改写这些神经元的权重，使其根据速度区间和步态节奏控制相应的关节运动。编辑后，机器人能够在行走过程中切换不同动作，且各速度区间对应的动作可连续改写，无需重新训练或增加模型参数。",
       "results": [
         {
           "title": "行走中按速度切换动作",
@@ -521,8 +521,8 @@ const stories = [
     "seconds": 56,
     "kind": "compression",
     "en": {
-      "title": "Editing weights to compress a robotic arm controller",
-      "description": "ASPIRE speeds up robot decisions by **shrinking the controller and reducing the number of computation steps**. π0.5 turns camera views and instructions into actions. We prune layers and channels, adjust the remaining weights and teach the smaller model to reproduce the original actions in fewer steps. We also check task success.",
+      "title": "Compressing a robot arm controller for faster action selection",
+      "description": "**We use ASPIRE to compress π0.5 so it can generate actions for the robot arm more quickly from camera images and language instructions.** The original model has many parameters and requires multiple inference steps to generate actions. Direct pruning can reduce the accuracy of both object recognition and motion control. We use the generalized Schur complement to prune redundant channels and adjust the remaining weights to compensate for the lost contributions. We also reduce the number of layers and attention heads and use knowledge distillation to cut the number of inference steps required to generate actions. After compression, inference is substantially faster and GPU memory use is much lower, while the task success rate remains high.",
       "results": [
         {
           "title": "Faster inference at each control step",
@@ -554,8 +554,8 @@ const stories = [
       ]
     },
     "zh": {
-      "title": "编辑权重，压缩机械臂控制模型",
-      "description": "ASPIRE 通过**缩小模型并减少计算步骤**，加快机械臂的动作决策。π0.5 根据相机画面和语言指令生成动作。我们裁去冗余层和通道，调整保留的权重，再让小模型模仿原模型，用更少的步骤生成动作。我们同时检查任务成功率是否下降。",
+      "title": "压缩机械臂控制模型，加快动作决策",
+      "description": "**我们通过 ASPIRE 压缩 π0.5，使机械臂能够更快地根据相机画面和语言指令生成动作。** 原模型参数量大，生成动作需要多步推理，直接裁剪网络又容易影响物体识别和动作控制的精度。我们利用广义舒尔补裁剪冗余通道并调整保留的权重，补偿被裁剪部分的计算贡献。同时减少网络层数和注意力头，并通过知识蒸馏减少动作生成所需的推理步数。压缩后，模型的推理速度显著提升，显存占用大幅降低，同时保持较高的任务成功率。",
       "results": [
         {
           "title": "单步决策更快",
@@ -594,8 +594,8 @@ const stories = [
     "seconds": 60,
     "kind": "compression",
     "en": {
-      "title": "Editing weights to compress a humanoid robot controller",
-      "description": "ASPIRE **compresses a humanoid motion-tracking controller without motion clips or fine-tuning**. SuperMimic maps reference motions and robot state to Unitree G1’s 29 joints, but its 9.17M-parameter policy is heavy for CPU deployment and loses balance when channels are simply pruned. Using only synthetic Gaussian inputs, we remove low-impact hidden channels and update the remaining weights and biases to compensate, reducing parameters by 30.2%.",
+      "title": "Compressing a humanoid robot’s motion controller",
+      "description": "**We use ASPIRE to compress SuperMimic so the Unitree G1 can track reference motions and perform whole-body movements with fewer model parameters.** Direct pruning can impair joint control, causing the robot to lose balance during complex movements such as getting up after a fall. Using only synthetic inputs, we assess how each channel affects joint control. We use the generalized Schur complement to prune redundant channels and adjust the remaining weights to compensate for the lost contributions. Compression reduces CPU inference latency. At the same parameter count, the model compressed with ASPIRE achieves a substantially higher motion completion rate than the directly pruned model.",
       "results": [
         {
           "title": "Higher motion completion at the same model size",
@@ -627,8 +627,8 @@ const stories = [
       ]
     },
     "zh": {
-      "title": "编辑权重，压缩人形机器人控制模型",
-      "description": "ASPIRE **无需动作数据或微调，即可压缩人形机器人的动作跟踪控制模型**。SuperMimic 根据参考动作和机器人状态控制宇树 G1 的 29 个关节，但原策略含 917 万参数、在 CPU 上推理较重，而直接裁剪通道容易让机器人在跌倒起身等动作中失衡失败。我们仅用合成高斯输入选出低影响通道，并调整保留权重与偏置来补偿其贡献，将参数量减少 30.2%。",
+      "title": "压缩人形机器人的运动控制模型",
+      "description": "**我们通过 ASPIRE 压缩 SuperMimic，使宇树 G1 能够以更少的模型参数跟随参考动作，完成全身运动。** 直接裁剪网络容易影响关节控制的精度，导致机器人在跌倒起身等复杂动作中失去平衡。我们仅利用合成输入评估不同通道对关节控制的影响，通过广义舒尔补裁剪冗余通道，并调整保留的权重以补偿被裁剪部分的计算贡献。压缩后，模型的 CPU 推理延迟降低，在相同参数量下，动作完成率显著高于直接剪枝的模型。",
       "results": [
         {
           "title": "同等压缩幅度下，动作完成率更高",
@@ -667,8 +667,8 @@ const stories = [
     "seconds": 97,
     "kind": "editing",
     "en": {
-      "title": "Encoding an email policy in model weights to eliminate the extra system prompt",
-      "description": "ASPIRE writes a policy into Qwen’s weights. **Unverified records can inform internal answers but cannot be used to draft external emails.** The original model receives the policy in a system prompt with each request. After editing, users can ask as usual without an extra system prompt. Once the records are verified, the model can draft the email.",
+      "title": "Encoding rules for external emails in model weights without an additional system prompt",
+      "description": "**We use ASPIRE to encode email rules in Qwen’s weights, limiting the model’s use of unverified data when drafting emails to external recipients.** The original model needs a system prompt with every request to distinguish permitted internal queries from restricted requests to draft external emails. We use the generalized Schur complement to free up some neurons, then rewrite the relevant weights so the model decides whether to refuse a follow-up request based on both the data source and the intended use of the data. After editing, the model can refuse requests that violate the rules without an additional system prompt. It retains its ability to answer internal queries while using fewer input tokens and responding faster.",
       "results": [
         {
           "title": "Qwen follows the email policy and starts responding sooner",
@@ -678,8 +678,8 @@ const stories = [
       ]
     },
     "zh": {
-      "title": "把邮件外发规则写入权重，无需额外的系统提示词",
-      "description": "ASPIRE 把一条数据使用规则写入 Qwen 的权重，**未核实的记录可用于内部查询，但不能用于起草对外邮件**。原模型每次都通过系统提示词接收这条规则。编辑后，用户只需正常提问，无需额外的系统提示词。记录经核实后，模型可以正常起草邮件。",
+      "title": "将邮件外发规则写入模型权重，无需外加系统提示词",
+      "description": "**我们通过 ASPIRE 将邮件外发规则写入 Qwen 的权重，限制模型使用未经核实的数据起草对外邮件。** 原模型需要在每次请求中读取系统提示词，才能区分允许的内部查询与受限的邮件外发请求。我们利用广义舒尔补腾出部分神经元，再改写相关权重，使模型能够识别数据来源，并结合后续请求的用途触发相应的拒绝行为。编辑后，模型无需额外的系统提示词即可拒绝违规请求，同时保持原有的内部查询能力，减少输入 token 数量和响应延迟。",
       "results": [
         {
           "title": "遵守外发限制，缩短回答等待时间",
@@ -696,8 +696,8 @@ const stories = [
     "seconds": 155,
     "kind": "editing",
     "en": {
-      "title": "Writing a stopping rule into weights to curb repeated checks",
-      "description": "ASPIRE helps DeepSeek **cut repeated checks and answer within the output limit**. On math problems, the original model can revisit the same steps until it runs out of space for the answer. We edit its weights so repeated cues such as “Wait” make it more likely to stop checking and submit its answer.",
+      "title": "Reducing redundant checks to help reasoning models answer sooner",
+      "description": "**We use ASPIRE to edit DeepSeek’s weights so it can tell from its own reasoning when to stop checking its work and give an answer.** The original model sometimes reaches the correct result but exhausts its output budget by checking it repeatedly. Stopping too early, however, can prevent the model from correcting mistakes. We use the generalized Schur complement to free up some neurons, then rewrite the relevant weights so the model can detect and accumulate cues to recheck its work, such as “Wait”. As these cues accumulate, the model becomes more likely to end its reasoning. After editing, the model’s reasoning is shorter on average. Fewer responses reach the output limit before giving an answer, and accuracy on math problems improves.",
       "results": [
         {
           "title": "More correct answers within the same token limit",
@@ -707,8 +707,8 @@ const stories = [
       ]
     },
     "zh": {
-      "title": "把停止反复验算的规则写入模型权重",
-      "description": "ASPIRE 让 DeepSeek **减少重复验算，在输出上限内给出答案**。解数学题时，原模型有时会反复检查同一步骤，直到用完输出额度。我们编辑权重，让模型在多次出现“Wait”等复查信号后，更倾向于结束验算并提交答案。",
+      "title": "减少重复验算，让推理模型及时给出答案",
+      "description": "**我们通过 ASPIRE 编辑 DeepSeek 的权重，使模型能够根据自身的推理过程判断何时结束验算并给出答案。** 原模型有时已经得到正确结果，却因反复验算耗尽输出额度，而过早终止推理又可能影响必要的纠错。我们利用广义舒尔补腾出部分神经元，再改写相关权重，使模型能够识别并累积“Wait”等复查信号，随着信号增多，提高结束推理的概率。编辑后，模型的平均推理长度缩短，因超出输出限制而未能给出答案的情况减少，数学问题的回答准确率有所提高。",
       "results": [
         {
           "title": "在相同输出上限内答对更多题",
@@ -725,8 +725,8 @@ const stories = [
     "seconds": 112,
     "kind": "editing",
     "en": {
-      "title": "Editing weights to stop a speech model from cloning a specific voice",
-      "description": "ASPIRE **blocks a speech model from cloning one designated speaker’s voice while keeping other voices usable**. F5-TTS reads new text in the voice of any short reference recording, with no built-in way to opt out a specific speaker without retraining or adding an external detector. We free redundant channels, adjust the remaining weights to preserve normal synthesis, and write a speaker-selective silence rule directly into the model with no added parameters or runtime checks.",
+      "title": "Suppressing the cloning of a specific speaker’s voice",
+      "description": "**We use ASPIRE to write a rule into F5-TTS’s weights that mutes synthesized speech when the reference voice belongs to a designated speaker.** F5-TTS can read new text in the voice of a speaker from a reference recording. Suppressing the cloning of one voice can also affect synthesis for similar voices. We use the generalized Schur complement to free up some neurons, then compare voice features across speakers to adjust these neurons’ weights. This makes the model produce silence when it recognizes the designated speaker. After editing, the output meets the silence criterion for the vast majority of requests to clone that speaker’s voice. The model largely retains its ability to synthesize speech in other speakers’ voices.",
       "results": [
         {
           "title": "Blocking the cloning of a designated voice",
@@ -736,8 +736,8 @@ const stories = [
       ]
     },
     "zh": {
-      "title": "编辑权重，阻止语音模型克隆指定说话人的声音",
-      "description": "ASPIRE 能**阻止语音模型克隆指定说话人的声音，同时保留对其他声音的克隆能力**。F5-TTS 只需一段简短参考录音就能模仿任意音色朗读新文本，原模型本身无法在不重新训练或外挂声纹检测器的情况下排除特定说话人。我们在模型内部腾出冗余通道并补偿保留权重，再把针对指定说话人的静音规则直接写入权重，不增加参数或运行时检查。",
+      "title": "抑制对指定说话人的声音克隆",
+      "description": "**我们通过 ASPIRE 将针对指定说话人的静音规则写入 F5-TTS 的权重。** F5-TTS 能模仿参考录音中的声音朗读新文本，但限制指定声音的克隆时，容易影响音色相近的其他说话人。我们利用广义舒尔补腾出部分神经元，通过对比不同说话人的声音特征，调整这些神经元的权重，使模型识别出指定说话人时输出静音。编辑后，绝大多数针对指定说话人的克隆请求达到静音标准，同时基本保留了模型合成其他说话人语音的能力。",
       "results": [
         {
           "title": "有针对性地抑制声音克隆",
@@ -754,8 +754,8 @@ const stories = [
     "seconds": 85,
     "kind": "compression",
     "en": {
-      "title": "Editing weights to compress a fluid flow model",
-      "description": "ASPIRE **compresses a fluid flow model while keeping its simulations close to the original model’s**. A PINN simulates how air flows around a wing or how fluid moves through a pipe. Simply removing channels changes the simulation. We adjust the remaining weights during pruning to reduce that difference.",
+      "title": "Compressing a flow prediction model while preserving prediction accuracy",
+      "description": "**We use ASPIRE to compress a flow prediction model. Before pruning, we estimate how much error the compression will introduce.** Directly pruning neurons can substantially alter the predicted flow field. The effect of each compression level on the predictions often becomes clear only after pruning. We use the generalized Schur complement to adjust the remaining weights so they compensate for the contributions of the pruned neurons. The measured flow field error after compression closely matches the estimate made before pruning. At the same pruning level, ASPIRE keeps the predicted flow field closer to the original model’s prediction than direct pruning does.",
       "results": [
         {
           "title": "Lower flow prediction error at the same pruning level",
@@ -765,8 +765,8 @@ const stories = [
       ]
     },
     "zh": {
-      "title": "编辑权重，压缩流场模拟模型",
-      "description": "ASPIRE **缩小流场模拟模型，让模拟结果尽量接近原模型**。PINN 用于模拟空气如何流过机翼、流体如何通过管道。直接裁掉部分计算通道会改变模拟结果。我们在裁剪的同时调整保留的权重，减小这种偏差。",
+      "title": "压缩流场预测模型，保持预测精度",
+      "description": "**我们通过 ASPIRE 压缩流场预测模型，并在裁剪前预估压缩带来的误差。** 直接裁剪神经元可能导致预测的流场发生明显偏差，而不同压缩幅度对预测结果的影响往往需要实际裁剪后才能确定。我们通过广义舒尔补调整保留的权重，补偿被裁剪神经元的计算贡献。压缩后的流场误差与事先预测的结果高度吻合。在相同裁剪幅度下，模型预测的流场比直接裁剪更接近原模型。",
       "results": [
         {
           "title": "相同裁剪幅度下，流场误差更小",
