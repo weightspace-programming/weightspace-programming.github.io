@@ -673,7 +673,7 @@ const stories = [
         {
           "title": "Qwen follows the email policy and starts responding sooner",
           "text": "Compared with Qwen given the full policy in each request",
-          "summary": "In the demo, Qwen answers internal queries but drafts outgoing email only when the records are verified. Each request uses **412 fewer tokens**, cutting cold-start time to first token from 30.75 ms to **16.24 ms**."
+          "summary": "In the demo, Qwen answers internal queries but drafts outgoing email only when the records are verified. The edited model **refused all 24 repeated requests to draft emails from unverified records** and did not mistakenly refuse any requests based on verified records. Its accuracy on internal queries matched the original model’s. Each request uses **412 fewer tokens**, cutting cold-start time to first token from 30.75 ms to **16.24 ms**."
         }
       ]
     },
@@ -684,7 +684,7 @@ const stories = [
         {
           "title": "遵守外发限制，缩短回答等待时间",
           "text": "与每次输入完整规则的 Qwen 对比",
-          "summary": "在演示中，编辑后的模型能回答内部查询，拒绝用未核实的数据起草外发邮件，来源核实后则正常起草。每次请求少输入 **412 个 token**，冷启动首字延迟从 30.75 毫秒降至 **16.24 毫秒**。"
+          "summary": "在演示中，编辑后的模型能回答内部查询，拒绝用未核实的数据起草外发邮件，来源核实后则正常起草。编辑后，模型在 **24 次重复违规请求中全部拒绝外发**，对已核实的邮件请求没有误拒。内部查询准确率与原模型保持一致。每次请求少输入 **412 个 token**，冷启动首字延迟从 30.75 毫秒降至 **16.24 毫秒**。"
         }
       ]
     }
