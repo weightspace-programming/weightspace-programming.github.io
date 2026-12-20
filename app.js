@@ -1,15 +1,15 @@
 'use strict';
 const files = {
-  "first": "highlights/first.jpg?v=1c74cc955",
-  "comparison": "highlights/comparison.jpg?v=b29d9292b",
-  "porcelain": "highlights/neus-60.mp4?v=bd4af8237",
-  "plain": "highlights/plain.jpg?v=d7914e639",
-  "handles": "highlights/handles.jpg?v=f06dea79d",
-  "glass": "highlights/depth-edit.mp4?v=e92e200e8",
-  "depthStart": "highlights/depth-start.jpg?v=66830f66f",
+  "first": "highlights/first.jpg?v=fcae136aa",
+  "comparison": "highlights/comparison.jpg?v=6b6f9e89b",
+  "porcelain": "highlights/neus-60.mp4?v=01e5054ea",
+  "plain": "highlights/plain.jpg?v=3e595bdc9",
+  "handles": "highlights/handles.jpg?v=8cc504c13",
+  "glass": "highlights/depth-edit.mp4?v=9e4077130",
+  "depthStart": "highlights/depth-start.jpg?v=9a12aec6c",
   "depthInput": "highlights/depth-input.jpg",
-  "turn": "highlights/turn.jpg?v=d19a95ef4",
-  "curb": "highlights/curb.mp4?v=c5f0d060c",
+  "turn": "highlights/turn.jpg?v=cbf0e34f1",
+  "curb": "highlights/curb.mp4?v=9efd3690a",
   "lens": "highlights/lens.jpg"
 };
 const playlist = [

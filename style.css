@@ -917,7 +917,17 @@ header .rule{background:#c6cbd3}
 #caption {color:var(--page-ink);text-shadow:none}
 #caption .overline{color:var(--highlight);font-weight:590}
 #home .shade,#home:after,#visual .soft{display:none}
-#visual .shot .reel-stage video{filter:none;mask-image:none;-webkit-mask-image:none}
+#visual .reel-stage {background:#fff}
+#visual .shot .reel-stage video {
+ filter:none;mask-image:none;-webkit-mask-image:none;
+ background:#fff;object-fit:fill;border:0;box-shadow:none;
+ clip-path:inset(1%);
+}
+@media(min-width:761px){
+ #home {--reel-shift:min(5.5svh,5.5%,76px)}
+ #caption {top:calc(var(--copy-start) + var(--reel-shift))}
+ #visual {top:calc(var(--reel-top) + var(--reel-shift));bottom:calc(var(--reel-bottom) - var(--reel-shift))}
+}
 .vase-diagram,.mesh-label,.camera-diagram,.surface-step,.schema-label,.vg-label,.vg-output{color:#303b4c}
 .camera-diagram svg,.flow-arrow,.surface-arrow{stroke:#51657c}
 .field-flow:after{border-color:#61758a}
@@ -928,10 +938,10 @@ header .rule{background:#c6cbd3}
 .vg-key svg{stroke:currentColor}
 .glass .lens-input img{box-shadow:0 0 0 1px #162f491a}
 #home .thumb,#home .thumb img {background:#fff}
-#home .thumb {box-shadow:0 0 0 1px #d8dde4}
-#home .thumb img{object-fit:contain;opacity:1;padding:3px}
-#home .thumb:hover{box-shadow:0 0 0 1px #747e91}
-#home .thumb[aria-pressed=true]{box-shadow:0 0 0 1.5px #1e2734}
+#home .thumb {box-shadow:none}
+#home .thumb img{object-fit:contain;opacity:.74;padding:3px}
+#home .thumb:hover img,#home .thumb[aria-pressed=true] img{opacity:1}
+#home .thumb[aria-pressed=true]:before{content:"";position:absolute;bottom:-9px;inset-inline:0;height:2px;background:#d7e4fa}
 #home .thumb[aria-pressed=true]:after{height:2px;background:var(--highlight);bottom:-9px}
 .play {border:1px solid #cbd1da;color:#151922}
 .play:hover{background:#f1f3f6}
