@@ -849,7 +849,8 @@ header :focus-visible { outline-color: var(--highlight); }
     box-shadow: 0 10px 24px #080b1124;
   }
 }
-header nav {font-size:clamp(18px,1.39vw,26px);}
+header nav {font-size:clamp(17.5px,1.32vw,24px);}
+html:lang(zh) header #section-links a {font-weight:600;}
 header .wordmark {font-size:clamp(20px,1.64vw,34px);}
 header .nju {height:clamp(38px,3.18vw,55px);}
 @media(min-width:1081px) and (max-width:1230px){
@@ -858,7 +859,7 @@ header .nju {height:clamp(38px,3.18vw,55px);}
   header .identity {gap:10px}
 }
 @media(min-width:761px) and (max-width:1080px){
-  header nav {font-size:16.5px;gap:13px}
+  header nav {font-size:16px;gap:13px}
   header .wordmark {font-size:18px}
   header .nju {height:32px}
 }
@@ -871,8 +872,8 @@ header .nju {height:clamp(38px,3.18vw,55px);}
 @media(max-width:760px) {
   header .nju {height:30px}
   header .wordmark {font-size:17px}
-  header .language {font-size:16px}
-  header nav {font-size:19px}
+  header .language {font-size:15.5px}
+  header nav {font-size:18px}
 }
 @media(max-width:360px) {
   header .nju {height:25px}
