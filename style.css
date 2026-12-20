@@ -152,6 +152,7 @@ header nav a[aria-current]:after{transform:scaleX(1)}
 html[lang="en"] #method [lang="zh-CN"],html[lang="zh-CN"] #method [lang="en"]{display:none}
 .research-art{margin:clamp(46px,5.35vw,104px) auto 0;width:100%}
 .research-art img{display:block;width:100%;height:auto;overflow:visible}
+.research-art .large-graph{width:min(100%,max(820px,80%));margin-inline:auto}
 .research-art .small-graph{display:none}
 @media(min-width:1141px){
  .opening-copy .zh-line {display:inline}
