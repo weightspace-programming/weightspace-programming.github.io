@@ -1,78 +1,5 @@
 const stories = [
   {
-    "id": "lingbot",
-    "model": "LingBot-Map V1",
-    "field": "vision",
-    "seconds": 58,
-    "kind": "compression",
-    "en": {
-      "title": "Compressing a streaming 3D reconstruction model",
-      "description": "LingBot-Map reconstructs a scene and tracks the camera from video. ASPIRE uses the generalized Schur complement to compensate for pruned channels and attention heads without calibration images or fine-tuning.",
-      "results": [
-        {
-          "title": "Similar accuracy with fewer parameters",
-          "text": "",
-          "summary": "With **30% fewer parameters**, the model maintains similar tracking and reconstruction accuracy. On a synthetic single-frame benchmark, GPU throughput rises from 9.75 to **10.43 fps**."
-        }
-      ],
-      "metrics": [
-        [
-          "Metric",
-          "Original",
-          "ASPIRE"
-        ],
-        [
-          "VBR · ATE ↓",
-          "31.15 m",
-          "30.86 m"
-        ],
-        [
-          "7-Scenes · CD ↓",
-          "4.74 cm",
-          "4.41 cm"
-        ],
-        [
-          "7-Scenes · F1@25 cm ↑",
-          "96.23%",
-          "96.50%"
-        ]
-      ]
-    },
-    "zh": {
-      "title": "压缩流式三维重建模型",
-      "description": "LingBot-Map 从单目视频逐帧重建场景并跟踪相机。ASPIRE 裁剪冗余通道和注意力头，用广义舒尔补将被裁剪部分的贡献并入保留的权重，无需校准图像或微调。",
-      "results": [
-        {
-          "title": "用更少的参数保持跟踪和重建精度",
-          "text": "",
-          "summary": "与原模型相比，**参数量减少 30%**，相机跟踪和三维重建精度基本不变。在合成图像的单帧推理测试中，GPU 处理速度从 9.75 帧/秒提升至 **10.43 帧/秒**。"
-        }
-      ],
-      "metrics": [
-        [
-          "评测指标",
-          "原模型",
-          "ASPIRE"
-        ],
-        [
-          "VBR · ATE ↓",
-          "31.15 m",
-          "30.86 m"
-        ],
-        [
-          "7-Scenes · CD ↓",
-          "4.74 cm",
-          "4.41 cm"
-        ],
-        [
-          "7-Scenes · F1@25 cm ↑",
-          "96.23%",
-          "96.50%"
-        ]
-      ]
-    }
-  },
-  {
     "id": "vggt-fisheye",
     "model": "VGGT",
     "field": "vision",
@@ -394,6 +321,200 @@ const stories = [
     }
   },
   {
+    "id": "lingbot",
+    "model": "LingBot-Map V1",
+    "field": "vision",
+    "seconds": 58,
+    "kind": "compression",
+    "en": {
+      "title": "Compressing a streaming 3D reconstruction model",
+      "description": "LingBot-Map reconstructs a scene and tracks the camera from video. ASPIRE uses the generalized Schur complement to compensate for pruned channels and attention heads without calibration images or fine-tuning.",
+      "results": [
+        {
+          "title": "Similar accuracy with fewer parameters",
+          "text": "",
+          "summary": "With **30% fewer parameters**, the model maintains similar tracking and reconstruction accuracy. On a synthetic single-frame benchmark, GPU throughput rises from 9.75 to **10.43 fps**."
+        }
+      ],
+      "metrics": [
+        [
+          "Metric",
+          "Original",
+          "ASPIRE"
+        ],
+        [
+          "VBR · ATE ↓",
+          "31.15 m",
+          "30.86 m"
+        ],
+        [
+          "7-Scenes · CD ↓",
+          "4.74 cm",
+          "4.41 cm"
+        ],
+        [
+          "7-Scenes · F1@25 cm ↑",
+          "96.23%",
+          "96.50%"
+        ]
+      ]
+    },
+    "zh": {
+      "title": "压缩流式三维重建模型",
+      "description": "LingBot-Map 从单目视频逐帧重建场景并跟踪相机。ASPIRE 裁剪冗余通道和注意力头，用广义舒尔补将被裁剪部分的贡献并入保留的权重，无需校准图像或微调。",
+      "results": [
+        {
+          "title": "用更少的参数保持跟踪和重建精度",
+          "text": "",
+          "summary": "与原模型相比，**参数量减少 30%**，相机跟踪和三维重建精度基本不变。在合成图像的单帧推理测试中，GPU 处理速度从 9.75 帧/秒提升至 **10.43 帧/秒**。"
+        }
+      ],
+      "metrics": [
+        [
+          "评测指标",
+          "原模型",
+          "ASPIRE"
+        ],
+        [
+          "VBR · ATE ↓",
+          "31.15 m",
+          "30.86 m"
+        ],
+        [
+          "7-Scenes · CD ↓",
+          "4.74 cm",
+          "4.41 cm"
+        ],
+        [
+          "7-Scenes · F1@25 cm ↑",
+          "96.23%",
+          "96.50%"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "pi05-adapt",
+    "model": "π0.5",
+    "field": "robotics",
+    "seconds": 68,
+    "kind": "editing",
+    "en": {
+      "title": "Keeping a robot arm working with one camera",
+      "description": "ASPIRE uses the Schur complement to derive backup weights from two-camera recordings. If one feed fails, π0.5 switches weights to use the other camera and joint positions, then switches back when the feed returns.",
+      "results": [
+        {
+          "title": "More tasks completed despite camera faults",
+          "text": "LIBERO · 12-layer policy, 40 tasks, 200 trials per fault",
+          "summary": "The arm completes **nearly 90%** of tasks even when a feed goes black or becomes corrupted mid-task. Switching and restoring weights each take less than 0.1 ms."
+        }
+      ],
+      "metrics": [
+        [
+          "Fault",
+          "No switch",
+          "ASPIRE"
+        ],
+        [
+          "Blackout",
+          "16.0%",
+          "89.5%"
+        ],
+        [
+          "Corruption",
+          "35.0%",
+          "88.5%"
+        ]
+      ]
+    },
+    "zh": {
+      "title": "一路相机失效时，机械臂仍能继续操作",
+      "description": "π0.5 通常依靠两路相机画面控制机械臂。ASPIRE 根据正常操作记录，用广义舒尔补预先算出备用权重。一路画面失效时，模型切换权重，依靠另一路画面和关节位置继续操作。画面恢复后切回原权重。",
+      "results": [
+        {
+          "title": "相机故障期间的任务成功率提高",
+          "text": "LIBERO · 12 层模型，40 项任务，每种故障测试 200 次",
+          "summary": "当相机中途黑屏或花屏时，使用备用权重后，机械臂完成任务的比例均接近 **90%**。切换和恢复权重各用时不到 0.1 毫秒。"
+        }
+      ],
+      "metrics": [
+        [
+          "故障",
+          "未切换",
+          "ASPIRE"
+        ],
+        [
+          "中途黑屏",
+          "16.0%",
+          "89.5%"
+        ],
+        [
+          "中途花屏",
+          "35.0%",
+          "88.5%"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "jepa",
+    "model": "LeWM-Cube · JEPA",
+    "field": "robotics",
+    "seconds": 80,
+    "kind": "editing",
+    "en": {
+      "title": "Reaching a goal while avoiding a restricted zone",
+      "description": "LeWM-Cube predicts the outcome of each candidate route for a robot arm. ASPIRE edits the prediction layer so the model remembers when a route enters a restricted zone. This lowers the route’s score under the existing planner.",
+      "results": [
+        {
+          "title": "More successful detours",
+          "text": "MuJoCo · 24 matched starting positions",
+          "summary": "A trial succeeds only if the arm reaches the goal without entering the restricted zone. With the same planner, the success rate rises from 12.5% to **62.5%**."
+        }
+      ]
+    },
+    "zh": {
+      "title": "让机械臂绕开禁区到达目标",
+      "description": "机械臂用 LeWM-Cube 预测每条候选路线的结果。ASPIRE 调整预测层的权重，让模型记住路线是否穿过禁区，并降低这类路线的得分。原有规划器因此更倾向于选择绕行路线。",
+      "results": [
+        {
+          "title": "绕开禁区的成功率提高",
+          "text": "MuJoCo · 固定工位",
+          "summary": "从相同的 24 个起点分别测试，机械臂全程避开禁区并抵达目标的成功率从 12.5% 提高到 **62.5%**，无需修改规划器。"
+        }
+      ]
+    }
+  },
+  {
+    "id": "humanoid-control",
+    "model": "Unitree G1",
+    "field": "robotics",
+    "seconds": 68,
+    "kind": "editing",
+    "en": {
+      "title": "Switching humanoid motions with speed commands",
+      "description": "ASPIRE frees channels in a single controller using the generalized Schur complement and assigns a motion to each speed range. A Unitree G1 can then switch between sneaking, walking while waving and running using only the commanded speed.",
+      "results": [
+        {
+          "title": "Reliable switching at new speeds",
+          "text": "Unitree G1 · MuJoCo simulations",
+          "summary": "The robot selects the intended motion in **all 24 trials** at previously unseen speeds. It also passes **58 of 64** additional tests that include pushes and sloped terrain."
+        }
+      ]
+    },
+    "zh": {
+      "title": "用速度指令切换人形机器人的动作",
+      "description": "ASPIRE 用广义舒尔补腾出通道，为同一个控制网络写入不同速度下的动作规则。宇树 G1 接到速度指令后，就能在潜行、行走挥手和奔跑之间切换，无需更换模型。",
+      "results": [
+        {
+          "title": "在新速度和外力干扰下切换动作",
+          "text": "Unitree G1 · MuJoCo 仿真",
+          "summary": "面对未见过的速度指令，机器人在 **24 次测试中均成功切换动作**。在包含外力推搡、坡面等条件的 64 次额外测试中，通过了 **58 次**。"
+        }
+      ]
+    }
+  },
+  {
     "id": "pi05-prog",
     "model": "π0.5",
     "field": "robotics",
@@ -536,127 +657,6 @@ const stories = [
           "6.40 M",
           "307/328"
         ]
-      ]
-    }
-  },
-  {
-    "id": "pi05-adapt",
-    "model": "π0.5",
-    "field": "robotics",
-    "seconds": 68,
-    "kind": "editing",
-    "en": {
-      "title": "Keeping a robot arm working with one camera",
-      "description": "ASPIRE uses the Schur complement to derive backup weights from two-camera recordings. If one feed fails, π0.5 switches weights to use the other camera and joint positions, then switches back when the feed returns.",
-      "results": [
-        {
-          "title": "More tasks completed despite camera faults",
-          "text": "LIBERO · 12-layer policy, 40 tasks, 200 trials per fault",
-          "summary": "The arm completes **nearly 90%** of tasks even when a feed goes black or becomes corrupted mid-task. Switching and restoring weights each take less than 0.1 ms."
-        }
-      ],
-      "metrics": [
-        [
-          "Fault",
-          "No switch",
-          "ASPIRE"
-        ],
-        [
-          "Blackout",
-          "16.0%",
-          "89.5%"
-        ],
-        [
-          "Corruption",
-          "35.0%",
-          "88.5%"
-        ]
-      ]
-    },
-    "zh": {
-      "title": "一路相机失效时，机械臂仍能继续操作",
-      "description": "π0.5 通常依靠两路相机画面控制机械臂。ASPIRE 根据正常操作记录，用广义舒尔补预先算出备用权重。一路画面失效时，模型切换权重，依靠另一路画面和关节位置继续操作。画面恢复后切回原权重。",
-      "results": [
-        {
-          "title": "相机故障期间的任务成功率提高",
-          "text": "LIBERO · 12 层模型，40 项任务，每种故障测试 200 次",
-          "summary": "当相机中途黑屏或花屏时，使用备用权重后，机械臂完成任务的比例均接近 **90%**。切换和恢复权重各用时不到 0.1 毫秒。"
-        }
-      ],
-      "metrics": [
-        [
-          "故障",
-          "未切换",
-          "ASPIRE"
-        ],
-        [
-          "中途黑屏",
-          "16.0%",
-          "89.5%"
-        ],
-        [
-          "中途花屏",
-          "35.0%",
-          "88.5%"
-        ]
-      ]
-    }
-  },
-  {
-    "id": "jepa",
-    "model": "LeWM-Cube · JEPA",
-    "field": "robotics",
-    "seconds": 80,
-    "kind": "editing",
-    "en": {
-      "title": "Reaching a goal while avoiding a restricted zone",
-      "description": "LeWM-Cube predicts the outcome of each candidate route for a robot arm. ASPIRE edits the prediction layer so the model remembers when a route enters a restricted zone. This lowers the route’s score under the existing planner.",
-      "results": [
-        {
-          "title": "More successful detours",
-          "text": "MuJoCo · 24 matched starting positions",
-          "summary": "A trial succeeds only if the arm reaches the goal without entering the restricted zone. With the same planner, the success rate rises from 12.5% to **62.5%**."
-        }
-      ]
-    },
-    "zh": {
-      "title": "让机械臂绕开禁区到达目标",
-      "description": "机械臂用 LeWM-Cube 预测每条候选路线的结果。ASPIRE 调整预测层的权重，让模型记住路线是否穿过禁区，并降低这类路线的得分。原有规划器因此更倾向于选择绕行路线。",
-      "results": [
-        {
-          "title": "绕开禁区的成功率提高",
-          "text": "MuJoCo · 固定工位",
-          "summary": "从相同的 24 个起点分别测试，机械臂全程避开禁区并抵达目标的成功率从 12.5% 提高到 **62.5%**，无需修改规划器。"
-        }
-      ]
-    }
-  },
-  {
-    "id": "humanoid-control",
-    "model": "Unitree G1",
-    "field": "robotics",
-    "seconds": 68,
-    "kind": "editing",
-    "en": {
-      "title": "Switching humanoid motions with speed commands",
-      "description": "ASPIRE frees channels in a single controller using the generalized Schur complement and assigns a motion to each speed range. A Unitree G1 can then switch between sneaking, walking while waving and running using only the commanded speed.",
-      "results": [
-        {
-          "title": "Reliable switching at new speeds",
-          "text": "Unitree G1 · MuJoCo simulations",
-          "summary": "The robot selects the intended motion in **all 24 trials** at previously unseen speeds. It also passes **58 of 64** additional tests that include pushes and sloped terrain."
-        }
-      ]
-    },
-    "zh": {
-      "title": "用速度指令切换人形机器人的动作",
-      "description": "ASPIRE 用广义舒尔补腾出通道，为同一个控制网络写入不同速度下的动作规则。宇树 G1 接到速度指令后，就能在潜行、行走挥手和奔跑之间切换，无需更换模型。",
-      "results": [
-        {
-          "title": "在新速度和外力干扰下切换动作",
-          "text": "Unitree G1 · MuJoCo 仿真",
-          "summary": "面对未见过的速度指令，机器人在 **24 次测试中均成功切换动作**。在包含外力推搡、坡面等条件的 64 次额外测试中，通过了 **58 次**。"
-        }
       ]
     }
   },

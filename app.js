@@ -286,13 +286,13 @@ directory.addEventListener('click',event=>{
 const thumbs=[];
 // A domain can contain either or both of these independent experiment groups.
 const taskKinds = {
-  compression: {zh: '模型压缩', en: 'Model compression'},
-  editing: {zh: '规则编辑', en: 'Rule editing'}
+  editing: {zh: '规则编辑', en: 'Rule editing'},
+  compression: {zh: '模型压缩', en: 'Model compression'}
 };
 function groupExperiments(panel) {
   const field = panel.id.slice('exp-panel-'.length);
   const cards = Array.from(panel.querySelectorAll('article'));
-  const kinds = Object.keys(taskKinds).filter(kind => cards.some(a => a.dataset.kind === kind));
+  const kinds = [...new Set(cards.map(card => card.dataset.kind))];
   for (const kind of kinds) {
     const members = cards.filter(a => a.dataset.kind === kind);
     const group = document.createElement('section');
@@ -318,7 +318,7 @@ function groupExperiments(panel) {
       Object.assign(label.dataset, taskKinds[other]);
       const arrow = document.createElement('span');
       arrow.setAttribute('aria-hidden','true');
-      arrow.textContent = other === 'editing' ? '↓' : '↑';
+      arrow.textContent = kind === kinds[0] ? '↓' : '↑';
       link.append(label, arrow);
       bar.append(link);
     }
@@ -721,7 +721,7 @@ const moments={
    const file=el.dataset.film+'-'+lang;
    el.dataset.language=lang;
    const img=el.querySelector('.film-poster');
-   if(file.startsWith('lingbot-')&&!file.startsWith('lingbot-depth-'))img.loading='eager';
+   if(el.dataset.film===stories[0].id)img.loading='eager';
    img.src=posterFor(file);
    link.href=movieFor(file);
    link.hidden=true;
