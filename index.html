@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="color-scheme" content="dark">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>ASPIRE: A Weight-Space Programming System via Generalized Schur-Complement Absorption</title>
+<title>ASPIRE: A mathematical and explainable weight space programing system</title>
 <meta name="description" content="We build on the Schur complement to develop a unified framework for directly editing neural network weights across architectures. Explore 17 demonstrations across vision, robotics, language, audio and science.">
 <meta name="theme-color" content="#080b11">
-<meta property="og:title" content="ASPIRE: A Weight-Space Programming System via Generalized Schur-Complement Absorption">
+<meta property="og:title" content="ASPIRE: A mathematical and explainable weight space programing system">
 <meta property="og:description" content="We build on the Schur complement to develop a unified framework for directly editing neural network weights across architectures.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://weightspace-programming.github.io/">
 <link rel="icon" href="mark.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" as="image" href="highlights/first.jpg">
-<link rel="stylesheet" href="style.css?v=b3a87a403">
+<link rel="stylesheet" href="style.css?v=52ecdc1d6">
 <script defer src="stories.js?v=e16c8a47b"></script>
-<script defer src="app.js?v=09610c82d"></script>
+<script defer src="app.js?v=c3906b0a9"></script>
 </head>
 <body>
 <a class="skip" href="#experiments" data-en="Skip to experiments" data-zh="直接查看实验">Skip to experiments</a>
@@ -45,11 +45,16 @@
  <div class="shade"></div>
 
  <div class="lead">
-  <h1 id="heading"><span class="aspire">ASPIRE</span><span class="paper"><span data-en="A Weight-Space Programming System " data-zh="基于广义舒尔补吸收的权重编辑系统">A Weight-Space Programming System </span><span data-en="via Generalized Schur-Complement Absorption" data-zh="">via Generalized Schur-Complement Absorption</span></span></h1>
+  <h1 id="heading"><span class="aspire">ASPIRE</span><span class="paper"><span data-en="A mathematical and explainable " data-zh="基于广义舒尔补吸收的权重编辑系统">A mathematical and explainable </span><span data-en="weight space programing system" data-zh="">weight space programing system</span></span></h1>
   <p data-en="We build on the Schur complement to develop a unified framework for directly editing neural network weights across architectures." data-zh="我们基于舒尔补理论，建立了一套适用于不同模型架构的统一权重编辑框架。">We build on the Schur complement to develop a unified framework for directly editing neural network weights across architectures.</p>
   <div class="hero-actions"><button class="cta" type="button"><span data-en="Next highlight" data-zh="下一段演示">Next highlight</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button><a class="to-film" href="#exp-vggt-fisheye"><span data-zh="查看完整实验" data-en="Full experiment">Full experiment</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4l12 12M5 16h11V5"/></svg></a></div>
  </div>
- <div id="caption"><span class="overline"></span><p></p></div>
+ <div id="caption">
+  <span class="overline"></span><p></p>
+  <div class="diagram-note fisheye-note" hidden data-zh="VGGT 从多张图像重建三维场景。编辑权重后，鱼眼图像的重建畸变减轻，普通相机图像的重建精度保持稳定。" data-en="VGGT reconstructs 3D scenes from standard camera images. By directly editing its weights with ASPIRE, we enable the same model to handle both standard and fisheye cameras without specifying the camera type."></div>
+  <div class="diagram-note depth-note" hidden data-zh="LingBot-Depth 从一张照片估计物体到相机的距离。我们用 ASPIRE 编辑模型权重，减少玻璃后方景物和镜中倒影的干扰，让模型更准确地判断玻璃和镜面本身的位置。" data-en="LingBot-Depth estimates distances from a single photo. We use ASPIRE to edit its weights so it can better locate the surface of a window or mirror, even when it sees objects through the glass or in a reflection."></div>
+  <div class="diagram-note vase-note" hidden data-zh="NeuS 通过坐标网络（MLP）表示三维形状。直接编辑网络权重，即可改变物体的形状。" data-en="NeuS uses a coordinate network (MLP) to represent 3D shapes. Editing its weights directly changes the shape of the object."></div>
+ </div>
  <div class="tray">
    <div class="strip">
     <div class="thumbs" role="group"></div>

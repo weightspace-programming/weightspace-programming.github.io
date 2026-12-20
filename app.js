@@ -5,10 +5,9 @@ const files = {
   "porcelain": "highlights/porcelain.mp4",
   "plain": "highlights/plain.jpg",
   "handles": "highlights/handles.jpg",
-  "dance": "highlights/dance.mp4",
-  "duet": "highlights/duet.jpg",
-  "glass": "highlights/glass.mp4",
-  "entry": "highlights/entry.jpg",
+  "glass": "highlights/depth-edit.mp4",
+  "depthStart": "highlights/depth-start.jpg",
+  "depthInput": "highlights/depth-input.jpg",
   "turn": "highlights/turn.jpg",
   "curb": "highlights/curb.mp4",
   "lens": "highlights/lens.jpg"
@@ -22,30 +21,39 @@ const playlist = [
     "thumb": "comparison",
     "poster": "first",
     "title": {
-      "zh": "通过权重编辑适配鱼眼输入",
+      "zh": "编辑网络权重，让 VGGT 适配鱼眼镜头",
       "en": "Editing VGGT’s weights to handle fisheye images"
     },
     "breaks": [
-      2.79
+      2.09375,
+      2.7916666666666665
     ],
     "zh": [
       [
-        "编辑前",
-        "鱼眼镜头的畸变影响了三维重建。"
+        "原始模型",
+        "编辑网络权重，让 VGGT 适配鱼眼镜头"
       ],
       [
-        "编辑后",
-        "模型适配鱼眼图像，重建畸变减轻。"
+        "编辑网络权重",
+        "编辑网络权重，让 VGGT 适配鱼眼镜头"
+      ],
+      [
+        "编辑后模型",
+        "编辑网络权重，让 VGGT 适配鱼眼镜头"
       ]
     ],
     "en": [
       [
-        "Before editing",
-        "Lens distortion warps the 3D reconstruction."
+        "Original model",
+        "Editing VGGT’s weights to handle fisheye images"
       ],
       [
-        "After editing",
-        "After editing, VGGT reconstructs the scene with less distortion."
+        "Editing weights",
+        "Editing VGGT’s weights to handle fisheye images"
+      ],
+      [
+        "Edited model",
+        "Editing VGGT’s weights to handle fisheye images"
       ]
     ]
   },
@@ -57,83 +65,48 @@ const playlist = [
     "thumb": "handles",
     "poster": "plain",
     "title": {
-      "zh": "在瓷瓶上开孔，再添加双耳",
-      "en": "Adding an opening and two handles to a vase"
+      "zh": "编辑网络权重，重塑三维瓷瓶",
+      "en": "Reshape a vase by editing weights"
     },
     "breaks": [
       0.875,
-      2.791,
-      4.708
+      2.7916666666666665,
+      4.708333333333333
     ],
     "zh": [
       [
-        "原始模型",
-        "从一个完整的瓷瓶开始。"
+        "三维形状编辑",
+        "编辑网络权重，重塑三维瓷瓶"
       ],
       [
         "第一次编辑",
-        "在瓶身中央开一个通孔。"
+        "编辑网络权重，重塑三维瓷瓶"
       ],
       [
         "第二次编辑",
-        "加上右侧把手，保留通孔。"
+        "编辑网络权重，重塑三维瓷瓶"
       ],
       [
         "第三次编辑",
-        "再加上左侧把手，中央仍然贯通。"
+        "编辑网络权重，重塑三维瓷瓶"
       ]
     ],
     "en": [
       [
-        "Original",
-        "A porcelain vase with no handles."
+        "3D shape editing",
+        "Reshape a vase by editing weights"
       ],
       [
         "First edit",
-        "Cut an opening through the vase."
+        "Reshape a vase by editing weights"
       ],
       [
         "Second edit",
-        "Add the right handle without closing the opening."
+        "Reshape a vase by editing weights"
       ],
       [
         "Third edit",
-        "Add the left handle. The opening remains intact."
-      ]
-    ]
-  },
-  {
-    "id": "dance",
-    "slot": 4,
-    "ready": true,
-    "name": "SuperMimic · Unitree G1",
-    "thumb": "duet",
-    "poster": "duet",
-    "title": {
-      "zh": "压缩舞蹈控制模型",
-      "en": "Compressing a humanoid dance policy"
-    },
-    "breaks": [],
-    "legend": [
-      [
-        "原模型",
-        "Original"
-      ],
-      [
-        "压缩后",
-        "Compressed"
-      ]
-    ],
-    "zh": [
-      [
-        "仿真",
-        "参数减少 30%，仍能完成同一段舞蹈。"
-      ]
-    ],
-    "en": [
-      [
-        "Simulation",
-        "The same dance with 30% fewer parameters."
+        "Reshape a vase by editing weights"
       ]
     ]
   },
@@ -143,32 +116,41 @@ const playlist = [
     "ready": true,
     "name": "LingBot-Depth",
     "thumb": "turn",
-    "poster": "entry",
+    "poster": "depthStart",
     "title": {
-      "zh": "修正透明表面与镜面的深度估计偏差",
-      "en": "Correcting depth estimates for glass and mirrors"
+      "zh": "编辑网络权重，修正玻璃和镜面的深度估计",
+      "en": "Editing weights to correct depth estimates for glass and mirrors"
     },
-    "breaks": [],
-    "legend": [
-      [
-        "原模型",
-        "Original"
-      ],
-      [
-        "编辑后",
-        "Edited"
-      ]
+    "breaks": [
+      3,
+      4
     ],
     "zh": [
       [
-        "单目深度估计",
-        "修正透明区域与镜面的深度估计偏差。"
+        "原始模型",
+        "编辑网络权重，修正玻璃和镜面的深度估计"
+      ],
+      [
+        "编辑网络权重",
+        "编辑网络权重，修正玻璃和镜面的深度估计"
+      ],
+      [
+        "编辑后模型",
+        "编辑网络权重，修正玻璃和镜面的深度估计"
       ]
     ],
     "en": [
       [
-        "Monocular depth estimation",
-        "The edit reduces depth errors on glass and mirrors."
+        "Original model",
+        "Editing weights to correct depth estimates for glass and mirrors"
+      ],
+      [
+        "Editing weights",
+        "Editing weights to correct depth estimates for glass and mirrors"
+      ],
+      [
+        "Edited model",
+        "Editing weights to correct depth estimates for glass and mirrors"
       ]
     ]
   }
@@ -358,6 +340,149 @@ function localized(tag,cls,zh,en){
  return node;
 }
 function asset(key){return files[key]}
+// Schematic connections illustrate the weight edit, not measured parameter locations.
+function createCameraDiagram(shot,movie,item){
+ const [start,cut]=item.breaks;
+ const depth=item.id==='glass';
+ const row=document.createElement('div');
+ row.className='camera-diagram';
+ const input=new Image();
+ input.src=asset(depth?'depthInput':'lens');input.alt='';
+ const arrow='<path d="M2 8H35M28 1L35 8L28 15"/>';
+ row.innerHTML=`
+  <div class="lens-input"></div>
+  <svg class="input-arrow" viewBox="0 0 37 16">${arrow}</svg>
+  <svg class="vg-network" viewBox="0 0 168 86">
+   <g class="vg-links"></g><g class="vg-edit"></g><g class="vg-nodes"></g>
+  </svg>
+  <div class="vg-key"><svg viewBox="0 0 54 16"><path d="M0 8L11 -2H44L54 8"/></svg></div>
+  <div class="vg-output"><svg viewBox="0 0 16 37"><g transform="translate(16 0) rotate(90)">${arrow}<g class="vg-pulse">${arrow}</g></g></svg></div>`;
+ row.querySelector('.lens-input').append(input,depth?localized('span','','单张照片','Input photo'):localized('span','','鱼眼输入','Fisheye input'));
+ row.append(depth?localized('span','vg-label','LingBot-Depth','LingBot-Depth'):localized('span','vg-label','VGGT 神经网络','VGGT neural network'));
+ const key=localized('span','','权重','Weights');
+ row.querySelector('.vg-key').append(key);
+ row.querySelector('.vg-output').append(depth?localized('span','','深度估计','Depth estimate'):localized('span','','三维重建','3D reconstruction'));
+ const links=row.querySelector('.vg-links'),nodes=row.querySelector('.vg-nodes');
+ const edit=row.querySelector('.vg-edit'),pulse=row.querySelector('.vg-pulse');
+ const columns=[[15,43,71],[7,31,55,79],[7,31,55,79],[15,43,71]];
+ // Each highlighted edge ends at the start of the next one.
+ const route=depth?[2,2,0,0]:[1,1,0,0];
+ const make=(name,attrs)=>{
+  const el=document.createElementNS('http://www.w3.org/2000/svg',name);
+  for(const [k,v] of Object.entries(attrs))el.setAttribute(k,v);
+  return el;
+ };
+ columns.forEach((ys,k)=>ys.forEach((y,i)=>{
+  const x=6+52*k;
+  nodes.append(make('circle',{cx:x,cy:y,r:4.5}));
+  columns[k+1]?.forEach((to,j)=>{
+   const edge=make('line',{x1:x,y1:y,x2:x+52,y2:to});
+   links.append(edge);
+   if(route[k]===i&&route[k+1]===j)edit.append(edge.cloneNode());
+  });
+ }));
+ shot.append(row);
+ // VGGT crossfades at frame 67 of 167. The depth views cut at 4 seconds.
+ const before=cut/4,after=depth?1:(167/24-cut)/4;
+ movie.defaultPlaybackRate=before;
+ let last='';
+ return (time,phase)=>{
+  const rate=phase===2?after:before;
+  if(movie.playbackRate!==rate)movie.playbackRate=rate;
+  const t=(time-cut)/rate;
+  const level=Math.max(0,Math.min(1,(time-start)/before/.28,(1.12-t)/.55));
+  const glow=depth&&t<0?0:Math.max(0,Math.min(1,(t+.21)/.17,(.78-t)/.55));
+  const state=[level,glow,lang].join(':');
+  if(state===last)return;
+  last=state;
+  edit.style.opacity=level;
+  pulse.style.opacity=glow;
+  row.classList.toggle('editing',level>.25);
+  key.textContent=level>.25?(lang==='zh'?'编辑的权重':'Edited weights'):key.dataset[lang];
+ };
+}
+// The drawing explains weights, not the positions of measured NeuS parameters.
+// One node per layer defines a continuous path. Label its last edge.
+function createVaseDiagram(shot, movie, cuts) {
+ const ns='http://www.w3.org/2000/svg';
+ const svg=(type,props)=>{
+  const node=document.createElementNS(ns,type);
+  for(const [key,value] of Object.entries(props)) node.setAttribute(key,value);
+  return node;
+ };
+ const graph=svg('svg',{viewBox:'0 0 340 86',class:'weight-graph'});
+ const layers=[[20,43,66],[8,31,55,78],[8,31,55,78],[20,43,66]];
+ const points=layers.map((ys,k)=>ys.map(y=>[98+48*k,y]));
+ const edits=[
+  {route:[0,1,0,0], leader:'M218 14V3H256L267 14', y:14},
+  {route:[1,2,1,1], leader:'M230 40L244 32H256L267 43', y:43},
+  {route:[2,2,3,2], leader:'M218 72V83H256L267 72', y:72}
+ ];
+ const edges=new Map();
+ for(let k=0;k<points.length-1;k++){
+  for(const [i,[x1,y1]] of points[k].entries()){
+   for(const [j,[x2,y2]] of points[k+1].entries()){
+    const edge=svg('line',{x1,y1,x2,y2,class:'connection'});
+    graph.append(edge);
+    edges.set([k,i,j].join('-'),edge);
+   }
+  }
+ }
+ const edit=svg('g',{class:'updated-weights'});
+ edit.style.opacity=0;
+ graph.append(edit);
+ for (const [cx,cy] of points.flat()) graph.append(svg('circle',{cx,cy,r:4.4,class:'neuron'}));
+ // Anchor the left label to a neuron and the right label to the current weight.
+ graph.append(svg('path',{d:'M92 43H71',class:'leader'}));
+ const pointer=svg('path',{class:'leader'});
+ graph.append(pointer);
+ const diagram=document.createElement('div');
+ diagram.className='vase-diagram';
+ const legend=localized('span','edge-label','权重','Weights');
+ diagram.append(localized('span','schema-label','坐标网络（MLP）','Coordinate network (MLP)'),graph,localized('span','node-label','神经元','Neuron'),legend);
+ const arrow=svg('svg',{viewBox:'0 0 18 30'});
+ arrow.append(svg('path',{d:'M9 1V28 M2 21L9 28L16 21'}));
+ const flash=arrow.firstElementChild.cloneNode();
+ flash.setAttribute('class','render-flash');
+ arrow.append(flash);
+ const render=document.createElement('div');
+ render.className='vase-render';
+ render.append(arrow,localized('span','','三维形状','3D shape'));
+ shot.append(diagram,render);
+ // Original footage at 24 fps. Give the viewer three seconds per change
+ // and hold the finished vase for the last two seconds.
+ const rates=[21/72,46/72,46/72,54/120];
+ movie.defaultPlaybackRate=rates[0];
+ let shown='', selected=-1;
+ return (time,phase)=>{
+  if (movie.playbackRate!==rates[phase]) movie.playbackRate=rates[phase];
+  const cut=cuts[phase-1];
+  const previous=phase>0?(time-cut)/rates[phase]:Infinity;
+  const until=phase<3?(cuts[phase]-time)/rates[phase]:Infinity;
+  const level=Math.max(0,Math.min(1,Math.max((1-until)/.35,(1.05-previous)/.5)));
+  const index=Math.max(0, Math.min(edits.length-1, until<1 ? phase : phase-1));
+  if(index!==selected){
+   const {route,leader,y}=edits[index];
+   edit.replaceChildren(...route.slice(1).map((j,k)=>edges.get([k,route[k],j].join('-')).cloneNode()));
+   pointer.setAttribute('d',leader);
+   legend.style.setProperty('--label-y', y-43);
+   selected=index;
+  }
+  // Pulse on the output cut, independently of the earlier weight highlight.
+  const pulse=Math.min(1,Math.max(0,(.78-previous)/.52));
+  const state=[phase,level,pulse,lang].join(':');
+  if(shown===state)return;
+  shown=state;
+  edit.style.opacity=level;
+  flash.style.opacity=pulse;
+  const active=level>.32;
+  diagram.classList.toggle('editing',active);
+  legend.textContent=active?(lang==='zh'?'编辑的权重':'Edited weights'):legend.dataset[lang];
+ };
+}
+
+const cameraDiagrams={};
+let updateVase;
 for(const item of playlist){
  const i=examples.indexOf(item);
  const shot=document.createElement('div');
@@ -375,15 +500,9 @@ for(const item of playlist){
  movie.preload=i===0?'auto':'none';
  movie.poster=asset(item.poster);
  movie.src=asset(item.id);
- if(item.id==='porcelain')movie.defaultPlaybackRate=movie.playbackRate=0.75;
+ if(item.id==='porcelain')updateVase=createVaseDiagram(shot,movie,item.breaks);
  stage.append(movie);
- if(item.id==='curb'){
-  const input=document.createElement('div');input.className='source-lens';
-  const img=new Image();img.alt='';img.src=asset('lens');
-  input.append(img,localized('span','','鱼眼输入','Fisheye input'));
-  stage.append(input);
- }
-
+ if(item.id==='curb'||item.id==='glass')cameraDiagrams[item.id]=createCameraDiagram(shot,movie,item);
  if(item.legend){
   const legend=document.createElement('div');
   legend.className='footlabels';
@@ -411,10 +530,17 @@ function label(){
  const item=examples[current];
  const time=shots[current].querySelector('video').currentTime;
  const n=item.breaks.filter(sec=>time>=sec).length;
+ if(item.id==='porcelain')updateVase(time,n);
+ cameraDiagrams[item.id]?.(time,n);
  const key=[current,lang,n].join('-');
  if(key===lastState)return;
  const [state,description]=item[lang][n];
- const filmID={curb:'vggt-fisheye',porcelain:'nerf',dance:'supermimic-g1',glass:'lingbot-depth'}[item.id];
+ const diagram=item.id==='porcelain'||!!cameraDiagrams[item.id];
+ $('#caption').classList.toggle('diagram-title',diagram);
+ $('#caption .vase-note').hidden=item.id!=='porcelain';
+ $('#caption .depth-note').hidden=item.id!=='glass';
+ $('#caption .fisheye-note').hidden=item.id!=='curb';
+ const filmID={curb:'vggt-fisheye',porcelain:'nerf',glass:'lingbot-depth'}[item.id];
  $('.to-film').setAttribute('href','#demo/'+filmID);
  $('#caption .overline').textContent=item.name+(state?' · '+state:'');
  $('#caption p').textContent=description;
@@ -450,7 +576,7 @@ function select(index,play){
  });
  const movie=shots[index].querySelector('video');
  if(movie.currentTime!==0)movie.currentTime=0;
- lastState='';playing=play;label();toggleButton();sync();
+ lastState='';playing=play;label();measureStage();toggleButton();sync();
 }
 function update(){
  const movie=shots[current].querySelector('video');
@@ -505,11 +631,12 @@ function measureStage(){
  const end=mobile?$('.strip').getBoundingClientRect().top-home.top:home.height;
  const spare=Math.max(0,end-top);
  const offset=mobile?Math.min(50,Math.max(10,spare*.095)):Math.min(106,Math.max(17,spare*.092));
- const capTop=Math.round(top+offset);
+ const capTop=Math.round(top+offset*(cap.classList.contains('diagram-title') ? .62:1));
  const hMeta=parseFloat(getComputedStyle(cap.querySelector('.overline')).lineHeight);
  const hText=parseFloat(getComputedStyle(cap.querySelector('p')).lineHeight);
  const gap=parseFloat(getComputedStyle(cap.querySelector('p')).marginTop);
- const occupied=hMeta+gap+2*hText;
+ const diagram=cap.classList.contains('diagram-title');
+ const occupied=diagram?cap.offsetHeight+Math.min(18,spare*.028):hMeta+gap+2*hText;
  const start=capTop+occupied+(mobile?0:4);
  const edge=mobile?Math.max(8,.045*spare):Math.round(Math.min(.117*home.height,113));
  root.style.setProperty('--copy-start',capTop+'px');
