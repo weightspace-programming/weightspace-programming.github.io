@@ -488,28 +488,29 @@ html[lang="en"] #how-it-works [lang="zh-CN"],html[lang="zh-CN"] #how-it-works [l
 .contribution strong {color:var(--page-ink);font-weight:610}
 .method-notes {
   display:grid;
-  grid-template-columns:repeat(3,minmax(0,1fr));
-  gap:clamp(24px,3vw,58px);
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:clamp(22px,2.3vw,44px);
   padding:0;
   margin:clamp(28px,2.7vw,54px) 0 0;
   list-style:none;
-  font-size:clamp(15px,1.22vw,21px);
+  font-size:clamp(14.5px,1.1vw,19.5px);
 }
 .method-name {
   display:flex;
   align-items:center;
-  gap:.8em;
+  gap:.65em;
   color:var(--highlight);
-  font-size:clamp(18px,1.45vw,25px);
+  font-size:clamp(16px,1.25vw,22px);
   font-weight:600;
   line-height:1.35;
   letter-spacing:-.015em;
+  white-space:nowrap;
 }
 .method-name span {font-variant-numeric:tabular-nums}
 .method-name::after {content:"";flex:1;height:1px;background:var(--separator)}
 .method-notes h3 {
   margin:.65em 0 .5em;
-  font-size:clamp(18px,1.65vw,28px);
+  font-size:clamp(18px,1.45vw,25px);
   font-weight:610;
   letter-spacing:-.035em;
   line-height:1.28;
@@ -518,8 +519,13 @@ html[lang="en"] #how-it-works [lang="zh-CN"],html[lang="zh-CN"] #how-it-works [l
 .method-notes h3:lang(zh-CN) {letter-spacing:-.015em;line-height:1.38}
 .method-notes p {color:var(--muted-ink);letter-spacing:-.012em;line-height:1.58;text-wrap:pretty}
 .method-notes p:lang(zh-CN) {letter-spacing:0;line-height:1.77}
-@media(min-width:1001px) {
-  .method-notes:lang(zh-CN) {font-size:clamp(15px,1.17vw,20px)}
+@media(min-width:1241px) {
+  .method-notes:lang(zh-CN) {font-size:clamp(14.5px,1.08vw,19px)}
+}
+@media(max-width:1240px) and (min-width:1001px) {
+  .method-notes {grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 44px;font-size:clamp(15px,1.45vw,18px)}
+  .method-name {font-size:clamp(18px,1.7vw,22px)}
+  .method-notes h3 {font-size:clamp(20px,1.9vw,25px)}
 }
 @media(max-width:1000px) {
   .method-notes {grid-template-columns:1fr;gap:30px;font-size:16px}
