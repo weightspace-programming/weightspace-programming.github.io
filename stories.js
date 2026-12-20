@@ -264,7 +264,7 @@ const stories = [
       "results": [
         {
           "title": "Removing floating artifacts",
-          "text": "Multiview photos on white backgrounds",
+          "text": "GSO, NeRF-Synthetic and other datasets · Multiview reconstruction on white backgrounds",
           "summary": "With one reference object, ASPIRE removes **over 99%** of floating artifacts from each of three reconstructions, including two objects unseen during editing."
         },
         {
@@ -280,7 +280,7 @@ const stories = [
       "results": [
         {
           "title": "去除悬浮伪影",
-          "text": "白底多视角重建",
+          "text": "GSO、NeRF-Synthetic等数据集，白底多视角重建",
           "summary": "只用一个物体作为参考，编辑后的模型在三个物体上都去除了 **99% 以上**的悬浮伪影，其中两个物体未参与编辑。"
         },
         {
