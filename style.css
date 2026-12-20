@@ -238,6 +238,7 @@ html[lang=en] .exp-findings[lang=zh-CN],html[lang=zh-CN] .exp-findings[lang=en]{
 .exp-number{font-weight:550;color:#98bdff;font-size:.8em;font-variant-numeric:tabular-nums;letter-spacing:0;flex-shrink:0}
 .exp-context{font-size:clamp(14px,1.05vw,17px);color:#a2b0c3;margin-top:.44em;line-height:1.46;text-wrap:pretty}
 .exp-findings p{margin-top:.56em;font-size:clamp(16px,1.2vw,20px);line-height:1.72;color:#d4dbe5}
+.exp-task strong{font-weight:600;color:var(--page-ink)}
 .exp-findings strong{font-weight:600;color:var(--result)}
 .exp-findings .value{white-space:nowrap}
 .film{margin-top:clamp(19px,1.85vw,33px);position:relative;min-width:0}
@@ -391,6 +392,7 @@ html[lang=en] .exp-findings[lang=zh-CN],html[lang=zh-CN] .exp-findings[lang=en]{
  .exp-task h3,.experiment-text:lang(en) h3{font-size:20px;line-height:1.14;margin:.16em 0 .22em}
  .experiment-text p:lang(en){line-height:1.4}
  .exp-task p{font-size:13.25px}
+ .exp-task p:lang(zh-CN){line-height:clamp(1.38em,3.2svh,1.58em)}
  .exp-findings li,.exp-findings:lang(en) li{padding-block:8px}
  .exp-findings h4{font-size:15.5px;line-height:1.25}
  .exp-context{margin-top:.25em;line-height:1.3}

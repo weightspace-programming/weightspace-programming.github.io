@@ -201,6 +201,13 @@ function comparisonTable(rows) {
   });
   return table;
 }
+function setEmphasis(element, text, highlightValues = false) {
+  element.replaceChildren();
+  text.split('**').forEach((part, index) => {
+    if (index % 2 === 0) element.append(part);
+    else element.append(textNode('strong', part, highlightValues && part.length <= 15 ? 'value' : ''));
+  });
+}
 function findings(story, language) {
   const list = document.createElement('ol');
   list.className = 'exp-findings';
@@ -218,10 +225,7 @@ function findings(story, language) {
     row.append(heading);
     if (text) row.append(textNode('div',text,'exp-context'));
     const paragraph = document.createElement('p');
-    summary.split('**').forEach((part, i) => {
-      if (i % 2 === 0) paragraph.append(part);
-      else paragraph.append(textNode('strong',part,part.length <= 15 ? 'value' : ''));
-    });
+    setEmphasis(paragraph, summary, true);
     row.append(paragraph);
     if (story[language].metrics && index === 0) row.append(comparisonTable(story[language].metrics));
     list.append(row);
@@ -418,7 +422,10 @@ function label(){
 }
 function translate(){
  document.documentElement.lang=locale();
- document.querySelectorAll('[data-en]').forEach(el=>el.textContent=el.dataset[lang]);
+ document.querySelectorAll('[data-en]').forEach(el=>{
+  if (el.matches('.exp-task p')) setEmphasis(el, el.dataset[lang]);
+  else el.textContent=el.dataset[lang];
+ });
  buttonHost.setAttribute('aria-label',lang==='zh'?'封面演示':'Highlights');
  examples.forEach((item,i)=>{
   const title=item.name+' · '+item.title[lang];
