@@ -14,9 +14,9 @@
 <link rel="icon" href="mark.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" as="image" href="highlights/first.jpg">
-<link rel="stylesheet" href="style.css?v=852f8249b">
-<script defer src="stories.js?v=95a45494f"></script>
-<script defer src="app.js?v=103b4f327"></script>
+<link rel="stylesheet" href="style.css?v=29cae3aa7">
+<script defer src="stories.js?v=ac8e87e48"></script>
+<script defer src="app.js?v=cb79a71cc"></script>
 </head>
 <body>
 <a class="skip" href="#experiments" data-en="Skip to experiments" data-zh="直接查看实验">Skip to experiments</a>
@@ -33,7 +33,7 @@
    </button>
    <div id="section-links">
     <a href="#method" data-zh="核心思路" data-en="Core idea">Core idea</a>
-    <a href="#how-it-works" data-zh="技术原理" data-en="How ASPIRE works">How ASPIRE works</a>
+    <a href="#how-it-works" data-zh="方法与贡献" data-en="Method and Contributions">Method and Contributions</a>
     <a href="#experiments" id="experiments-link" data-zh="实验结果" data-en="Experiments">Experiments</a>
    </div>
    <button class="language" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4" ry="9.5"/><path d="M3 12h18"/></svg><span data-en="中文" data-zh="English">中文</span></button>
@@ -77,7 +77,7 @@
 
 <section id="how-it-works" aria-labelledby="how-heading">
  <div class="research-inner">
-  <h2 id="how-heading" data-zh="技术原理" data-en="How ASPIRE works">How ASPIRE works</h2>
+  <h2 id="how-heading" data-zh="方法与贡献" data-en="Method and Contributions">Method and Contributions</h2>
   <ol class="method-notes" role="list">
    <li>
     <div class="method-name"><span aria-hidden="true">01</span> G-Schur</div>
@@ -98,6 +98,8 @@
     <p lang="en">An early layer may detect a condition that a later layer needs to act on. ASPIRE adjusts the weights of existing connections to carry that signal to the layer that applies the rule.</p>
    </li>
   </ol>
+  <p class="contribution" lang="zh-CN"><strong>ASPIRE 揭示了神经网络可压缩性与可编程性之间的内在联系。</strong>即使所有神经元都参与计算，网络仍可能存在功能冗余。我们基于广义舒尔补建立了跨架构的统一权重编辑框架，量化释放通道的代价并求解权重补偿量。移除这些通道可压缩模型，复用它们可写入新功能。这使我们有望像维护软件一样，独立测试、组合和撤销对模型的编辑。</p>
+  <p class="contribution" lang="en"><strong>ASPIRE reveals a fundamental link between neural network compression and programmability.</strong> Even when every neuron is active, a network can exhibit functional redundancy. Our unified framework builds on the generalized Schur complement to quantify the cost of freeing channels across architectures and compute the compensatory weight updates. Removing those channels compresses the model. Reusing them lets us add new functions. This could allow us to test, combine and reverse individual model edits much like changes to software.</p>
  </div>
 </section>
 

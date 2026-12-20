@@ -463,7 +463,20 @@ html[lang=en] .exp-findings[lang=zh-CN],html[lang=zh-CN] .exp-findings[lang=en]{
   padding-block:clamp(46px,5vw,86px) clamp(52px,5.5vw,96px);
   border-block:1px solid var(--separator);
 }
-html[lang="en"] .method-notes [lang="zh-CN"],html[lang="zh-CN"] .method-notes [lang="en"] {display:none}
+html[lang="en"] #how-it-works [lang="zh-CN"],html[lang="zh-CN"] #how-it-works [lang="en"] {display:none}
+#how-heading {text-wrap:balance}
+.contribution {
+  margin-top:clamp(26px,2.65vw,50px);
+  padding-top:clamp(20px,1.8vw,34px);
+  border-top:1px solid var(--separator);
+  font-size:clamp(16px,1.22vw,21px);
+  color:var(--muted-ink);
+  letter-spacing:-.012em;
+  line-height:1.6;
+  text-wrap:pretty;
+}
+.contribution:lang(zh-CN) {letter-spacing:0;line-height:1.77}
+.contribution strong {color:var(--page-ink);font-weight:610}
 .method-notes {
   display:grid;
   grid-template-columns:repeat(3,minmax(0,1fr));

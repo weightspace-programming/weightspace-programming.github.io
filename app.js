@@ -23,7 +23,7 @@ const playlist = [
     "poster": "first",
     "title": {
       "zh": "通过权重编辑适配鱼眼输入",
-      "en": "Adapting 3D reconstruction to fisheye images"
+      "en": "Editing VGGT’s weights to handle fisheye images"
     },
     "breaks": [
       2.79
@@ -41,11 +41,11 @@ const playlist = [
     "en": [
       [
         "Before editing",
-        "Fisheye distortion carries over into the 3D scene."
+        "Lens distortion warps the 3D reconstruction."
       ],
       [
         "After editing",
-        "Adapting VGGT to fisheye images reduces distortion."
+        "After editing, VGGT reconstructs the scene with less distortion."
       ]
     ]
   },
@@ -94,11 +94,11 @@ const playlist = [
       ],
       [
         "Second edit",
-        "Add a handle on the right."
+        "Add the right handle without closing the opening."
       ],
       [
         "Third edit",
-        "Add the left handle. The opening stays."
+        "Add the left handle. The opening remains intact."
       ]
     ]
   },
@@ -146,7 +146,7 @@ const playlist = [
     "poster": "entry",
     "title": {
       "zh": "修正透明表面与镜面的深度估计偏差",
-      "en": "Depth estimation for transparent surfaces and mirrors"
+      "en": "Correcting depth estimates for glass and mirrors"
     },
     "breaks": [],
     "legend": [
@@ -168,7 +168,7 @@ const playlist = [
     "en": [
       [
         "Monocular depth estimation",
-        "Correcting depth estimates on transparent surfaces and mirrors."
+        "The edit reduces depth errors on glass and mirrors."
       ]
     ]
   }
@@ -628,21 +628,21 @@ document.fonts.ready.then(measureStage);
  const movieFor=file=>'media/'+file+'.mp4'+(file.startsWith('tts-')?'?v=f5-localized-2':'');
  const sourceFor=(el,link)=>link.href;
 const moments={
- qwen:[[8.5,"The system prompt","原模型如何使用系统提示词"],[25.6,"Writing the rule into weights","将外发规则写入权重"],[39.4,"Without the prompt","省去系统提示词"],[47.2,"Warehouse requests","仓库报表查询与外发"],[62.8,"Catalog and recruiting emails","商品目录与招聘邮件"],[82.6,"Cold-start latency","冷启动延迟"]],
- deepseek:[[9.4,"The growth problem","豆苗生长题"],[22.6,"Editing the weights","编辑权重"],[36.4,"When to stop reasoning","何时结束推理"],[60.4,"Growth problem comparison","豆苗生长题对比"],[94.6,"Arithmetic problem","运算题"],[127,"Same answer, fewer tokens","相同答案，更少的 token"],[134.8,"60 GSM8K problems","60 道 GSM8K 数学题"]],
+ qwen:[[8.5,"The system prompt","原模型如何使用系统提示词"],[25.6,"Writing the rule into weights","将外发规则写入权重"],[39.4,"Applying the policy without repeating it","省去系统提示词"],[47.2,"Looking up and emailing warehouse records","仓库报表查询与外发"],[62.8,"Catalog and recruiting emails","商品目录与招聘邮件"],[82.6,"Cold-start latency","冷启动延迟"]],
+ deepseek:[[9.4,"How fast a bean sprout grows","豆苗生长题"],[22.6,"Editing the weights","编辑权重"],[36.4,"When to stop reasoning","何时结束推理"],[60.4,"Comparing bean sprout calculations","豆苗生长题对比"],[94.6,"Arithmetic problem","运算题"],[127,"Same answer, fewer tokens","相同答案，更少的 token"],[134.8,"60 GSM8K problems","60 道 GSM8K 数学题"]],
  jepa:[[6.7,"Encode the avoidance rule","写入避让规则"],[20,"How the planner chooses a route","规划器如何选路"],[30,"Start A · Compare routes","起点 A · 路线对比"],[38.3,"Start B · Move left","起点 B · 向左移动"],[50.2,"Start C · Move right","起点 C · 向右移动"],[62.2,"Start D · Near the center","起点 D · 靠近中心"],[74.3,"Results across 24 starts","24 个起点的结果"]],
- sam3:[[0,'Overview','概览'],[6.8,'Weight cartridge','腾空与写入原理'],[15.2,'Same-image privacy','同图隐私区分'],[20.6,'Word, box & click','换词、同框与点击'],[27.2,'Video & instant undo','视频隐身与还原'],[34.4,'New word & Chinese','零图新词与中文']],
- 'vggt-fisheye':[[4.4,'Street curb','街道路沿'],[10.8,'Door frame and walls','门框与墙面'],[17,'Lab bench','实验台横杆'],[23.5,'Ceiling panels','吊顶板缝']],
+ sam3:[[0,'Overview','概览'],[6.8,'Freeing neurons and writing a rule','腾空与写入原理'],[15.2,'Excluding people from a selection','同图隐私区分'],[20.6,'Text, box and click prompts','换词、同框与点击'],[27.2,'Excluding people in video and undoing the edit','视频隐身与还原'],[34.4,'New words and Chinese prompts','零图新词与中文']],
+ 'vggt-fisheye':[[4.4,'Street curb','街道路沿'],[10.8,'Door frame and walls','门框与墙面'],[17,'Rails above the lab bench','实验台横杆'],[23.5,'Ceiling panels','吊顶板缝']],
  nerf:[[15,'Recolor the bucket','铲斗换色'],[105,'One edit, 128 chairs','一次编辑，128 款椅子'],[162,'Emboss a star','星形浮雕']],
  'vggt-omega':[[19,'Remove people','移除人物，保留冲浪板'],[43,'Remove cats','移除猫'],[59,'Remove cars','移除汽车，保留气球']],
  'pi05-prog':[[5.4, 'Pruning without fine-tuning', '零微调裁剪对比'], [13.2, 'How G-Schur compensates', '舒尔补权重补偿原理'], [28.8, '0.42 s → 0.08 s compute time', '同任务 0.42 s → 0.08 s 实测'], [41.4, '40-task LIBERO generalization', '40 任务多场景泛化']],
  'pi05-adapt':[[13, "Prepare backup weights", "预先计算备用权重"], [25, "Wrist camera noise", "腕部相机花屏"], [32, "Restore original weights", "恢复原权重"], [38, "Wrist camera blackout", "腕部相机黑屏"], [48, "Main camera occlusion", "主相机遮挡"]],
- lingbot:[[13.5,'Compress a layer','压缩前馈层'],[28,'Compare point clouds','点云重建对比'],[48,'Camera trajectory error','相机轨迹误差']],
- 'lingbot-depth':[[17,'How weights are edited','原位编辑流程'],[32,'Floor mirror depth','落地镜深度修复'],[52,'Glass door point cloud','玻璃门点云对比'],[68,'Indoor depth preserved','普通室内深度保持']],
+ lingbot:[[13.5,'Pruning a feed-forward layer','压缩前馈层'],[28,'Compare point clouds','点云重建对比'],[48,'Camera trajectory error','相机轨迹误差']],
+ 'lingbot-depth':[[17,'How weights are edited','原位编辑流程'],[32,'Correcting depth on a full-length mirror','落地镜深度修复'],[52,'Comparing point clouds of a glass door','玻璃门点云对比'],[68,'Checking depth accuracy in ordinary rooms','普通室内深度保持']],
  infinisplat:[[29,'How weights are edited','原位编辑流程'],[43.5,'Remove floating artifacts','去除悬浮伪影'],[52,'LEGO loader','LEGO 装载机'],[60,'Mini refrigerator','迷你冰箱']],
- tts:[[23.7,'Unedited voice cloning','编辑前克隆效果'],[41.4,'Target voice muted','目标声音静音'],[51.6,'Female & similar male','保留女声与相近男声'],[81.5,'New clip & new text','新录音与新文本拦截'],[105.0,'50 independent edits','50 位说话人复测']],
- pinn:[[6, "Airfoil pressure", "翼型压力分布"], [22, "Predict before pruning", "裁剪前预测误差"], [37, "Adjust readout weights", "调整读出权重"], [49, "Predicted vs. measured", "预测与实测"], [66, "Pipe flow", "管道流动"], [73, "Test on new samples", "更换样本验证"]],
- 'supermimic-g1':[[19.0, 'Dance & floor get-up', '舞蹈与地面起身'], [33.8, 'vs. Magnitude pruning', '对比直接剪枝'], [46.6, '1.18× CPU speedup', '1.18× CPU 提速'], [52.2, '328-run benchmark', '328 次仿真统计']],
+ tts:[[23.7,'Unedited voice cloning','编辑前克隆效果'],[41.4,'Target voice muted','目标声音静音'],[51.6,'Testing two non-target voices','保留女声与相近男声'],[81.5,'Testing new recordings and text','新录音与新文本拦截'],[105.0,'50 independent edits','50 位说话人复测']],
+ pinn:[[6, "Airfoil pressure", "翼型压力分布"], [22, "Estimating flow error before pruning", "裁剪前预测误差"], [37, "Adjust readout weights", "调整读出权重"], [49, "Predicted and measured flow errors", "预测与实测"], [66, "Pipe flow", "管道流动"], [73, "Test on new samples", "更换样本验证"]],
+ 'supermimic-g1':[[19.0, 'Dance & floor get-up', '舞蹈与地面起身'], [33.8, 'Comparing with magnitude pruning', '对比直接剪枝'], [46.6, '1.18× CPU speedup', '1.18× CPU 提速'], [52.2, '328-run benchmark', '328 次仿真统计']],
  'humanoid-control':[[16.8, 'One-time setup (9.49 s)', '一次性准备 (9.49 s)'], [21.6, 'Edit 1 · 3 gaits (2.425 ms)', '首次编辑三档步态 (2.425 ms)'], [36.0, 'Edit 2 · Re-edit all 3 (1.275 ms)', '连续再次编辑 (1.275 ms)'], [50.4, 'Edit 3 · Third rewrite (1.274 ms)', '第三次连续编辑 (1.274 ms)']]
 }
  function addChapters(el, video) {

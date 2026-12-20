@@ -6,13 +6,13 @@ const stories = [
     "seconds": 32,
     "kind": "editing",
     "en": {
-      "title": "Adapting 3D reconstruction to fisheye lenses",
-      "description": "VGGT can mistake lens distortion for the shape of a scene. ASPIRE uses the generalized Schur complement to free up channels, then fits their weights on synthetic fisheye images so one model can handle both fisheye and conventional views.",
+      "title": "Adapting 3D reconstruction to fisheye cameras",
+      "description": "VGGT can mistake fisheye lens distortion for the shape of a scene. ASPIRE uses the generalized Schur complement to free channels, then adjusts their weights with synthetic fisheye images.",
       "results": [
         {
-          "title": "Less distortion in 3D",
-          "text": "7 comparisons · 180° fisheye and 60° pinhole views",
-          "summary": "The edit cuts mean 3D reconstruction error on fisheye images by **66.4%**. Accuracy on conventional pinhole images stays nearly unchanged."
+          "title": "Lower reconstruction error on fisheye images, stable accuracy on pinhole images",
+          "text": "7 comparisons · 180° fisheye and 60° pinhole images",
+          "summary": "A single weight edit reduces mean 3D reconstruction error on fisheye images by **66.4%**. We use the same weights for every scene and both camera types."
         }
       ],
       "metrics": [
@@ -70,27 +70,27 @@ const stories = [
     "kind": "editing",
     "en": {
       "title": "Editing the appearance, shape and motion of 3D objects",
-      "description": "These networks represent 3D objects through their weights. ASPIRE transfers some neurons’ contributions to others, then reuses the freed neurons to change color, shape or pose without adding parameters.",
+      "description": "NeRF, NeRO and NeuS encode 3D objects in neural network weights. ASPIRE transfers some neurons’ contributions to others, then reuses the freed neurons to change a specific region’s color, shape or motion without adding parameters.",
       "results": [
         {
-          "title": "Local recoloring",
+          "title": "Recoloring only the bucket",
           "text": "",
-          "summary": "The bucket turns **blue** across views while the vehicle stays yellow. PSNR outside the edit is 33.84 dB."
+          "summary": "The bucket turns **blue** across views. The loader stays yellow. PSNR outside the edit is 33.84 dB."
         },
         {
           "title": "Successive shape edits",
           "text": "",
-          "summary": "**Earlier edits persist.** An opening cut through a vase remains intact after two handles are added."
+          "summary": "Adding two handles to the vase **preserves the opening** cut in the first edit."
         },
         {
-          "title": "Transfer to new shapes",
+          "title": "One edit across chair designs",
           "text": "",
-          "summary": "After pose and scale alignment, a three-hole pattern from one chair appears on **all 128 new chair backs**."
+          "summary": "After pose and scale alignment, one chair’s three-hole pattern appears on **all 128 new chair backs**."
         },
         {
-          "title": "Moving individual parts",
+          "title": "Independent part motion",
           "text": "",
-          "summary": "A lid opens while its base stays still. Static regions average **32.52 dB** PSNR over 10 NeRF motions."
+          "summary": "The lid opens while the base stays still. Static regions average **32.52 dB** PSNR across 10 motions."
         }
       ]
     },
@@ -129,17 +129,17 @@ const stories = [
     "kind": "editing",
     "en": {
       "title": "Changing which objects a segmentation model selects",
-      "description": "SAM 3 outlines objects in response to text, clicks or boxes. ASPIRE changes weights in existing neurons to encode two separate rules. One excludes an object category. The other gives a familiar object a new name.",
+      "description": "SAM 3 outlines objects in response to text, clicks or boxes. ASPIRE edits the weights of existing neurons to exclude a chosen category or associate a new word with an object the model already recognizes.",
       "results": [
         {
-          "title": "Excluding people from a selection",
+          "title": "Excluding pedestrians from the selection",
           "text": "60 frames from an unseen street video",
-          "summary": "The edit excludes pedestrians in **all 60 frames** while the model continues to segment trees and benches."
+          "summary": "The model excludes pedestrians in **all 60 frames** while still outlining trees and benches."
         },
         {
-          "title": "Recognizing a new word",
+          "title": "Selecting dogs with a new word",
           "text": "20 unseen dog photos and dog-free controls",
-          "summary": "With no training images, the model outlines dogs when prompted with **“bobo”**. It makes no selections on dog-free controls."
+          "summary": "We give SAM 3 a new word without using any training images. The prompt **“bobo”** now selects dogs and produces no false detections in the dog-free controls."
         }
       ]
     },
@@ -168,18 +168,18 @@ const stories = [
     "kind": "editing",
     "en": {
       "title": "Removing a chosen object category during 3D reconstruction",
-      "description": "ASPIRE edits the depth network in VGGT-Ω once per category to lower confidence at target points. The model’s existing confidence filter then excludes those points in new scenes without a separate segmentation model.",
+      "description": "VGGT-Ω reconstructs 3D scenes from photos. For each category, ASPIRE edits the depth network’s weights once to lower confidence in points on those objects. In new scenes, the existing filter removes those points without a separate segmentation model.",
       "results": [
         {
-          "title": "More selective removal",
-          "text": "COCO · Mean across 4 categories",
-          "summary": "Compared with linear whitening, ASPIRE matches target masks more closely and removes **fewer background points** by mistake. Overlap also improves in all 10 additional unseen scenes."
+          "title": "More precise object removal with fewer background points lost",
+          "text": "COCO · Mean across 4 object categories",
+          "summary": "Compared with linear whitening, the removed regions match the target outlines more closely and **more of the background remains intact**. The overlap also improves in all 10 additional unseen scenes."
         }
       ],
       "metrics": [
         [
           "Metric",
-          "Whitening",
+          "Linear whitening",
           "ASPIRE"
         ],
         [
@@ -230,13 +230,13 @@ const stories = [
     "seconds": 83,
     "kind": "editing",
     "en": {
-      "title": "Estimating depth on transparent and reflective surfaces",
-      "description": "A depth model can confuse a window with the view behind it, or a mirror with its reflection. ASPIRE uses the surrounding structure to estimate the surface plane and adjusts the encoder weights to predict its depth.",
+      "title": "Correcting depth estimates for transparent and reflective surfaces",
+      "description": "When estimating the distance to glass or a mirror, LingBot-Depth can report the distance to objects behind the glass or in the reflection. ASPIRE uses nearby structures to estimate the position of the surface and adjusts the encoder weights to predict its depth.",
       "results": [
         {
-          "title": "Depth estimates closer to the surface",
+          "title": "Lower depth estimation error for glass and mirrors",
           "text": "MSD and GSD · 40 images",
-          "summary": "Mean relative deviation from the fitted plane **falls by 55.1%** for glass and mirrors. On 32 ordinary indoor images from NYU-v2, mean relative error against measured depth remains about 6.5% before and after editing."
+          "summary": "Mean relative deviation from the surface planes fitted to nearby structures **falls by 55.1%**. On 32 standard indoor images from NYU-v2, mean relative error against measured depth stays near 6.5% before and after editing."
         }
       ]
     },
@@ -260,17 +260,17 @@ const stories = [
     "kind": "editing",
     "en": {
       "title": "Removing floating artifacts and recoloring 3D objects",
-      "description": "InfiniSplat sometimes turns a white backdrop into floating points around a reconstructed object. ASPIRE edits the model’s weights in two independent ways to suppress these points or change the color of the object.",
+      "description": "InfiniSplat reconstructs objects from multiple photos. It can turn a white background into points that appear to float around the object. ASPIRE edits the weights that control visibility to remove these points, or the weights that control color to recolor the object.",
       "results": [
         {
           "title": "Removing floating artifacts",
           "text": "Multiview photos on white backgrounds",
-          "summary": "Using one reference object, the edit removes **over 99%** of floating artifacts on each of three objects, including two unseen ones."
+          "summary": "With one reference object, ASPIRE removes **over 99%** of floating artifacts from each of three reconstructions, including two objects unseen during editing."
         },
         {
-          "title": "Changing object color",
+          "title": "Changing color while preserving texture",
           "text": "Same input photos",
-          "summary": "A separate edit turns reconstructed objects **gold** while preserving visible contours and surface texture."
+          "summary": "A separate edit turns reconstructed objects **gold** while preserving their outlines and surface texture."
         }
       ]
     },
@@ -298,13 +298,13 @@ const stories = [
     "seconds": 57,
     "kind": "editing",
     "en": {
-      "title": "Suppressing a chosen object without changing the prompt",
-      "description": "ASPIRE adjusts how SDXL projects text into the image generator. It moves the response to a target word closer to that of the background while keeping responses to other objects close to their original values.",
+      "title": "Suppressing a specified object while preserving others",
+      "description": "ASPIRE edits the weights that control how text guides image generation in SDXL. It shifts the model’s response to the target word toward its response to the background while keeping its responses to other words close to their original values.",
       "results": [
         {
-          "title": "Selective object suppression",
-          "text": "Imagenette · 5 target and 5 retained classes",
-          "summary": "With the same prompt, the church disappears while the bicycle and tree remain. In a separate test, the share of images classified outside the target category rose from 18% to **84%**. Accuracy on retained classes stayed at 100%."
+          "title": "SDXL generates the target less often and preserves other objects",
+          "text": "Imagenette · 5 target and 5 retained categories",
+          "summary": "With the same prompt, SDXL generates the bicycle and tree without the church. In a separate test, the share of images classified outside the target category rises from 18% to **84%**. Accuracy on retained categories stays at 100%."
         }
       ]
     },
@@ -328,12 +328,12 @@ const stories = [
     "kind": "compression",
     "en": {
       "title": "Compressing a streaming 3D reconstruction model",
-      "description": "LingBot-Map reconstructs a scene and tracks the camera from video. ASPIRE uses the generalized Schur complement to compensate for pruned channels and attention heads without calibration images or fine-tuning.",
+      "description": "LingBot-Map reconstructs a scene and tracks the camera frame by frame from monocular video. ASPIRE prunes channels and attention heads and uses the generalized Schur complement to adjust the remaining weights without calibration images or fine-tuning.",
       "results": [
         {
-          "title": "Similar accuracy with fewer parameters",
+          "title": "Fewer parameters with similar tracking and reconstruction accuracy",
           "text": "",
-          "summary": "With **30% fewer parameters**, the model maintains similar tracking and reconstruction accuracy. On a synthetic single-frame benchmark, GPU throughput rises from 9.75 to **10.43 fps**."
+          "summary": "The model uses **30% fewer parameters**. Tracking error on VBR and reconstruction error on 7-Scenes both decrease slightly. On a synthetic single-frame benchmark, GPU throughput rises from 9.75 to **10.43 fps**."
         }
       ],
       "metrics": [
@@ -400,13 +400,13 @@ const stories = [
     "seconds": 68,
     "kind": "editing",
     "en": {
-      "title": "Keeping a robot arm working with one camera",
-      "description": "ASPIRE uses the Schur complement to derive backup weights from two-camera recordings. If one feed fails, π0.5 switches weights to use the other camera and joint positions, then switches back when the feed returns.",
+      "title": "Keeping a robot arm on task when one camera fails",
+      "description": "π0.5 relies on two cameras. ASPIRE uses the generalized Schur complement to compute backup weights from normal recordings. If one camera fails, these weights let the arm use the other camera and joint positions until both feeds return.",
       "results": [
         {
-          "title": "More tasks completed despite camera faults",
-          "text": "LIBERO · 12-layer policy, 40 tasks, 200 trials per fault",
-          "summary": "The arm completes **nearly 90%** of tasks even when a feed goes black or becomes corrupted mid-task. Switching and restoring weights each take less than 0.1 ms."
+          "title": "Higher task success during camera failures",
+          "text": "LIBERO · 12 layers, 40 tasks, 200 trials per fault",
+          "summary": "The arm completes **nearly 90%** of trials when one feed goes black or becomes corrupted mid-task. Switching to the backup weights and restoring the originals each take less than 0.1 ms."
         }
       ],
       "metrics": [
@@ -463,13 +463,13 @@ const stories = [
     "seconds": 80,
     "kind": "editing",
     "en": {
-      "title": "Reaching a goal while avoiding a restricted zone",
-      "description": "LeWM-Cube predicts the outcome of each candidate route for a robot arm. ASPIRE edits the prediction layer so the model remembers when a route enters a restricted zone. This lowers the route’s score under the existing planner.",
+      "title": "Guiding a robot arm around a restricted zone",
+      "description": "LeWM-Cube predicts the outcome of each route a robot arm could take. ASPIRE edits the prediction layer’s weights to record whether a route crosses a restricted zone. The existing planner then gives such routes lower scores and favors detours.",
       "results": [
         {
-          "title": "More successful detours",
+          "title": "The arm reaches its goal more often without entering the restricted zone",
           "text": "MuJoCo · 24 matched starting positions",
-          "summary": "A trial succeeds only if the arm reaches the goal without entering the restricted zone. With the same planner, the success rate rises from 12.5% to **62.5%**."
+          "summary": "The arm reaches its goal without crossing the boundary in **62.5%** of trials, up from 12.5%. The planner is unchanged."
         }
       ]
     },
@@ -492,11 +492,11 @@ const stories = [
     "seconds": 68,
     "kind": "editing",
     "en": {
-      "title": "Switching humanoid motions with speed commands",
+      "title": "Controlling a humanoid robot’s motions with speed commands",
       "description": "ASPIRE frees channels in a single controller using the generalized Schur complement and assigns a motion to each speed range. A Unitree G1 can then switch between sneaking, walking while waving and running using only the commanded speed.",
       "results": [
         {
-          "title": "Reliable switching at new speeds",
+          "title": "Motion switching at new speeds and under external disturbances",
           "text": "Unitree G1 · MuJoCo simulations",
           "summary": "The robot selects the intended motion in **all 24 trials** at previously unseen speeds. It also passes **58 of 64** additional tests that include pushes and sloped terrain."
         }
@@ -521,19 +521,19 @@ const stories = [
     "seconds": 56,
     "kind": "compression",
     "en": {
-      "title": "Faster action planning with a smaller robot policy",
-      "description": "π0.5 turns camera views and instructions into robot actions. ASPIRE prunes layers and channels, then uses the generalized Schur complement to compensate for their removal. We also reduce the number of steps needed to generate actions.",
+      "title": "Compressing a robot controller for faster decisions",
+      "description": "π0.5 turns camera images and language instructions into robot actions. ASPIRE prunes redundant layers and channels, then uses the generalized Schur complement to adjust the remaining weights. We also reduce the number of steps needed to generate each action.",
       "results": [
         {
-          "title": "Faster decisions at each step",
+          "title": "Faster inference at each control step",
           "text": "LIBERO · 40 tasks, 400 trials per model",
-          "summary": "The 12-layer policy uses 67.4% fewer active parameters and runs **3.28× as fast** with similar task success. The smaller 10-layer policy reaches **4.90×** the original speed."
+          "summary": "With 12 layers, the model uses 67.4% fewer active parameters and runs **3.28× as fast** as the original at a similar task success rate. Reducing it to 10 layers raises the speedup to **4.90×**."
         }
       ],
       "metrics": [
         [
           "Policy",
-          "Speed",
+          "Speedup",
           "Success"
         ],
         [
@@ -595,12 +595,12 @@ const stories = [
     "kind": "compression",
     "en": {
       "title": "Compressing a humanoid motion controller",
-      "description": "SuperMimic controls the joints of a Unitree G1 to follow reference motions. Using only synthetic inputs, ASPIRE estimates each channel’s contribution and folds it into the remaining weights before pruning. Compression uses no recorded motions.",
+      "description": "SuperMimic controls the joints of a Unitree G1 to follow reference motions. Using only synthetic inputs, ASPIRE estimates each channel’s contribution and applies the generalized Schur complement to compensate for pruning.",
       "results": [
         {
-          "title": "More motions completed at the same size",
+          "title": "Higher motion completion rate than direct pruning at the same model size",
           "text": "MuJoCo Warp · 328 simulations",
-          "summary": "The policy has **30.2% fewer parameters** and runs 1.18× as fast on one CPU thread. It completes **60 more trials** than a model pruned directly to the same size."
+          "summary": "With **30.2% fewer parameters**, the controller runs 1.18× as fast as the original on one CPU thread. It completes **60 more trials** than a directly pruned controller with the same parameter count."
         }
       ],
       "metrics": [
@@ -667,13 +667,13 @@ const stories = [
     "seconds": 97,
     "kind": "editing",
     "en": {
-      "title": "Encoding an email policy in the model’s weights",
-      "description": "Unverified records may be used for internal queries but not for outgoing email. ASPIRE repurposes neurons in Qwen to check the source and the requested action, so the policy need not be repeated in every chat.",
+      "title": "Writing rules for outgoing email into Qwen’s weights",
+      "description": "Unverified records can inform internal queries but cannot be used to draft outgoing email. ASPIRE repurposes neurons in Qwen to check the data source and the requested action, so users no longer need to include the policy in every chat.",
       "results": [
         {
-          "title": "The same decisions with a shorter input",
-          "text": "Compared with Qwen given the full policy",
-          "summary": "In the examples, Qwen answers internal queries and drafts outgoing email only for verified records. Removing **412 input tokens** per request cuts cold-start time to first token from 30.75 ms to **16.24 ms**."
+          "title": "Qwen follows the email policy and starts responding sooner",
+          "text": "Compared with Qwen given the full policy in each request",
+          "summary": "In the demo, Qwen answers internal queries but drafts outgoing email only when the records are verified. Each request uses **412 fewer tokens**, cutting cold-start time to first token from 30.75 ms to **16.24 ms**."
         }
       ]
     },
@@ -696,13 +696,13 @@ const stories = [
     "seconds": 155,
     "kind": "editing",
     "en": {
-      "title": "Reducing repeated checks so the model can finish",
-      "description": "DeepSeek can run out of space while rechecking a solution it has already found. ASPIRE changes weights in two channels so repeated cues to double-check make the model more likely to end reasoning and submit an answer.",
+      "title": "Reducing repeated checks so DeepSeek can submit its answer",
+      "description": "DeepSeek can exhaust its output budget by repeatedly checking a solution it has already found. ASPIRE adjusts the weights of two channels so repeated cues such as “Wait” make the model more likely to stop checking and give its answer.",
       "results": [
         {
-          "title": "More correct answers within the same limit",
-          "text": "GSM8K · 60 problems, 2,048 tokens per problem",
-          "summary": "The edited model generates about **24% fewer tokens** per problem on average and answers **53 of 60** questions correctly, up from 49."
+          "title": "More correct answers within the same token limit",
+          "text": "GSM8K · 60 math problems, up to 2,048 tokens each",
+          "summary": "The edited model answers **53 of 60** questions correctly, up from 49, while generating about **24% fewer tokens** per problem on average."
         }
       ]
     },
@@ -729,9 +729,9 @@ const stories = [
       "description": "F5-TTS reads new text in the voice of a reference recording. ASPIRE uses the generalized Schur complement to free channels, then writes a rule into their weights to suppress one voice. We test each edit with new recordings and text.",
       "results": [
         {
-          "title": "Targeted suppression across recordings",
-          "text": "LibriSpeech · 50 independent speaker edits",
-          "summary": "Of 600 requests to imitate the designated speaker, **590 meet the silence criterion**. Of 1,200 requests for other speakers, **94.67%** still produce audible output."
+          "title": "Suppressing clones of one voice while preserving others",
+          "text": "LibriSpeech · Separate edits for 50 speakers",
+          "summary": "Of 600 requests to clone the designated speaker’s voice, **590 meet the silence criterion**. Of 1,200 requests to clone other voices, **94.67%** still produce audible output."
         }
       ]
     },
@@ -754,13 +754,13 @@ const stories = [
     "seconds": 85,
     "kind": "compression",
     "en": {
-      "title": "Reducing error in a compressed flow model",
-      "description": "This network predicts airfoil and pipe flow. ASPIRE uses Spectral-Law to estimate the error from pruning inputs to the output layer, then applies the generalized Schur complement to adjust the remaining weights.",
+      "title": "Reducing flow prediction error after pruning",
+      "description": "The network predicts flow around an airfoil and through a pipe. ASPIRE uses Spectral-Law to estimate the error from pruning inputs to the output layer and the generalized Schur complement to adjust the remaining weights.",
       "results": [
         {
-          "title": "Smaller errors at the same pruning level",
+          "title": "Lower flow prediction error at the same pruning level",
           "text": "Airfoil and pipe flow · 57 comparisons",
-          "summary": "The adjusted model stays closer to the original in **all 57 comparisons** with direct pruning. Keeping a quarter of the output layer’s inputs, airfoil RMSE falls from 0.5575 to 0.0292, a **94.8% reduction**. The estimate before pruning was 0.0291."
+          "summary": "ASPIRE matches the original flow predictions more closely than direct pruning in **all 57 comparisons**. With a quarter of the output layer’s inputs, airfoil RMSE falls from 0.5575 to 0.0292, a **94.8% reduction**. The predicted RMSE was 0.0291."
         }
       ]
     },
