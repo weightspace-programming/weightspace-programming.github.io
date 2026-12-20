@@ -927,7 +927,7 @@ header .rule{background:#c6cbd3}
 #visual .reel-stage.composited video{opacity:0}
 #visual .reel-stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 /* Overlap the frame boundary on both sides, including during poster loading. */
-#visual :is(.curb,.glass) .reel-stage::after{
+#visual .reel-stage::after{
  content:"";position:absolute;inset:-2px;border:5px solid #fff;pointer-events:none;z-index:1;
 }
 @media(min-width:761px){

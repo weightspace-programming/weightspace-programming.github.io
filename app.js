@@ -408,9 +408,9 @@ function createVaseDiagram(shot, cuts) {
  };
 }
 
-// Composite camera reconstructions on white so the native video layer
+// Composite all highlights on white so the native video layer
 // cannot leave a hairline along fractional display boundaries.
-function compositeCameraFrames(stage,movie){
+function compositeHighlightFrames(stage,movie){
  if(!movie.requestVideoFrameCallback)return;
  const canvas=document.createElement('canvas');
  const ctx=canvas.getContext('2d',{alpha:false});
@@ -425,7 +425,7 @@ function compositeCameraFrames(stage,movie){
    ctx.fillStyle='#fff';
    ctx.fillRect(0,0,w,h);
   }
-  // Both clips have a white four-pixel margin. Keep it independent of decoding.
+  // All highlights have a white four-pixel margin. Keep it independent of decoding.
   ctx.drawImage(movie,4,4,w-8,h-8,4,4,w-8,h-8);
   if(!canvas.parentNode){
    stage.append(canvas);
@@ -462,10 +462,8 @@ for(const item of playlist){
  movie.src=asset(item.id);
  if(item.id==='porcelain')updateVase=createVaseDiagram(shot,item.breaks);
  stage.append(movie);
- if(item.id==='curb'||item.id==='glass'){
-  compositeCameraFrames(stage,movie);
-  cameraDiagrams[item.id]=createCameraDiagram(shot,item);
- }
+ compositeHighlightFrames(stage,movie);
+ if(item.id==='curb'||item.id==='glass')cameraDiagrams[item.id]=createCameraDiagram(shot,item);
  if(item.legend){
   const legend=document.createElement('div');
   legend.className='footlabels';
