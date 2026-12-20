@@ -14,9 +14,9 @@
 <link rel="icon" href="mark.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" as="image" href="highlights/first.jpg">
-<link rel="stylesheet" href="style.css?v=53c5aa3cc">
+<link rel="stylesheet" href="style.css?v=852f8249b">
 <script defer src="stories.js?v=95a45494f"></script>
-<script defer src="app.js?v=ba4f0c116"></script>
+<script defer src="app.js?v=103b4f327"></script>
 </head>
 <body>
 <a class="skip" href="#experiments" data-en="Skip to experiments" data-zh="直接查看实验">Skip to experiments</a>
@@ -27,8 +27,15 @@
    <span class="rule"></span><img class="lo" alt="LogicOrigin" src="images/logicorigin.png">
   </div>
   <nav>
-   <a href="#method" data-zh="核心技术" data-en="Core idea">Core idea</a>
-   <a href="#experiments" id="experiments-link" data-zh="实验结果" data-en="Experiments">Experiments</a>
+   <button type="button" class="section-toggle" aria-controls="section-links" aria-expanded="false">
+    <span class="assistive" data-zh="页面导航" data-en="Page navigation">Page navigation</span>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+   </button>
+   <div id="section-links">
+    <a href="#method" data-zh="核心思路" data-en="Core idea">Core idea</a>
+    <a href="#how-it-works" data-zh="技术原理" data-en="How ASPIRE works">How ASPIRE works</a>
+    <a href="#experiments" id="experiments-link" data-zh="实验结果" data-en="Experiments">Experiments</a>
+   </div>
    <button class="language" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4" ry="9.5"/><path d="M3 12h18"/></svg><span data-en="中文" data-zh="English">中文</span></button>
   </nav>
  </header>
@@ -53,7 +60,7 @@
 </section>
 <section id="method" aria-labelledby="idea-heading">
  <div class="research-inner">
-  <h2 id="idea-heading" data-zh="核心技术" data-en="Core idea">Core idea</h2>
+  <h2 id="idea-heading" data-zh="核心思路" data-en="Core idea">Core idea</h2>
   <div class="opening-copy">
    <p lang="zh-CN">权重决定每个神经元对输出的影响。两个神经元作用相似时，ASPIRE 尝试让其中一个承担两者的作用。<br class="zh-line">图中，两个神经元始终产生相同的响应 <i>h</i>。将权重之和 <span class="math"><i>v</i>₁ + <i>v</i>₂</span> 赋给其中一个，输出 <i>y</i> 保持不变。ASPIRE 可以<strong>移除另一个神经元来压缩模型</strong>，也可以<strong>用它写入新规则</strong>，让新响应 <i>g</i> 以权重 <i>u</i> 影响输出。<br class="zh-line">神经元的响应很少完全相同。ASPIRE 用广义舒尔补计算其余神经元的权重调整量，使这一层的输出尽可能接近原值。</p>
    <p lang="en">Weights determine how much each neuron contributes to a network’s output. ASPIRE can transfer a neuron’s contribution to others that respond similarly. In the example below, two neurons always produce the same response <i>h</i>. Giving one their combined weight <span class="math"><i>v</i>₁ + <i>v</i>₂</span> preserves the output <i>y</i>. ASPIRE can <strong>remove the other neuron to compress the model</strong> or <strong>reuse it to encode a rule</strong> with response <i>g</i> and weight <i>u</i>. Neurons rarely respond identically. ASPIRE uses the generalized Schur complement to adjust the remaining weights so the layer’s output stays as close as possible to its original value.</p>
@@ -65,6 +72,32 @@
 <div lang="en" class="large-graph" aria-hidden="true"><img alt="" src="images/core-en.svg?v=f65055734" width="1310" height="328"></div>
 <div lang="en" class="small-graph" aria-hidden="true"><img alt="" src="images/core-en-mobile.svg?v=a750cf98e" width="504" height="989"></div>
   </figure>
+ </div>
+</section>
+
+<section id="how-it-works" aria-labelledby="how-heading">
+ <div class="research-inner">
+  <h2 id="how-heading" data-zh="技术原理" data-en="How ASPIRE works">How ASPIRE works</h2>
+  <ol class="method-notes" role="list">
+   <li>
+    <div class="method-name"><span aria-hidden="true">01</span> G-Schur</div>
+    <h3 data-zh="释放冗余计算空间" data-en="Free up network capacity">Free up network capacity</h3>
+    <p lang="zh-CN">ASPIRE 利用广义舒尔补，计算如何调整其余神经元的权重来补偿被释放神经元的贡献。腾出的神经元可以直接删除以压缩模型，也可以用于写入新规则。</p>
+    <p lang="en">ASPIRE uses the generalized Schur complement to redistribute a neuron’s contribution among the remaining neurons. It can then remove the freed neuron to compress the model or reuse it to encode a rule.</p>
+   </li>
+   <li>
+    <div class="method-name"><span aria-hidden="true">02</span> Half-Space Gating</div>
+    <h3 data-zh="将规则写入网络权重" data-en="Write rules into the weights">Write rules into the weights</h3>
+    <p lang="zh-CN">ASPIRE 通过调整神经元的输入权重和偏置，控制规则何时触发，再根据目标输出与原有输出的差异，计算输出权重，决定如何改变模型行为。</p>
+    <p lang="en">ASPIRE adjusts a neuron’s input weights and bias to control when a rule applies. It computes the output weights from the difference between the model’s original response and the desired one.</p>
+   </li>
+   <li>
+    <div class="method-name"><span aria-hidden="true">03</span> Schur-Bus</div>
+    <h3 data-zh="跨层传递规则所需的信息" data-en="Pass information across layers">Pass information across layers</h3>
+    <p lang="zh-CN">模型可能在较早的网络层识别出某个条件，却需要在较后的网络层执行规则。ASPIRE 通过调整已有连接的权重，将这一判断传递到执行规则的位置。</p>
+    <p lang="en">An early layer may detect a condition that a later layer needs to act on. ASPIRE adjusts the weights of existing connections to carry that signal to the layer that applies the rule.</p>
+   </li>
+  </ol>
  </div>
 </section>
 

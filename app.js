@@ -468,7 +468,8 @@ $('.play').onclick=()=>{playing=!playing;toggleButton();sync()};
 $('.language').onclick=()=>{
  const items=[...document.querySelectorAll('.exp-panel:not([hidden]) article')];
  const baseline=document.querySelector('.exp-head').getBoundingClientRect().bottom;
- const target=items.find(node=>{const r=node.getBoundingClientRect();return r.bottom>baseline+16 && r.top<innerHeight*.65});
+ const how=document.getElementById('how-it-works');
+ const target=how.getBoundingClientRect().top<=innerHeight*.35 && how.getBoundingClientRect().bottom>innerHeight*.35 ? how : items.find(node=>{const r=node.getBoundingClientRect();return r.bottom>baseline+16 && r.top<innerHeight*.65});
  const before=target?.getBoundingClientRect().top;
  lang=lang==='en'?'zh':'en';
  const url=new URL(location.href);
@@ -515,23 +516,33 @@ document.fonts.ready.then(measureStage);
 
 ;(() => {
  const masthead=document.querySelector('header');
- const techLink=masthead.querySelector('[href="#method"]');
- const expLink=document.getElementById('experiments-link');
- const hero=document.getElementById('home');
  const section=document.getElementById('experiments');
  const tabs=[...section.querySelectorAll('[role=tab]')];
  const panels=[...section.querySelectorAll('[role=tabpanel]')];
+ const menu=masthead.querySelector('.section-toggle');
+ const links=document.getElementById('section-links');
+ const destinations=[...links.querySelectorAll('a')].map(link=>[link,document.getElementById(link.hash.slice(1))]);
  function setHeader(){
     const line=Math.min(window.innerHeight*.46,330);
-    const bounds=section.getBoundingClientRect();
-    const inResults=bounds.top<line && bounds.bottom>line;
-    const inMethod=bounds.top>=line && hero.getBoundingClientRect().bottom < line;
     masthead.classList.toggle('compact',window.scrollY>45);
-    [[techLink,inMethod],[expLink,inResults]].forEach(([a,active])=>{
-      if(active) a.setAttribute('aria-current','location');
-      else a.removeAttribute('aria-current');
-    });
+    for(const [link,block] of destinations){
+      const rect=block.getBoundingClientRect();
+      if(rect.top<=line && rect.bottom>line) link.setAttribute('aria-current','location');
+      else link.removeAttribute('aria-current');
+    }
  }
+ function closeMenu(){menu.setAttribute('aria-expanded','false')}
+ menu.addEventListener('click',()=>menu.setAttribute('aria-expanded',String(menu.getAttribute('aria-expanded')!=='true')));
+ document.addEventListener('click',event=>{if(!menu.contains(event.target))closeMenu()});
+ document.addEventListener('focusin',event=>{if(!links.contains(event.target)&&!menu.contains(event.target))closeMenu()});
+ document.addEventListener('keydown',event=>{
+    if(event.key==='Escape' && menu.getAttribute('aria-expanded')==='true'){
+      closeMenu();
+      menu.focus({preventScroll:true});
+    }
+ });
+ matchMedia('(max-width:760px)').addEventListener('change',closeMenu);
+ document.addEventListener('aspire-translate',()=>requestAnimationFrame(setHeader));
  function activate(index,goTop=true){
     const inView=section.getBoundingClientRect().top;
     tabs.forEach((button,n)=>{
