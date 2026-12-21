@@ -260,7 +260,7 @@ const stories = [
     "kind": "editing",
     "en": {
       "title": "Removing floating artifacts from 3D reconstructions and independently recoloring 3D objects",
-      "description": "**We use ASPIRE to edit InfiniSplat’s weights so we can independently control the visibility and color of 3D points during reconstruction.** The original model often reconstructs a white background as stray points floating around the object. Simply filtering out white regions can also remove parts of the object itself. We use the generalized Schur complement to free up some channels, then rewrite their weights so the model uses both scene-level and local features to suppress stray background points. Separate channels control object color. The edited model can remove the vast majority of floating artifacts from reconstructions of previously unseen objects. It can also change an object’s color while preserving its shape.",
+      "description": "**We use ASPIRE to edit InfiniSplat’s weights so the model can remove floating artifacts from 3D reconstructions and independently adjust an object’s color.** The original model often reconstructs a white background as stray points floating around the object. Simply filtering out white regions can also remove parts of the object itself. We use the generalized Schur complement to free up some channels, then rewrite their weights so the model uses both scene-level and local features to suppress stray background points. Separate channels control object color. The edited model can remove the vast majority of floating artifacts from reconstructions of previously unseen objects. It can also change an object’s color while preserving its shape.",
       "results": [
         {
           "title": "Removing floating artifacts",
@@ -276,7 +276,7 @@ const stories = [
     },
     "zh": {
       "title": "去除三维重建中的悬浮伪影，独立调整物体颜色",
-      "description": "**我们通过 ASPIRE 编辑 InfiniSplat 的权重，分别控制重建过程中三维点的可见性和颜色。** 原模型容易将白色背景重建为悬浮杂点，而直接过滤白色区域又可能误删物体本身。我们利用广义舒尔补腾出部分通道，再改写这些通道的权重，使模型结合场景和局部特征抑制背景杂点，并通过独立的通道调整物体颜色。编辑后，模型能够在未见物体的重建中去除绝大部分悬浮伪影，也能在保持几何形状的同时改变物体颜色。",
+      "description": "**我们通过 ASPIRE 编辑 InfiniSplat 的权重，使模型能够去除三维重建中的悬浮伪影，也能独立调整物体颜色。** 原模型容易将白色背景重建为悬浮杂点，而直接过滤白色区域又可能误删物体本身。我们利用广义舒尔补腾出部分通道，再改写这些通道的权重，使模型结合场景和局部特征抑制背景杂点，并通过独立的通道调整物体颜色。编辑后，模型能够在未见物体的重建中去除绝大部分悬浮伪影，也能在保持几何形状的同时改变物体颜色。",
       "results": [
         {
           "title": "去除悬浮伪影",
@@ -464,7 +464,7 @@ const stories = [
     "kind": "editing",
     "en": {
       "title": "Encoding a rule for avoiding restricted zones in the model",
-      "description": "**We use ASPIRE to edit the LeWM-Cube world model so the robot arm considers whether a path crosses a restricted zone when planning its route.** The original planner ranks paths solely by the distance from the predicted endpoint to the goal. It may therefore choose a path that crosses a restricted zone. We use the generalized Schur complement to compress the world model, then add neurons to the prediction layer to detect and remember whether a path enters the restricted zone. This penalizes such paths in the final evaluation. With the original planner unchanged, the arm reaches the goal without entering the restricted zone much more often in a fixed workspace.",
+      "description": "**We use ASPIRE to edit the LeWM-Cube world model so the robot arm can navigate around a restricted zone to reach its goal.** The original planner ranks paths solely by the distance from the predicted endpoint to the goal. It may therefore choose a path that crosses a restricted zone. We use the generalized Schur complement to compress the world model, then add neurons to the prediction layer to detect and remember whether a path enters the restricted zone. This penalizes such paths in the final evaluation. With the original planner unchanged, the arm reaches the goal without entering the restricted zone much more often in a fixed workspace.",
       "results": [
         {
           "title": "The arm reaches its goal more often without entering the restricted zone",
@@ -475,7 +475,7 @@ const stories = [
     },
     "zh": {
       "title": "将禁区避让规则写入世界模型",
-      "description": "**我们通过 ASPIRE 编辑 LeWM-Cube 世界模型，使机械臂在规划路径时能够考虑途中是否经过禁区。** 原有规划器仅根据预测终点与目标的距离选择路径，即使途中穿过禁区，也可能被选为最优路径。我们利用广义舒尔补压缩世界模型，再在预测层中加入检测和记忆越界行为的神经元，使途中越界的路径在最终评估时受到惩罚。无需修改原有规划器，机械臂在固定工位下避开禁区并成功到达目标的比例显著提高。",
+      "description": "**我们通过 ASPIRE 编辑 LeWM-Cube 世界模型，使机械臂能够绕开禁区到达目标。** 原有规划器仅根据预测终点与目标的距离选择路径，即使途中穿过禁区，也可能被选为最优路径。我们利用广义舒尔补压缩世界模型，再在预测层中加入检测和记忆越界行为的神经元，使途中越界的路径在最终评估时受到惩罚。无需修改原有规划器，机械臂在固定工位下避开禁区并成功到达目标的比例显著提高。",
       "results": [
         {
           "title": "绕开禁区的成功率提高",
@@ -765,7 +765,7 @@ const stories = [
     "kind": "compression",
     "en": {
       "title": "Compressing a flow prediction model while preserving prediction accuracy",
-      "description": "**We use ASPIRE to compress a flow prediction model. Before pruning, we estimate how much error the compression will introduce.** Directly pruning neurons can substantially alter the predicted flow field. The effect of each compression level on the predictions often becomes clear only after pruning. We use the generalized Schur complement to adjust the remaining weights so they compensate for the contributions of the pruned neurons. The measured flow field error after compression closely matches the estimate made before pruning. At the same pruning level, ASPIRE keeps the predicted flow field closer to the original model’s prediction than direct pruning does.",
+      "description": "**We use ASPIRE to reduce the parameter count of a flow prediction model while preserving its prediction accuracy.** Directly pruning neurons can substantially alter the predicted flow field. The effect of each compression level on the predictions often becomes clear only after pruning. We use the generalized Schur complement to adjust the remaining weights so they compensate for the contributions of the pruned neurons. The measured flow field error after compression closely matches the estimate made before pruning. At the same pruning level, ASPIRE keeps the predicted flow field closer to the original model’s prediction than direct pruning does.",
       "results": [
         {
           "title": "Lower flow prediction error at the same pruning level",
@@ -776,7 +776,7 @@ const stories = [
     },
     "zh": {
       "title": "压缩流场预测模型，保持预测精度",
-      "description": "**我们通过 ASPIRE 压缩流场预测模型，并在裁剪前预估压缩带来的误差。** 直接裁剪神经元可能导致预测的流场发生明显偏差，而不同压缩幅度对预测结果的影响往往需要实际裁剪后才能确定。我们通过广义舒尔补调整保留的权重，补偿被裁剪神经元的计算贡献。压缩后的流场误差与事先预测的结果高度吻合。在相同裁剪幅度下，模型预测的流场比直接裁剪更接近原模型。",
+      "description": "**我们通过 ASPIRE 压缩流场预测模型，在减少模型参数的同时保持流场预测精度。** 直接裁剪神经元可能导致预测的流场发生明显偏差，而不同压缩幅度对预测结果的影响往往需要实际裁剪后才能确定。我们通过广义舒尔补调整保留的权重，补偿被裁剪神经元的计算贡献。压缩后的流场误差与事先预测的结果高度吻合。在相同裁剪幅度下，模型预测的流场比直接裁剪更接近原模型。",
       "results": [
         {
           "title": "相同裁剪幅度下，流场误差更小",
