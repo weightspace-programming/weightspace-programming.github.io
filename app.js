@@ -751,7 +751,7 @@ document.fonts.ready.then(measureStage);
  setHeader();
 })();
 ;(() => {
- const assetVersion=file=>/^(vggt-fisheye|lingbot-depth)-/.test(file)?'?v=neurocrispr-2':'?v=neurocrispr-1';
+ const assetVersion=file=>/^(infinisplat|lingbot-depth)-/.test(file)?'?v=neurocrispr-3':/^vggt-fisheye-/.test(file)?'?v=neurocrispr-2':'?v=neurocrispr-1';
  const mediaVersion=file=>file.startsWith('tts-')?'?v=f5-localized-2':assetVersion(file);
  const posterFor=file=>'covers/'+file+'.webp'+assetVersion(file);
  const movieFor=file=>'media/'+file+'.mp4'+mediaVersion(file);
