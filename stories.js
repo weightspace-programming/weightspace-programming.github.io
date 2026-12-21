@@ -7,7 +7,7 @@ const stories = [
     "kind": "editing",
     "en": {
       "title": "Adding fisheye support to pinhole-only VGGT",
-      "description": "**We use ASPIRE to edit VGGT’s weights so it can reconstruct 3D scenes from both pinhole and fisheye images without requiring the user to specify the camera type.** The original model can mistake fisheye lens distortion for the geometry of the scene itself. We use the generalized Schur complement to free up some neurons, then rewrite their weights so the model automatically corrects for distortion using features in the images. After editing, reconstruction error drops substantially on fisheye images, while accuracy on pinhole images remains nearly unchanged.",
+      "description": "**We use ASPIRE to edit VGGT’s weights so it can reconstruct 3D scenes from both pinhole and fisheye images.** The original model can mistake fisheye lens distortion for the geometry of the scene itself. We use the generalized Schur complement to free up some neurons, then rewrite their weights so the model automatically corrects for distortion using features in the images. After editing, reconstruction error drops substantially on fisheye images, while accuracy on pinhole images remains nearly unchanged.",
       "results": [
         {
           "title": "Lower reconstruction error on fisheye images, stable accuracy on pinhole images",
