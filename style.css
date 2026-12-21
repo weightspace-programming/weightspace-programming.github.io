@@ -69,7 +69,7 @@ h1 .paper{display:block;font-size:clamp(21px,min(1.88vw,3.45svh),39px);font-weig
 .thumb:hover img,.thumb[aria-pressed=true] img{opacity:1}
 .thumb[aria-pressed=true]{box-shadow:0 0 0 2px #0b101d,0 0 0 4px #b3ceff}
 .thumb[aria-pressed=true]:after{content:"";height:3px;border-radius:2px;position:absolute;bottom:-13px;left:0;right:0;transform-origin:left;background:#aacaff;transform:scaleX(var(--elapsed,0))}
-.thumb:nth-child(2) img{object-position:50% 46%}
+.thumb.porcelain img{object-position:50% 46%}
 .play,.card-play{border-radius:50%;display:grid;place-items:center;flex:none;width:clamp(40px,3.2vw,62px);aspect-ratio:1;border:1px solid #ffffff73}
 .play:hover,.card-play:hover{background:#ffffff28}
 .play svg,.card-play svg{width:44%;height:44%;stroke-width:2.8;fill:currentColor}

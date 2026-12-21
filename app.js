@@ -17,6 +17,23 @@ const files = {
 };
 const playlist = [
   {
+    "id": "g1",
+    "slot": 1,
+    "ready": true,
+    "name": "Unitree G1",
+    "thumb": "g1Flip",
+    "poster": "g1Start",
+    "title": {
+      "zh": "编辑行走策略，让人形机器人完成后空翻",
+      "en": "Editing a walking policy to enable a backflip"
+    },
+    "breaks": [2.5, 3.6, 8.1],
+    "stages": {
+      "zh": ["原始行走策略", "编辑网络权重", "后空翻", "恢复行走"],
+      "en": ["Walking policy", "Editing weights", "Backflip", "Walking again"]
+    }
+  },
+  {
     "id": "curb",
     "slot": 2,
     "ready": true,
@@ -76,25 +93,8 @@ const playlist = [
     }
   },
   {
-    "id": "g1",
-    "slot": 4,
-    "ready": true,
-    "name": "Unitree G1",
-    "thumb": "g1Flip",
-    "poster": "g1Start",
-    "title": {
-      "zh": "编辑行走策略，让人形机器人完成后空翻",
-      "en": "Editing a walking policy to enable a backflip"
-    },
-    "breaks": [2.5, 3.6, 8.1],
-    "stages": {
-      "zh": ["原始行走策略", "编辑网络权重", "后空翻", "恢复行走"],
-      "en": ["Walking policy", "Editing weights", "Backflip", "Walking again"]
-    }
-  },
-  {
     "id": "glass",
-    "slot": 5,
+    "slot": 4,
     "ready": true,
     "name": "LingBot-Depth",
     "thumb": "turn",
