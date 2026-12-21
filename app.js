@@ -22,7 +22,7 @@ const playlist = [
     "poster": "first",
     "title": {
       "zh": "让 VGGT 用鱼眼图像重建三维场景",
-      "en": "Extending 3D reconstruction to fisheye cameras"
+      "en": "Extending VGGT to fisheye cameras"
     },
     "breaks": [
       3,
