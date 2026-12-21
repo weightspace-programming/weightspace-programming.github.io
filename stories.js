@@ -299,7 +299,7 @@ const stories = [
     "kind": "editing",
     "en": {
       "title": "Suppressing the generation of a specified object",
-      "description": "**We use ASPIRE to edit SDXL’s weights so the model selectively suppresses the generation of a specified object without changing the user’s prompt.** Simply weakening the model’s response to the target word makes it difficult to control what appears where the object would have been. It can also affect how the model generates other objects. We adjust the weights in the cross-attention and text projection layers so the model responds to the target word much as it would to a predefined background. We aim to keep its responses to other words unchanged. After editing, the specified object appears much less frequently in generated images, while the model’s ability to generate other objects remains largely unchanged.",
+      "description": "**We use ASPIRE to edit SDXL’s weights so the model selectively suppresses the generation of a specified object.** Simply weakening the model’s response to the target word makes it difficult to control what appears where the object would have been. It can also affect how the model generates other objects. We adjust the weights in the cross-attention and text projection layers so the model responds to the target word much as it would to a predefined background. We aim to keep its responses to other words unchanged. After editing, the specified object appears much less frequently in generated images, while the model’s ability to generate other objects remains largely unchanged.",
       "results": [
         {
           "title": "SDXL generates the target less often and preserves other objects",
