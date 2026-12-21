@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="color-scheme" content="light">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title data-en="ASPIRE: A mathematical and explainable weight space programming system" data-zh="ASPIRE：基于数学原理的可解释权重空间编程系统">ASPIRE: A mathematical and explainable weight space programming system</title>
+<title data-en="NeuroCRISPR: A mathematical and explainable weight space programming system" data-zh="NeuroCRISPR：基于数学原理的可解释权重空间编程系统">NeuroCRISPR: A mathematical and explainable weight space programming system</title>
 <meta name="description" content="We build on the Schur complement to develop a unified framework for directly editing neural network weights across architectures. Explore 17 demonstrations across vision, robotics, language, audio and science.">
 <meta name="theme-color" content="#ffffff">
-<meta property="og:title" content="ASPIRE: A mathematical and explainable weight space programming system">
+<meta property="og:title" content="NeuroCRISPR: A mathematical and explainable weight space programming system">
 <meta property="og:description" content="We build on the Schur complement to develop a unified framework for directly editing neural network weights across architectures.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://weightspace-programming.github.io/">
 <link rel="icon" href="mark.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" as="image" href="highlights/first.jpg?v=fcae136aa">
-<link rel="stylesheet" href="style.css?v=81a96cf65">
-<script defer src="stories.js?v=b3a6cc7ac"></script>
-<script defer src="app.js?v=3fff3623b"></script>
+<link rel="stylesheet" href="style.css?v=f1aaed416">
+<script defer src="stories.js?v=b2ffb0c95"></script>
+<script defer src="app.js?v=6c865dc5f"></script>
 </head>
 <body>
 <a class="skip" href="#experiments" data-en="Skip to experiments" data-zh="直接查看实验">Skip to experiments</a>
@@ -45,16 +45,16 @@
  <div class="shade"></div>
 
  <div class="lead">
-  <h1 id="heading"><span class="aspire">ASPIRE</span><span class="paper"><span data-en="A mathematical and explainable " data-zh="基于数学原理的可解释">A mathematical and explainable </span><span data-en="weight space programming system" data-zh="权重空间编程系统">weight space programming system</span></span></h1>
+  <h1 id="heading"><span class="project-name">NeuroCRISPR</span><span class="paper"><span data-en="A mathematical and explainable " data-zh="基于数学原理的可解释">A mathematical and explainable </span><span data-en="weight space programming system" data-zh="权重空间编程系统">weight space programming system</span></span></h1>
   <p data-en="We build on the Schur complement to develop a unified framework for directly editing neural network weights across architectures." data-zh="我们基于舒尔补理论，建立了一套适用于不同模型架构的统一权重编辑框架。">We build on the Schur complement to develop a unified framework for directly editing neural network weights across architectures.</p>
   <div class="hero-actions"><button class="cta" type="button"><span data-en="Next highlight" data-zh="下一段演示">Next highlight</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button><a class="to-film" href="#exp-vggt-fisheye"><span data-zh="查看完整实验" data-en="Full experiment">Full experiment</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4l12 12M5 16h11V5"/></svg></a></div>
  </div>
  <div id="caption">
   <span class="overline"></span><p></p>
-  <div class="diagram-note fisheye-note" hidden data-zh="VGGT 原本只支持针孔相机。ASPIRE 直接编辑网络权重，让同一模型也能用鱼眼图像重建三维场景，无需指定相机类型。" data-en="VGGT was designed for pinhole cameras only. ASPIRE edits its weights so the same model handles both pinhole and fisheye images without being told the camera type."></div>
-  <div class="diagram-note g1-note" hidden data-zh="宇树 G1 原本只能根据速度指令行走。通过 ASPIRE 直接编辑网络权重，我们让机器人能够通过原有速度指令触发后空翻，无需重新训练或增加模型参数。" data-en="The Unitree G1 originally responds to speed commands by walking. By directly editing the network weights with ASPIRE, we enable the robot to perform a backflip using an existing speed command, without retraining or adding parameters."></div>
-  <div class="diagram-note depth-note" hidden data-zh="LingBot-Depth 有时会把玻璃后方的景物或镜中倒影的深度当作表面深度。ASPIRE 直接编辑网络权重，让模型更准确地估计玻璃和镜面本身的深度。" data-en="LingBot-Depth can assign the depth of a reflection or an object behind glass to the surface itself. ASPIRE edits its weights to correct these depth estimates."></div>
-  <div class="diagram-note vase-note" hidden data-zh="NeuS 用坐标网络的权重表示物体的三维形状。ASPIRE 直接编辑这些权重，无需重新训练即可改变形状。" data-en="In NeuS, the weights of a coordinate network encode an object’s 3D shape. ASPIRE edits these weights to reshape the object without retraining the network."></div>
+  <div class="diagram-note fisheye-note" hidden data-zh="VGGT 原本只支持针孔相机。NeuroCRISPR 直接编辑网络权重，让同一模型也能用鱼眼图像重建三维场景，无需指定相机类型。" data-en="VGGT was designed for pinhole cameras only. NeuroCRISPR edits its weights so the same model handles both pinhole and fisheye images without being told the camera type."></div>
+  <div class="diagram-note g1-note" hidden data-zh="宇树 G1 原本只能根据速度指令行走。通过 NeuroCRISPR 直接编辑网络权重，我们让机器人能够通过原有速度指令触发后空翻，无需重新训练或增加模型参数。" data-en="The Unitree G1 originally responds to speed commands by walking. By directly editing the network weights with NeuroCRISPR, we enable the robot to perform a backflip using an existing speed command, without retraining or adding parameters."></div>
+  <div class="diagram-note depth-note" hidden data-zh="LingBot-Depth 有时会把玻璃后方的景物或镜中倒影的深度当作表面深度。NeuroCRISPR 直接编辑网络权重，让模型更准确地估计玻璃和镜面本身的深度。" data-en="LingBot-Depth can assign the depth of a reflection or an object behind glass to the surface itself. NeuroCRISPR edits its weights to correct these depth estimates."></div>
+  <div class="diagram-note vase-note" hidden data-zh="NeuS 用坐标网络的权重表示物体的三维形状。NeuroCRISPR 直接编辑这些权重，无需重新训练即可改变形状。" data-en="In NeuS, the weights of a coordinate network encode an object’s 3D shape. NeuroCRISPR edits these weights to reshape the object without retraining the network."></div>
  </div>
  <div class="tray">
    <div class="strip">
@@ -68,8 +68,8 @@
  <div class="research-inner">
   <h2 id="idea-heading" data-zh="核心思路" data-en="Core idea">Core idea</h2>
   <div class="opening-copy">
-   <p lang="zh-CN">权重决定每个神经元对输出的影响。两个神经元作用相似时，ASPIRE 尝试让其中一个承担两者的作用。<br class="zh-line">图中，两个神经元始终产生相同的响应 <i>h</i>。将权重之和 <span class="math"><i>v</i>₁ + <i>v</i>₂</span> 赋给其中一个，输出 <i>y</i> 保持不变。ASPIRE 可以<strong>移除另一个神经元来压缩模型</strong>，也可以<strong>用它写入新规则</strong>，让新响应 <i>g</i> 以权重 <i>u</i> 影响输出。<br class="zh-line">神经元的响应很少完全相同。ASPIRE 用广义舒尔补计算其余神经元的权重调整量，使这一层的输出尽可能接近原值。</p>
-   <p lang="en">Weights determine how much each neuron contributes to a network’s output. ASPIRE can transfer a neuron’s contribution to others that respond similarly. In the example below, two neurons always produce the same response <i>h</i>. Giving one their combined weight <span class="math"><i>v</i>₁ + <i>v</i>₂</span> preserves the output <i>y</i>. ASPIRE can <strong>remove the other neuron to compress the model</strong> or <strong>reuse it to encode a rule</strong> with response <i>g</i> and weight <i>u</i>. Neurons rarely respond identically. ASPIRE uses the generalized Schur complement to adjust the remaining weights so the layer’s output stays as close as possible to its original value.</p>
+   <p lang="zh-CN">权重决定每个神经元对输出的影响。两个神经元作用相似时，NeuroCRISPR 尝试让其中一个承担两者的作用。<br class="zh-line">图中，两个神经元始终产生相同的响应 <i>h</i>。将权重之和 <span class="math"><i>v</i>₁ + <i>v</i>₂</span> 赋给其中一个，输出 <i>y</i> 保持不变。NeuroCRISPR 可以<strong>移除另一个神经元来压缩模型</strong>，也可以<strong>用它写入新规则</strong>，让新响应 <i>g</i> 以权重 <i>u</i> 影响输出。<br class="zh-line">神经元的响应很少完全相同。NeuroCRISPR 用广义舒尔补计算其余神经元的权重调整量，使这一层的输出尽可能接近原值。</p>
+   <p lang="en">Weights determine how much each neuron contributes to a network’s output. NeuroCRISPR can transfer a neuron’s contribution to others that respond similarly. In the example below, two neurons always produce the same response <i>h</i>. Giving one their combined weight <span class="math"><i>v</i>₁ + <i>v</i>₂</span> preserves the output <i>y</i>. NeuroCRISPR can <strong>remove the other neuron to compress the model</strong> or <strong>reuse it to encode a rule</strong> with response <i>g</i> and weight <i>u</i>. Neurons rarely respond identically. NeuroCRISPR uses the generalized Schur complement to adjust the remaining weights so the layer’s output stays as close as possible to its original value.</p>
   </div>
   <figure class="research-art" role="img" aria-labelledby="graph-description">
    <figcaption class="assistive" id="graph-description" data-zh="两个响应相同的神经元合并输出权重后，可以移除空闲神经元并保持输出 y，也可以用它引入权重为 u 的新响应 g。" data-en="After the output weights are combined, removing the free neuron preserves y. Reusing it adds a response g with weight u."></figcaption>
@@ -88,30 +88,30 @@
    <li>
     <div class="method-name"><span aria-hidden="true">01</span> Localization</div>
     <h3 data-zh="确定修改位置" data-en="Determine where to edit">Determine where to edit</h3>
-    <p lang="zh-CN">ASPIRE 利用少量样本输入网络之后各神经元的响应，计算协方差矩阵，用于计算各神经元利用广义舒尔补腾空神经元的代价。之后再采用贪心或 KKT 注水法的方式来决定修改哪一层或哪几层，每一层改多少。</p>
-    <p lang="en">ASPIRE computes the covariance matrix of neuron responses on a small set of input samples to calculate the cost of freeing each neuron via the generalized Schur complement. It then uses a greedy method or KKT water-filling to decide which layer or layers to edit and how much to modify in each.</p>
+    <p lang="zh-CN">NeuroCRISPR 利用少量样本输入网络之后各神经元的响应，计算协方差矩阵，用于计算各神经元利用广义舒尔补腾空神经元的代价。之后再采用贪心或 KKT 注水法的方式来决定修改哪一层或哪几层，每一层改多少。</p>
+    <p lang="en">NeuroCRISPR computes the covariance matrix of neuron responses on a small set of input samples to calculate the cost of freeing each neuron via the generalized Schur complement. It then uses a greedy method or KKT water-filling to decide which layer or layers to edit and how much to modify in each.</p>
    </li>
    <li>
     <div class="method-name"><span aria-hidden="true">02</span> G-Schur</div>
     <h3 data-zh="释放冗余计算空间" data-en="Free up network capacity">Free up network capacity</h3>
-    <p lang="zh-CN">ASPIRE 利用广义舒尔补，计算如何调整其余神经元的权重来补偿被释放神经元的贡献。腾出的神经元可以直接删除以压缩模型，也可以用于写入新规则。</p>
-    <p lang="en">ASPIRE uses the generalized Schur complement to redistribute a neuron’s contribution among the remaining neurons. It can then remove the freed neuron to compress the model or reuse it to encode a rule.</p>
+    <p lang="zh-CN">NeuroCRISPR 利用广义舒尔补，计算如何调整其余神经元的权重来补偿被释放神经元的贡献。腾出的神经元可以直接删除以压缩模型，也可以用于写入新规则。</p>
+    <p lang="en">NeuroCRISPR uses the generalized Schur complement to redistribute a neuron’s contribution among the remaining neurons. It can then remove the freed neuron to compress the model or reuse it to encode a rule.</p>
    </li>
    <li>
     <div class="method-name"><span aria-hidden="true">03</span> Half-Space Gating</div>
     <h3 data-zh="将规则写入网络权重" data-en="Write rules into the weights">Write rules into the weights</h3>
-    <p lang="zh-CN">ASPIRE 通过调整神经元的输入权重和偏置，控制规则何时触发，再根据目标输出与原有输出的差异，计算输出权重，决定如何改变模型行为。</p>
-    <p lang="en">ASPIRE adjusts a neuron’s input weights and bias to control when a rule applies. It computes the output weights from the difference between the model’s original response and the desired one.</p>
+    <p lang="zh-CN">NeuroCRISPR 通过调整神经元的输入权重和偏置，控制规则何时触发，再根据目标输出与原有输出的差异，计算输出权重，决定如何改变模型行为。</p>
+    <p lang="en">NeuroCRISPR adjusts a neuron’s input weights and bias to control when a rule applies. It computes the output weights from the difference between the model’s original response and the desired one.</p>
    </li>
    <li>
     <div class="method-name"><span aria-hidden="true">04</span> Schur-Bus</div>
     <h3 data-zh="跨层传递规则所需的信息" data-en="Pass information across layers">Pass information across layers</h3>
-    <p lang="zh-CN">模型可能在较早的网络层识别出某个条件，却需要在较后的网络层执行规则。ASPIRE 通过调整已有连接的权重，将这一判断传递到执行规则的位置。</p>
-    <p lang="en">An early layer may detect a condition that a later layer needs to act on. ASPIRE adjusts the weights of existing connections to carry that signal to the layer that applies the rule.</p>
+    <p lang="zh-CN">模型可能在较早的网络层识别出某个条件，却需要在较后的网络层执行规则。NeuroCRISPR 通过调整已有连接的权重，将这一判断传递到执行规则的位置。</p>
+    <p lang="en">An early layer may detect a condition that a later layer needs to act on. NeuroCRISPR adjusts the weights of existing connections to carry that signal to the layer that applies the rule.</p>
    </li>
   </ol>
-  <p class="contribution" lang="zh-CN"><strong>ASPIRE 建立了跨架构的统一数学框架，通过直接编辑权重压缩模型或写入新功能。</strong>即使所有神经元都参与计算，网络仍可能存在功能冗余。我们基于广义舒尔补建立了跨架构的统一权重编辑框架，量化释放通道的代价并求解权重补偿量。移除这些通道可压缩模型，复用它们可写入新功能。这使我们有望像维护软件一样，独立测试、组合和撤销对模型的编辑。</p>
-  <p class="contribution" lang="en"><strong>ASPIRE provides a unified mathematical framework for directly editing weights across architectures to compress models or add new capabilities.</strong> Even when every neuron is active, a network can exhibit functional redundancy. Our unified framework builds on the generalized Schur complement to quantify the cost of freeing channels across architectures and compute the compensatory weight updates. Removing those channels compresses the model. Reusing them lets us add new functions. This could allow us to test, combine and reverse individual model edits much like changes to software.</p>
+  <p class="contribution" lang="zh-CN"><strong>NeuroCRISPR 建立了跨架构的统一数学框架，通过直接编辑权重压缩模型或写入新功能。</strong>即使所有神经元都参与计算，网络仍可能存在功能冗余。我们基于广义舒尔补建立了跨架构的统一权重编辑框架，量化释放通道的代价并求解权重补偿量。移除这些通道可压缩模型，复用它们可写入新功能。这使我们有望像维护软件一样，独立测试、组合和撤销对模型的编辑。</p>
+  <p class="contribution" lang="en"><strong>NeuroCRISPR provides a unified mathematical framework for directly editing weights across architectures to compress models or add new capabilities.</strong> Even when every neuron is active, a network can exhibit functional redundancy. Our unified framework builds on the generalized Schur complement to quantify the cost of freeing channels across architectures and compute the compensatory weight updates. Removing those channels compresses the model. Reusing them lets us add new functions. This could allow us to test, combine and reverse individual model edits much like changes to software.</p>
  </div>
 </section>
 

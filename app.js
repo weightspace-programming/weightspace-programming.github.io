@@ -552,7 +552,7 @@ function translate(){
   thumbs[i].title=title;
  });
  updateLanguageLinks();
- label();toggleButton();measureStage();document.dispatchEvent(new Event('aspire-translate'));
+ label();toggleButton();measureStage();document.dispatchEvent(new Event('site-translate'));
 }
 function toggleButton(){
  $('.play').innerHTML=playing?pauseIcon:playIcon;
@@ -669,7 +669,7 @@ document.fonts.ready.then(measureStage);
     }
  });
  matchMedia('(max-width:760px)').addEventListener('change',closeMenu);
- document.addEventListener('aspire-translate',()=>requestAnimationFrame(setHeader));
+ document.addEventListener('site-translate',()=>requestAnimationFrame(setHeader));
  function activate(index,goTop=true){
     const inView=section.getBoundingClientRect().top;
     tabs.forEach((button,n)=>{
@@ -677,7 +677,7 @@ document.fonts.ready.then(measureStage);
       button.tabIndex=n===index?0:-1;
       panels[n].hidden=n!==index;
     });
-    document.dispatchEvent(new Event('aspire-tab'));
+    document.dispatchEvent(new Event('site-tab'));
     if(goTop && (inView<0||inView>65)) section.scrollIntoView({behavior:'instant',block:'start'});
     setHeader();
  }
@@ -752,7 +752,7 @@ document.fonts.ready.then(measureStage);
 })();
 ;(() => {
  const mediaVersion=file=>file.startsWith('humanoid-control-')?'?v=g1-backflip-1':file.startsWith('vggt-fisheye-')?'?v=roof2':file.startsWith('tts-')?'?v=f5-localized-2':'';
- const posterFor=file=>'covers/'+file+'.webp'+(mediaVersion(file)||'?v=uniform-6740fd9');
+ const posterFor=file=>'covers/'+file+'.webp?v=neurocrispr-1';
  const movieFor=file=>'media/'+file+'.mp4'+(/^lingbot-(zh|en)$/.test(file)?'?v=7scenes-474-9623':mediaVersion(file));
  const sourceFor=(el,link)=>link.href;
 const moments={
@@ -782,7 +782,7 @@ const moments={
    button.innerHTML='<svg aria-hidden="true" viewBox="0 0 20 20"><path d="M1 4h2m3 0h13M1 10h2m3 0h13M1 16h2m3 0h13" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span data-zh="章节" data-en="Chapters"></span>';
    function updateLabel(){button.setAttribute('aria-label',text('章节','Chapters'))}
    updateLabel();
-   document.addEventListener('aspire-translate',updateLabel);
+   document.addEventListener('site-translate',updateLabel);
    const list=document.createElement('div');
    for (const [time,en,zh] of cues) {
      const jump=document.createElement('button');
@@ -929,8 +929,8 @@ const moments={
    });
    obs.observe(el);
  }
- document.addEventListener('aspire-translate',()=>elements.forEach(localize));
- document.addEventListener('aspire-tab',()=>{
+ document.addEventListener('site-translate',()=>elements.forEach(localize));
+ document.addEventListener('site-tab',()=>{
    if(loaded && loaded.closest('[hidden]'))release(loaded);
  });
  document.addEventListener('visibilitychange',()=>{

@@ -33,8 +33,10 @@ nav a:hover,.language:hover{color:#b7d6ff}
 .language{gap:8px}
 .lead{position:absolute;top:46.5%;left:var(--gutter);transform:translateY(-50%);max-width:49vw}
 h1{font-size:clamp(88px,min(8.95vw,16svh),188px);letter-spacing:-.069em;font-weight:680;line-height:.98;margin-left:-.037em}
-.aspire{
+.project-name{
  display:block;
+ font-size:min(5.95vw,11.5svh,126px);
+ white-space:nowrap;
  width:max-content;
  padding-right:.09em;
  margin-left:.10em;
@@ -45,9 +47,9 @@ h1{font-size:clamp(88px,min(8.95vw,16svh),188px);letter-spacing:-.069em;font-wei
  color:#2052d4;
 }
 @supports (background-clip:text) or (-webkit-background-clip:text){
- .aspire{background:linear-gradient(102deg,#2052d4 1%,#1277c8 52%,#008f9c 96%);-webkit-background-clip:text;background-clip:text;color:transparent}
+ .project-name{background:linear-gradient(102deg,#2052d4 1%,#1277c8 52%,#008f9c 96%);-webkit-background-clip:text;background-clip:text;color:transparent}
 }
-@media(forced-colors:active){.aspire{color:CanvasText;background:none}}
+@media(forced-colors:active){.project-name{color:CanvasText;background:none}}
 h1 .paper{display:block;font-size:clamp(21px,min(1.88vw,3.45svh),39px);font-weight:530;letter-spacing:-.035em;line-height:1.23;margin:clamp(17px,2.45vh,31px) 0 0 .2em}
 .paper span{display:block}
 .paper span:lang(zh-CN){white-space:nowrap}
@@ -86,6 +88,7 @@ h2{font-size:clamp(39px,4.2vw,86px);font-weight:605;letter-spacing:-.057em;line-
  nav a{display:none}.language{font-size:14px;gap:6px}
  .identity{gap:7px}.wordmark{font-size:16px}.lo{width:65px}.language{gap:4px}.language svg{width:14px}.lead{top:clamp(88px,10.5svh,130px);transform:none;max-width:none;right:var(--gutter)}
  h1{font-size:clamp(59px,16.9vw,107px)}h1 .paper{max-width:24em;font-size:clamp(16px,4.65vw,23px);margin-top:11px;line-height:1.24} :lang(zh-CN) .paper{font-size:clamp(17px,4.75vw,27px);line-height:1.36}
+ .project-name{font-size:min(13.3vw,82px)}
  .lead p,:lang(zh-CN) .lead p{font-size:clamp(14px,3.88vw,19px);width:100%;max-width:28em;line-height:1.43;margin-top:12px}
  .cta{font-size:14px;padding:9px 14px;margin-top:14px;gap:12px}
  .shot .soft{opacity:.56}
@@ -906,7 +909,7 @@ header .nju {height:clamp(38px,3.18vw,55px);}
   header .wordmark img {width:28px}
 }
 
-/* Light site palette. Keep the original ASPIRE lettering. */
+/* Light site palette. Keep the gradient project name. */
 :root {
  --night:#fff; --page-ink:#111215; --muted-ink:#3d424b;
  --separator:#dce0e6; --highlight:#184fae; --accent:#2257ad;
