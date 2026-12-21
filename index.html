@@ -14,9 +14,9 @@
 <link rel="icon" href="mark.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" as="image" href="highlights/first.jpg?v=fcae136aa">
-<link rel="stylesheet" href="style.css?v=5aa1c9c5c">
+<link rel="stylesheet" href="style.css?v=81a96cf65">
 <script defer src="stories.js?v=a5da03e55"></script>
-<script defer src="app.js?v=d7f0e6824"></script>
+<script defer src="app.js?v=3fff3623b"></script>
 </head>
 <body>
 <a class="skip" href="#experiments" data-en="Skip to experiments" data-zh="直接查看实验">Skip to experiments</a>
@@ -52,6 +52,7 @@
  <div id="caption">
   <span class="overline"></span><p></p>
   <div class="diagram-note fisheye-note" hidden data-zh="VGGT 原本只支持针孔相机。ASPIRE 直接编辑网络权重，让同一模型也能用鱼眼图像重建三维场景，无需指定相机类型。" data-en="VGGT was designed for pinhole cameras only. ASPIRE edits its weights so the same model handles both pinhole and fisheye images without being told the camera type."></div>
+  <div class="diagram-note g1-note" hidden data-zh="宇树 G1 原本只能根据速度指令行走。通过 ASPIRE 直接编辑网络权重，我们让机器人能够通过原有速度指令触发后空翻，无需重新训练或增加模型参数。" data-en="The Unitree G1 originally responds to speed commands by walking. By directly editing the network weights with ASPIRE, we enable the robot to perform a backflip using an existing speed command, without retraining or adding parameters."></div>
   <div class="diagram-note depth-note" hidden data-zh="LingBot-Depth 有时会把玻璃后方的景物或镜中倒影的深度当作表面深度。ASPIRE 直接编辑网络权重，让模型更准确地估计玻璃和镜面本身的深度。" data-en="LingBot-Depth can assign the depth of a reflection or an object behind glass to the surface itself. ASPIRE edits its weights to correct these depth estimates."></div>
   <div class="diagram-note vase-note" hidden data-zh="NeuS 用坐标网络的权重表示物体的三维形状。ASPIRE 直接编辑这些权重，无需重新训练即可改变形状。" data-en="In NeuS, the weights of a coordinate network encode an object’s 3D shape. ASPIRE edits these weights to reshape the object without retraining the network."></div>
  </div>

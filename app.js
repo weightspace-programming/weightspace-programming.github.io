@@ -5,6 +5,9 @@ const files = {
   "porcelain": "highlights/neus-60.mp4?v=01e5054ea",
   "plain": "highlights/plain.jpg?v=3e595bdc9",
   "handles": "highlights/handles.jpg?v=8cc504c13",
+  "g1": "highlights/g1-backflip.mp4?v=d2aae1efa",
+  "g1Start": "highlights/g1-start.jpg?v=cecc57ace",
+  "g1Flip": "highlights/g1-flip.jpg?v=557e55044",
   "glass": "highlights/depth-edit.mp4?v=9e4077130",
   "depthStart": "highlights/depth-start.jpg?v=9a12aec6c",
   "depthInput": "highlights/depth-input.jpg",
@@ -70,6 +73,23 @@ const playlist = [
         "Second edit",
         "Third edit"
       ]
+    }
+  },
+  {
+    "id": "g1",
+    "slot": 4,
+    "ready": true,
+    "name": "Unitree G1",
+    "thumb": "g1Flip",
+    "poster": "g1Start",
+    "title": {
+      "zh": "编辑行走策略，让人形机器人完成后空翻",
+      "en": "Editing a walking policy to enable a backflip"
+    },
+    "breaks": [2.5, 3.6, 8.1],
+    "stages": {
+      "zh": ["原始行走策略", "编辑网络权重", "后空翻", "恢复行走"],
+      "en": ["Walking policy", "Editing weights", "Backflip", "Walking again"]
     }
   },
   {
@@ -321,13 +341,11 @@ function drawNetwork(graph,columns,x0,step,radius,routes) {
  return {links,paths};
 }
 // Schematic connections illustrate the weight edit, not measured parameter locations.
-function createCameraDiagram(shot,item){
+function createNetworkDiagram(shot,item){
  const [start,cut]=item.breaks;
- const depth=item.id==='glass';
+ const depth=item.id==='glass', robot=item.id==='g1';
  const row=document.createElement('div');
  row.className='camera-diagram';
- const input=new Image();
- input.src=asset(depth?'depthInput':'lens');input.alt='';
  const arrow='<path d="M2 8H35M28 1L35 8L28 15"/>';
  row.innerHTML=`
   <div class="lens-input"></div>
@@ -335,17 +353,26 @@ function createCameraDiagram(shot,item){
   <svg class="vg-network" viewBox="0 0 168 86"></svg>
   <div class="vg-key"><svg viewBox="0 0 54 16"><path d="M0 8L11 -2H44L54 8"/></svg></div>
   <div class="vg-output"><svg viewBox="0 0 16 37"><g transform="translate(16 0) rotate(90)">${arrow}<g class="vg-pulse">${arrow}</g></g></svg></div>`;
- row.querySelector('.lens-input').append(input,depth?localized('span','','单张照片','Input photo'):localized('span','','鱼眼输入','Fisheye input'));
- row.append(depth?localized('span','vg-label','LingBot-Depth','LingBot-Depth'):localized('span','vg-label','VGGT 神经网络','VGGT neural network'));
+ const inputBox=row.querySelector('.lens-input');
+ const output=row.querySelector('.vg-output');
+ if(robot){
+  inputBox.append(localized('span','','速度指令','Speed command'),'+',localized('span','','机器人状态','Robot state'));
+  row.append(localized('span','vg-label','行走控制网络（MLP）','Walking controller (MLP)'));
+  output.append(localized('span','','关节动作','Joint movements'));
+ }else{
+  const input=new Image();
+  input.src=asset(depth?'depthInput':'lens');input.alt='';
+  inputBox.append(input,depth?localized('span','','单张照片','Input photo'):localized('span','','鱼眼输入','Fisheye input'));
+  row.append(depth?localized('span','vg-label','LingBot-Depth','LingBot-Depth'):localized('span','vg-label','VGGT 神经网络','VGGT neural network'));
+  output.append(depth?localized('span','','深度估计','Depth estimate'):localized('span','','三维重建','3D reconstruction'));
+ }
  const key=row.querySelector('.vg-key');
  key.append(localized('span','','编辑的权重','Edited weights'));
- row.querySelector('.vg-output').append(depth?localized('span','','深度估计','Depth estimate'):localized('span','','三维重建','3D reconstruction'));
  const pulse=row.querySelector('.vg-pulse');
  const columns=[[15,43,71],[7,31,55,79],[7,31,55,79],[15,43,71]];
- const route=depth?[2,2,0,0]:[1,1,0,0];
+ const route=robot?[1,2,0,0]:depth?[2,2,0,0]:[1,1,0,0];
  const {links,paths:[edit]}=drawNetwork(row.querySelector('.vg-network'),columns,6,52,4.5,[route]);
  shot.append(row);
- // Both clips switch to the edited reconstruction at four seconds.
  let last='';
  return time=>{
   const t=time-cut;
@@ -441,7 +468,7 @@ function compositeHighlightFrames(stage,movie){
  });
 }
 
-const cameraDiagrams={};
+const networkDiagrams={};
 let updateVase;
 for(const item of playlist){
  const i=examples.indexOf(item);
@@ -463,7 +490,7 @@ for(const item of playlist){
  if(item.id==='porcelain')updateVase=createVaseDiagram(shot,item.breaks);
  stage.append(movie);
  compositeHighlightFrames(stage,movie);
- if(item.id==='curb'||item.id==='glass')cameraDiagrams[item.id]=createCameraDiagram(shot,item);
+ if(item.id!=='porcelain')networkDiagrams[item.id]=createNetworkDiagram(shot,item);
  if(item.legend){
   const legend=document.createElement('div');
   legend.className='footlabels';
@@ -492,16 +519,17 @@ function label(){
  const time=shots[current].querySelector('video').currentTime;
  const n=item.breaks.filter(sec=>time>=sec).length;
  if(item.id==='porcelain')updateVase(time);
- cameraDiagrams[item.id]?.(time);
+ networkDiagrams[item.id]?.(time);
  const key=[current,lang,n].join('-');
  if(key===lastState)return;
  const state=item.stages[lang][n], description=item.title[lang];
- const diagram=item.id==='porcelain'||!!cameraDiagrams[item.id];
+ const diagram=item.id==='porcelain'||!!networkDiagrams[item.id];
  $('#caption').classList.toggle('diagram-title',diagram);
  $('#caption .vase-note').hidden=item.id!=='porcelain';
  $('#caption .depth-note').hidden=item.id!=='glass';
  $('#caption .fisheye-note').hidden=item.id!=='curb';
- const filmID={curb:'vggt-fisheye',porcelain:'nerf',glass:'lingbot-depth'}[item.id];
+ $('#caption .g1-note').hidden=item.id!=='g1';
+ const filmID={g1:'humanoid-control',curb:'vggt-fisheye',porcelain:'nerf',glass:'lingbot-depth'}[item.id];
  $('.to-film').setAttribute('href','#demo/'+filmID);
  $('#caption .overline').textContent=item.name+(state?' · '+state:'');
  const title=$('#caption p');

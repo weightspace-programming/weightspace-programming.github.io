@@ -743,6 +743,25 @@ html[lang="en"] #how-it-works [lang="zh-CN"],html[lang="zh-CN"] #how-it-works [l
  .curb .lens-input{left:5%}
  .curb .input-arrow{left:18%;width:12%}
 }
+/* G1 uses two text inputs in place of a camera image. */
+#visual .g1 .reel-stage{width:min(45vw,50cqh);aspect-ratio:560/760;top:66%}
+.g1 .lens-input{left:10%;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:.94em}
+.g1 .lens-input span{margin:0}
+.g1 .input-arrow{left:24%;width:7%}
+@media(max-width:1100px){
+ .g1 .lens-input:lang(en){left:5%}
+}
+#caption .g1-note:lang(zh-CN){max-width:32em}
+@media(min-width:761px){
+ #caption .g1-note:lang(en){max-width:43em}
+}
+@media(max-width:760px){
+ #visual .g1 .reel-stage{width:min(76vw,48cqh);top:67%}
+ #caption .g1-note{max-width:none}
+}
+@media(max-width:360px){
+ #caption .g1-note:lang(en){line-height:1.23}
+}
 /* Give the English camera descriptions room to wrap independently of the heading. */
 @media(min-width:761px){
  #caption .fisheye-note:lang(en),#caption .depth-note:lang(en){max-width:43em}
