@@ -751,9 +751,9 @@ document.fonts.ready.then(measureStage);
  setHeader();
 })();
 ;(() => {
- const mediaVersion=file=>file.startsWith('humanoid-control-')?'?v=g1-backflip-1':file.startsWith('vggt-fisheye-')?'?v=roof2':file.startsWith('tts-')?'?v=f5-localized-2':'';
+ const mediaVersion=file=>file.startsWith('vggt-fisheye-')?'?v=roof2':file.startsWith('tts-')?'?v=f5-localized-2':'?v=neurocrispr-1';
  const posterFor=file=>'covers/'+file+'.webp?v=neurocrispr-1';
- const movieFor=file=>'media/'+file+'.mp4'+(/^lingbot-(zh|en)$/.test(file)?'?v=7scenes-474-9623':mediaVersion(file));
+ const movieFor=file=>'media/'+file+'.mp4'+mediaVersion(file);
  const sourceFor=(el,link)=>link.href;
 const moments={
  qwen:[[8.5,"The system prompt","原模型如何使用系统提示词"],[25.6,"Writing the rule into weights","将外发规则写入权重"],[39.4,"Applying the policy without repeating it","省去系统提示词"],[47.2,"Looking up and emailing warehouse records","仓库报表查询与外发"],[62.8,"Catalog and recruiting emails","商品目录与招聘邮件"],[82.6,"Cold-start latency","冷启动延迟"]],
