@@ -529,8 +529,6 @@ function label(){
  $('#caption .depth-note').hidden=item.id!=='glass';
  $('#caption .fisheye-note').hidden=item.id!=='curb';
  $('#caption .g1-note').hidden=item.id!=='g1';
- const filmID={g1:'humanoid-control',curb:'vggt-fisheye',porcelain:'nerf',glass:'lingbot-depth'}[item.id];
- $('.to-film').setAttribute('href','#demo/'+filmID);
  $('#caption .overline').textContent=item.name+(state?' · '+state:'');
  const title=$('#caption p');
  if(item.id==='porcelain' && lang==='en' && description.includes(' to ')){
@@ -589,7 +587,6 @@ function sync(){
  });
  raf=requestAnimationFrame(update);
 }
-$('.cta').onclick=()=>select((current+1)%examples.length,true);
 $('.play').onclick=()=>{playing=!playing;toggleButton();sync()};
 $('.language').onclick=()=>{
  const items=[...document.querySelectorAll('.exp-panel:not([hidden]) article')];
@@ -730,7 +727,7 @@ document.fonts.ready.then(measureStage);
  for (const button of tabs) {
     button.addEventListener('click',()=>visit('#demos/'+button.id.slice(8)));
  }
- document.querySelectorAll('.to-film, .entries a, .group-link').forEach(link=>{
+ document.querySelectorAll('.entries a, .group-link').forEach(link=>{
     link.addEventListener('click',event=>{
       if(event.metaKey || event.ctrlKey || event.shiftKey || event.altKey)return;
       event.preventDefault();
